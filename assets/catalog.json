@@ -1,0 +1,31 @@
+{
+ "schemaVersion": 1,
+ "assets": [
+  {
+   "id": "char.black-cat",
+   "type": "character",
+   "path": "assets/characters/black-cat/character.json"
+  },
+  {
+   "id": "char.cogito-oneesan",
+   "type": "character",
+   "path": "assets/characters/cogito-oneesan/character.json"
+  },
+  {
+   "id": "char.dekotora-shigure",
+   "type": "character",
+   "path": "assets/characters/dekotora-shigure/character.json"
+  },
+  {
+   "id": "char.penguin-3d",
+   "type": "character",
+   "path": "assets/characters/penguin-3d/character.json"
+  },
+  {
+   "id": "char.pink-girl",
+   "type": "character",
+   "path": "assets/characters/pink-girl/character.json"
+  }
+ ],
+ "note": "scripts/import-assets.mjs で PixelPlay Studio から取り込み。手で編集しない"
+}
