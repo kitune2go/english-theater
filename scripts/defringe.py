@@ -10,7 +10,8 @@
 
   python3 scripts/defringe.py                  # assets/characters の全キャラ
   python3 scripts/defringe.py pink-girl        # フォルダ名を指定
-設定は assets/import.json の characters.<ID>.defringe（{ "low": 40, "high": 235 } や false）。
+設定は assets/import.json の characters.<ID>.defringe（{ "low": 40, "high": 235, "rim": 3 } や false）。
+rim は外周の縁の塗り替え（髪の輪郭に残った灰色の線・白い帯に。384px で何 px か）。取り込み直後の絵に1回だけかける（2回かけると削れが重なる）。
 """
 import json, sys
 from pathlib import Path
@@ -19,7 +20,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 CHARS = ROOT / 'assets/characters'
-DEFAULT = {'low': 40, 'high': 235}
+DEFAULT = {'low': 40, 'high': 235, 'rim': 0}
 
 
 def settings():
@@ -55,7 +56,22 @@ def blur(a, r):
     return a
 
 
-def defringe(im, low, high):
+def rim_fix(rgb, al, ring):
+    """外周の不透明な縁（元の明るい背景と混ざった灰色の線・白い帯）を、内側の色で塗り替え、0.5px 削る。
+    ring は 384px の絵での幅。線画の外側の輪郭も消えるので、3D の輪郭線があるキャラには使わない"""
+    from scipy import ndimage as ndi
+    inside = al > 0.5
+    d = ndi.distance_transform_edt(inside)
+    core = d > ring + 1
+    if not core.any():
+        return rgb, al
+    iy, ix = ndi.distance_transform_edt(~core, return_distances=False, return_indices=True)
+    w = (np.clip((ring + 1 - d) / (ring + 1), 0, 1) * inside)[..., None]
+    rgb = rgb * (1 - w) + rgb[iy, ix] * w
+    return rgb, al * np.clip(d - 0.5, 0, 1)
+
+
+def defringe(im, low, high, rim=0):
     a = np.asarray(im.convert('RGBA')).astype(np.float32)
     rgb, al = a[..., :3], a[..., 3] / 255
     solid = (al >= 0.9).astype(np.float32)
@@ -72,6 +88,8 @@ def defringe(im, low, high):
     rgb = np.where(edge[..., None], fill, rgb)
     # 透明度を締める
     na = np.clip((al * 255 - low) / max(1, high - low), 0, 1)
+    if rim > 0:
+        rgb, na = rim_fix(rgb, na, rim * im.width / 384)
     out = np.dstack([np.clip(rgb, 0, 255), na * 255]).round().astype(np.uint8)
     out[na == 0, :3] = 0
     return Image.fromarray(out, 'RGBA')
@@ -87,12 +105,12 @@ def main():
             continue
         files = sorted((CHARS / d).glob('frames-*/**/*.webp')) + sorted((CHARS / d).glob('still.png'))
         for f in files:
-            im = defringe(Image.open(f), s['low'], s['high'])
+            im = defringe(Image.open(f), s['low'], s['high'], s.get('rim', 0))
             if f.suffix == '.webp':
                 im.save(f, 'WEBP', quality=90, method=4, exact=False)
             else:
                 im.save(f, optimize=True)
-        print(f'{d}: {len(files)} 枚を整えた（low={s["low"]} high={s["high"]}）')
+        print(f'{d}: {len(files)} 枚を整えた（low={s["low"]} high={s["high"]} rim={s.get("rim", 0)}）')
 
 
 if __name__ == '__main__':

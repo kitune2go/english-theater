@@ -1,6 +1,15 @@
 {
   "note": "scripts/import-assets.mjs の設定。キャラごとに取り込まないモーション（exclude）を書く。ここに書いたモーションは PixelPlay Studio にあっても取り込まない",
   "characters": {
-    "char.pink-girl": { "exclude": ["turn-to-front"] }
+    "char.pink-girl": {
+      "exclude": [
+        "turn-to-front"
+      ],
+      "defringe": {
+        "low": 40,
+        "high": 235,
+        "rim": 3
+      }
+    }
   }
 }
