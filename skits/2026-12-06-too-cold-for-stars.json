@@ -1,0 +1,209 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-06-too-cold-for-stars",
+  "date": "2026-12-06",
+  "title": "Too Cold for Stars",
+  "level": "beginner",
+  "theme": "冬の星空観察",
+  "source": {
+    "title": "Five celestial events to look out for this winter",
+    "link": "https://www.bbc.co.uk/weather/articles/cr15e70gwe20o?at_medium=RSS&at_campaign=rss",
+    "site": "BBC Science & Environment"
+  },
+  "cast": {
+    "pink": {
+      "type": "character",
+      "character": "char.pink-girl",
+      "name": "Pink",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.15
+      }
+    },
+    "penguin": {
+      "type": "character",
+      "character": "char.penguin-3d",
+      "name": "Penguin",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 0.9
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "outside",
+      "actors": {
+        "pink": {
+          "x": 330,
+          "motion": "idle"
+        },
+        "penguin": {
+          "x": 760,
+          "motion": "idle",
+          "flip": true
+        }
+      },
+      "lines": [
+        {
+          "who": "pink",
+          "text": "Did you hear about the meteor shower?",
+          "ja": "流星群の話、聞いた？",
+          "act": {
+            "penguin": {
+              "emote": "?",
+              "at": "end"
+            }
+          },
+          "notes": [
+            {
+              "phrase": "hear about",
+              "ja": "〜の話を聞く",
+              "note": "出来事やニュースについて耳にすること。"
+            }
+          ]
+        },
+        {
+          "who": "penguin",
+          "text": "Yeah! Let's go out and look at the stars.",
+          "ja": "うん！ 外に出て星を見ようよ。",
+          "act": {
+            "penguin": {
+              "motion": "jump",
+              "at": "end"
+            }
+          },
+          "notes": [
+            {
+              "phrase": "go out",
+              "ja": "外に出る",
+              "note": "ここでは屋外に出るという意味。"
+            }
+          ]
+        },
+        {
+          "who": "pink",
+          "text": "Hang on. It's freezing out here!",
+          "ja": "ちょっと待って。外、凍えそうなくらい寒いよ！",
+          "act": {
+            "pink": {
+              "motion": "damage",
+              "at": "start"
+            }
+          },
+          "notes": [
+            {
+              "phrase": "Hang on.",
+              "ja": "ちょっと待って。",
+              "note": "相手を引き止める口語表現。"
+            },
+            {
+              "phrase": "freezing",
+              "ja": "凍えそうに寒い",
+              "note": "実際の気温が氷点下とは限らない。"
+            }
+          ]
+        },
+        {
+          "who": "penguin",
+          "text": "Really? Feels pretty warm to me.",
+          "ja": "そう？ 僕には結構暖かく感じるけど。",
+          "act": {
+            "penguin": {
+              "motion": "flap",
+              "at": "mid"
+            }
+          },
+          "notes": [
+            {
+              "phrase": "Feels pretty warm to me.",
+              "ja": "僕には結構暖かく感じる。",
+              "note": "It feels の It が省略された会話表現。pretty は「かなり」。"
+            }
+          ]
+        },
+        {
+          "who": "pink",
+          "text": "Of course it does. You're a penguin!",
+          "ja": "そりゃそうでしょ。ペンギンなんだから！",
+          "act": {
+            "pink": {
+              "emote": "💢",
+              "at": "end"
+            }
+          },
+          "notes": [
+            {
+              "phrase": "Of course it does.",
+              "ja": "そりゃそうでしょ。",
+              "note": "does は直前の feels pretty warm を受ける。"
+            }
+          ]
+        },
+        {
+          "who": "penguin",
+          "text": "Want me to get you a blanket?",
+          "ja": "毛布、持ってきてあげようか？",
+          "act": {
+            "penguin": {
+              "motion": "walk",
+              "at": "end"
+            }
+          },
+          "notes": [
+            {
+              "phrase": "Want me to ~?",
+              "ja": "私が〜しようか？",
+              "note": "Do you want me to ...? の口語的な省略。"
+            }
+          ]
+        },
+        {
+          "who": "pink",
+          "text": "Make that two. And some hot chocolate, please.",
+          "ja": "毛布は二枚にして。それからホットココアもお願い。",
+          "act": {
+            "penguin": {
+              "emote": "!",
+              "at": "end"
+            }
+          },
+          "notes": [
+            {
+              "phrase": "Make that two.",
+              "ja": "それ、二つにして。",
+              "note": "直前に提案された数量を変更する表現。"
+            }
+          ]
+        },
+        {
+          "who": "penguin",
+          "text": "At this rate, we'll miss the whole show!",
+          "ja": "この調子じゃ、天体ショーを全部見逃しちゃうよ！",
+          "act": {
+            "penguin": {
+              "motion": "flap",
+              "at": "start"
+            },
+            "pink": {
+              "emote": "…",
+              "at": "end"
+            }
+          },
+          "notes": [
+            {
+              "phrase": "At this rate",
+              "ja": "この調子では",
+              "note": "現在の状況が続いた場合の結果を予測する表現。"
+            },
+            {
+              "phrase": "miss the whole show",
+              "ja": "ショーを丸ごと見逃す",
+              "note": "miss はここでは見る機会を逃すこと。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
