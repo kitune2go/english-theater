@@ -1,16 +1,14 @@
 #!/usr/bin/env node
-// PixelPlay Studio の素材目録から、キャラと使えるモーションの一覧 docs/assets-index.json を作る。
-// 台本を書く人（ChatGPT など）が配信元に接続しなくても、使える素材を確認できるようにするため。
-//   node scripts/sync-assets-index.mjs                       # 既定の配信URLから
-//   node scripts/sync-assets-index.mjs https://example.vercel.app/
-//   node scripts/sync-assets-index.mjs ../pixel-play-studio  # 手元の PixelPlay Studio から
+// 素材目録（assets/catalog.json）から、キャラと使えるモーションの一覧 docs/assets-index.json を作る。
+// 台本を書く人（ChatGPT など）が絵を開かずに、使える素材を確認できるようにするため。
+//   node scripts/sync-assets-index.mjs                 # このリポジトリの assets/ から（通常はこれ）
+//   node scripts/sync-assets-index.mjs <URL か フォルダ>  # 別の配信元から
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DEFAULT_ASSET_BASE } from '../js/theater.js';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const source = process.argv[2] || DEFAULT_ASSET_BASE;
+const source = process.argv[2] || root;
 const isUrl = /^https?:\/\//.test(source);
 
 async function readJson(rel) {
@@ -49,7 +47,7 @@ for (const entry of catalog.assets || []) {
 }
 const out = {
   note: 'scripts/sync-assets-index.mjs で自動生成。手で編集しない。台本の配役 character には id、演技 motion には motions[].name を使う',
-  source: isUrl ? source : 'PixelPlay Studio（ローカル）',
+  source: isUrl ? source : source === root ? 'assets/catalog.json' : 'ローカルフォルダ',
   characters,
 };
 await mkdir(path.join(root, 'docs'), { recursive: true });

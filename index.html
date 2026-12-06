@@ -6,6 +6,7 @@
 <title>English Theater</title>
 <style>
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:#101827;color:#eaf2ff;font:16px system-ui,sans-serif}
 main{max-width:850px;margin:auto;padding:16px}
 h1{margin:0;font-size:26px}
@@ -89,7 +90,7 @@ select{max-width:100%}
     <p id="warnings" class="warn"></p>
     <details>
       <summary>素材接続と使えるモーション</summary>
-      <p>PixelPlay Studio の配信URL。取得できない場合も台詞は再生できます。</p>
+      <p>素材の読み込み先（通常はこのサイトの assets/）。取得できない場合も台詞は再生できます。</p>
       <div class="controls"><input id="base" type="url" style="flex:1"><button id="reload">素材を再読込</button></div>
       <p id="assetStatus"></p>
       <div id="motionList" class="motions"></div>

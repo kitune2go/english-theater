@@ -1,7 +1,8 @@
 // English Theater の中核ロジック（DOM なし）。ブラウザと Node（検証スクリプト・テスト）の両方から読む。
 export const SKIT_FORMAT = 'PixelPlaySkit-v1';
 export const CHARACTER_FORMAT = 'PixelPlayCharacter-v1';
-export const DEFAULT_ASSET_BASE = 'https://pixel-play-studio-preview.vercel.app/';
+// 素材は同じサイトの assets/ に置く（scripts/import-assets.mjs で PixelPlay Studio から取り込む）
+export const DEFAULT_ASSET_BASE = './';
 export const SIZES = ['192', '384', '480'];
 const AT_WORDS = { start: 0, mid: 0.5, end: 1 };
 

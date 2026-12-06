@@ -13,7 +13,8 @@ const store = {
 
 let skit = null, lines = [], idx = 0, token = 0, timers = [], voices = [];
 let episodes = [], currentScene = -1, size = '192', assetRun = 0, lastWidth = 0;
-let assetBase = params.get('assets') || store.get('assetBase', DEFAULT_ASSET_BASE);
+const defaultAssetBase = new URL(DEFAULT_ASSET_BASE, location.href).href;
+let assetBase = params.get('assets') || store.get('assetSource', '') || defaultAssetBase;
 let cast = {};                 // 役 → {c, ch, url, error}
 const actors = new Map();      // 役 → 舞台上の役者
 const catalogCache = new Map(); // 配信元 → Promise<catalog>
@@ -29,8 +30,9 @@ async function fetchJson(url) {
     const signal = AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined;
     r = await fetch(url, { signal });
   } catch (e) {
-    throw new Error(e?.name === 'TimeoutError' ? '時間切れ' : '接続できません（CORS 設定か URL を確認）');
+    throw new Error(e?.name === 'TimeoutError' ? '時間切れ' : '接続できません（配信元のアクセス保護・CORS・URL を確認）');
   }
+  if (r.status === 401 || r.status === 403) throw new Error('HTTP ' + r.status + '（配信元にアクセス保護がかかっています）');
   if (!r.ok) throw new Error('HTTP ' + r.status);
   try { return await r.json(); } catch { throw new Error('JSON ではありません'); }
 }
@@ -445,7 +447,7 @@ $('mode').onchange = () => { store.set('mode', $('mode').value); show(); };
 $('rate').onchange = () => store.set('rate', $('rate').value);
 $('quality').onchange = () => { store.set('quality', $('quality').value); rebuildStage(); };
 $('episode').onchange = () => { const e = episodes.find(x => x.id === $('episode').value); if (e) openEpisode(e); };
-$('reload').onclick = () => { assetBase = $('base').value.trim(); store.set('assetBase', assetBase); catalogCache.clear(); charCache.clear(); loadCast(); };
+$('reload').onclick = () => { assetBase = $('base').value.trim() || defaultAssetBase; store.set('assetSource', assetBase === defaultAssetBase ? '' : assetBase); catalogCache.clear(); charCache.clear(); loadCast(); };
 $('check').onclick = () => { $('result').textContent = norm($('answer').value) === norm(lines[idx].text) ? '正解！' : 'もう一度聞いてみましょう。'; };
 $('reveal').onclick = () => { $('result').textContent = lines[idx].text + '\n' + (lines[idx].ja || ''); showNotes(); };
 $('apply').onclick = () => { try { apply(JSON.parse($('editor').value)); } catch (e) { sayStatus('台本エラー: ' + e.message); } };

@@ -7,20 +7,28 @@
 | 担当 | 範囲 |
 |---|---|
 | PixelPlay Studio（別リポジトリ） | キャラ・背景・モーションの制作と管理。共通素材の供給元 |
-| Claude | このリポジトリのアプリ（UI・演出・再生機構・検査） |
+| Claude | このリポジトリのアプリ（UI・演出・再生機構・検査）と、PixelPlay Studio からの素材の取り込み |
 | ChatGPT | 毎日の教材（台本・日本語字幕・口語解説）の生成と登録 |
 
-- 素材（画像）はこのリポジトリにコピーしない。PixelPlay Studio の配信元から実行時に読む
-- 日次台本の担当は `skits/` と `skits/catalog.json` だけを変更する。`index.html`・`js/`・`scripts/` は変更しない
-- 新しいキャラやモーションが欲しいときは、PixelPlay Studio 側で作って素材目録に登録する。このリポジトリの改修はいらない
+- 素材（キャラの絵）は PixelPlay Studio で作り、`scripts/import-assets.mjs` でこのリポジトリの `assets/` に取り込む。`assets/` を手で編集しない（PixelPlay Studio は非公開・アクセス保護つきなので、公開サイトから直接は読めない）
+- 日次台本の担当は `skits/` と `skits/catalog.json` だけを変更する。`index.html`・`js/`・`scripts/`・`assets/` は変更しない
+- 新しいキャラやモーションが欲しいときは、PixelPlay Studio 側で作って素材目録に登録し、取り込みを依頼する。アプリ本体の改修はいらない
 
 ## 使えるキャラとモーションの調べ方
 
-1. まず **`docs/assets-index.json`** を見る。キャラID（`characters[].id`）とモーション名（`motions[].name`）、ループするか（`loop`）、長さ（`seconds`）が載っている
-2. 一覧が古いと思ったら、更新する：`node scripts/sync-assets-index.mjs`（配信元から取得）。手元に PixelPlay Studio があれば `node scripts/sync-assets-index.mjs ../pixel-play-studio`
-3. 元データは PixelPlay Studio の `assets/catalog.json`（ID → `character.json` の場所）と、各 `character.json` の `motions`
+**`docs/assets-index.json`** を見る。キャラID（`characters[].id`）とモーション名（`motions[].name`）、ループするか（`loop`）、長さ（`seconds`）が載っている。ここに無いキャラ・モーションは使えない。
 
-配信元の既定は `https://pixel-play-studio-preview.vercel.app/`。アプリでは `?assets=<URL>` で切り替えられる。
+元データは `assets/catalog.json`（ID → `character.json` の場所）と、各 `assets/characters/<名前>/character.json` の `motions`。
+
+## 素材の取り込み（Claude の作業）
+
+1. PixelPlay Studio を手元に用意する（`../pixel-play-studio`）
+2. `node scripts/import-assets.mjs ../pixel-play-studio`（全キャラ）または `node scripts/import-assets.mjs ../pixel-play-studio char.pink-girl`（指定キャラだけ）
+   - 192px 版・384px 版・`character.json`・`still.png` だけをコピーする。480px 版と元画像（720px）、3D モデルは持ってこない
+   - 取り込むキャラのフォルダは丸ごと入れ替える。最後に `docs/assets-index.json` を作り直す
+3. `node scripts/validate-skits.mjs` と `node --test tests/*.test.mjs` を通して PR にする
+
+アプリは既定で同じサイトの `assets/` を読む。試験用に `?assets=<URL>` で別の配信元に切り替えられる。
 
 ## 日次台本の置き方
 
