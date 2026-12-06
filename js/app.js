@@ -1,7 +1,7 @@
 import {
   CHARACTER_FORMAT, DEFAULT_ASSET_BASE, chooseSize, cueRatio, estimateSpeechSeconds, flattenLines,
   frameAt, lineCues, pickFrames, resolveMotion, sceneBaseMotion, sortCatalog, stagePlacement, validateSkit,
-} from './theater.js?v=20261206d';
+} from './theater.js?v=20261206e';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -395,10 +395,6 @@ function play(all) {
       }
       goSilent(e.error);
     };
-    // onstart が来ない端末向け：話していれば開始扱い、3秒たっても話していなければ無音で進める
-    later(() => { if (!started && synth.speaking) onStart(); }, 700);
-    later(() => { if (!started) { if (synth.speaking) onStart(); else goSilent('開始しない'); } }, 3000);
-    later(() => { if (!ended) goSilent('終了しない', 0); }, Math.max(12000, est * 3));
     if (speechBroken) { goSilent('この端末で読み上げが失敗したため'); return; }
     sayStatus(v ? `再生中（声: ${v.name}）` : '再生中（英語の声が一覧に無いため、端末の既定の読み上げで再生）');
     // Android の Chrome は cancel() の直後の speak() を落とすことがあるので、少し間を空ける
@@ -408,9 +404,24 @@ function play(all) {
       log(`speak: "${u.text}" lang=${u.lang} voice=${u.voice ? u.voice.name + '/' + u.voice.lang : 'なし'} rate=${u.rate}`);
       synth.resume?.();
       synth.speak(u);
+      // 見張りは実際に speak してから数える。onstart が来ない端末では、話していれば開始扱い
+      later(() => { if (!started && synth.speaking) onStart(); }, 700);
+      later(() => { if (!started) { if (synth.speaking) onStart(); else goSilent('開始しない'); } }, 3000);
+      later(() => { if (!ended) { log('終了の合図が来ないため打ち切り'); synth.cancel(); lastCancel = performance.now(); goSilent('終了しない', 0); } }, Math.max(12000, est * 3));
     };
-    const wait = 250 - (performance.now() - lastCancel);
-    if (wait > 0) later(speak, wait); else speak();
+    // 前の台詞の声がまだ残っていたら（終了の合図が早く来る端末がある）、終わるまで待つ。
+    // 待たずに speak すると声が順番待ちになり、台詞ごとにズレが積み重なる
+    const t0 = performance.now();
+    const whenIdle = () => {
+      if (run !== token) return;
+      const busy = synth.speaking || synth.pending;
+      if (busy && performance.now() - t0 < 4000) { later(whenIdle, 100); return; }
+      if (busy) { log('前の声が終わらないため止めて次へ'); synth.cancel(); lastCancel = performance.now(); }
+      else if (performance.now() - t0 > 150) log(`前の声の終わりを ${Math.round(performance.now() - t0)}ms 待った`);
+      const wait = 250 - (performance.now() - lastCancel);
+      if (wait > 0) later(speak, wait); else speak();
+    };
+    whenIdle();
   };
   one();
 }
