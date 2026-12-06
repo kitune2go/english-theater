@@ -1,10 +1,12 @@
 import {
-  CHARACTER_FORMAT, DEFAULT_ASSET_BASE, chooseSize, cueRatio, estimateSpeechSeconds, flattenLines,
-  frameAt, lineCues, pickFrames, resolveMotion, sceneBaseMotion, sortCatalog, stagePlacement, validateSkit,
-} from './theater.js?v=20261206g';
+  CHARACTER_FORMAT, DEFAULT_ASSET_BASE, STAGE_WIDTH, backgroundName, cameraOffset, chooseSize, cueRatio, ease,
+  estimateSpeechSeconds, flattenLines, frameAt, lineCameras, lineCues, moveSeconds, normalizeCamera, pickFrames,
+  renderTimeline, resolveMotion, sceneBaseMotion, sortCatalog, stagePlacement, validateSkit,
+} from './theater.js?v=20261206h';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
+const renderMode = params.get('render') === '1'; // 動画の書き出し用（scripts/render-video.py が使う）
 const synth = window.speechSynthesis;
 const store = {
   get(k, d) { try { return localStorage.getItem('et.' + k) ?? d; } catch { return d; } },
@@ -152,17 +154,26 @@ function preloadAround(i) {
 }
 
 // ---------- 舞台 ----------
+// 時計：通常は実時間、動画の書き出し（?render=1）では外から指定した時刻
+let virtualNow = null;
+const now = () => virtualNow ?? performance.now();
+const camera = { zoom: 1, fx: 0.5, fy: 0.5, focus: 'center', from: null, start: 0, dur: 0, shakeStart: 0, shakeUntil: 0 };
+
 function rebuildStage() { currentScene = -1; if (lines.length) show(); }
+
+function stageSize() { const st = $('stage'); return { w: st.clientWidth || 600, h: st.clientHeight || 260 }; }
 
 function buildStage(si) {
   const scene = skit.scenes[si];
-  const stage = $('stage');
-  stage.replaceChildren();
+  const layer = $('actors');
+  layer.replaceChildren();
   actors.clear();
+  $('bg').className = 'bg bg-' + backgroundName(scene.background);
   const roles = Object.keys(scene.actors || {}).filter(r => r in skit.cast);
   const onStage = roles.length ? roles : Object.keys(skit.cast);
-  const place = stagePlacement(scene, onStage, skit.size?.[0] || 1080);
-  const h = stage.clientHeight || 260;
+  const width = skit.size?.[0] || STAGE_WIDTH;
+  const place = stagePlacement(scene, onStage, width);
+  const { h } = stageSize();
   let maxW = 0;
   for (const role of onStage) {
     const info = cast[role] || { c: skit.cast[role] };
@@ -171,15 +182,12 @@ function buildStage(si) {
     maxW = Math.max(maxW, w);
     const el = document.createElement('div');
     el.className = 'actor';
-    el.style.left = place[role].left + '%';
     el.style.width = w + 'px';
     const img = document.createElement('img');
     img.alt = info.c.name || role;
     img.hidden = true;
     const footY = info.ch?.motions?.idle?.footY ?? 0.95;
     img.style.marginBottom = -Math.round((1 - footY) * w) + 'px';
-    const mirror = place[role].flip !== (info.ch?.facing === 'left');
-    if (mirror) img.style.transform = 'scaleX(-1)';
     img.onerror = () => { img.hidden = true; };
     const emote = document.createElement('div');
     emote.className = 'emote';
@@ -188,13 +196,27 @@ function buildStage(si) {
     name.textContent = info.c.name || role;
     if (info.c.type === 'ball') { const b = document.createElement('div'); b.className = 'ball'; el.append(b); }
     el.append(img, emote, name);
-    stage.append(el);
-    const actor = { role, el, img, emote, info, base: sceneBaseMotion(scene, role), cur: null, cueActive: false, keep: false, emoteTimer: 0 };
+    layer.append(el);
+    const a = scene.actors?.[role] || {};
+    const actor = {
+      role, el, img, emote, info, base: sceneBaseMotion(scene, role), cur: null, cueActive: false, keep: false,
+      x: place[role].x * (STAGE_WIDTH / width), flip: place[role].flip, faceFixed: typeof a.flip === 'boolean',
+      move: null, emoteUntil: 0, shownFlip: null,
+    };
     actors.set(role, actor);
     if (!info.ch?.motions && info.ch?.still) { img.src = new URL(info.ch.still, info.url).href; img.hidden = false; }
   }
-  size = chooseSize({ pref: $('quality').value, viewportWidth: innerWidth, renderPx: maxW, dpr: devicePixelRatio || 1, saveData: !!navigator.connection?.saveData });
+  size = chooseSize({ pref: renderMode ? '480' : $('quality').value, viewportWidth: innerWidth, renderPx: maxW, dpr: devicePixelRatio || 1, saveData: !!navigator.connection?.saveData });
   for (const a of actors.values()) setMotion(a, a.base, { restart: true });
+  // PixelPlay 形式の x: [始め, 終わり] と moveTime：シーンの始めに歩いて来る・去る
+  for (const [role, a] of Object.entries(scene.actors || {})) {
+    const actor = actors.get(role);
+    if (actor && Array.isArray(a.x) && typeof a.x[1] === 'number') startMove(actor, { to: a.x[1] * (STAGE_WIDTH / width), time: a.moveTime }, true);
+  }
+  // カメラはシーンごとに初期化
+  const sc = normalizeCamera(scene.camera) || {};
+  Object.assign(camera, { zoom: sc.zoom || 1, focus: sc.focus || 'center', from: null, shakeUntil: 0 });
+  Object.assign(camera, focusPoint(camera.focus));
   currentScene = si;
 }
 
@@ -211,7 +233,7 @@ function setMotion(actor, name, { loop, then, restart = false } = {}) {
   if (!frames.length) return;
   preload(frames);
   actor.cur = {
-    name: res, frames, fps: m.fps || 12, loop: isLoop, pingpong: !!m.pingpong, start: performance.now(),
+    name: res, frames, fps: m.fps || 12, loop: isLoop, pingpong: !!m.pingpong, start: now(),
     then: then ?? (isLoop ? null : actor.base), lastSrc: null,
   };
   if (name && res !== name) console.info(`[English Theater] ${info.c.character} に ${name} が無いため ${res} で代用`);
@@ -220,14 +242,58 @@ function setMotion(actor, name, { loop, then, restart = false } = {}) {
 function showEmote(actor, text) {
   actor.emote.textContent = text;
   actor.emote.classList.add('on');
-  clearTimeout(actor.emoteTimer);
-  actor.emoteTimer = setTimeout(() => actor.emote.classList.remove('on'), 1500);
+  actor.emoteUntil = now() + 1500;
+}
+
+// 歩いて移動。autoWalk なら移動中は歩き、着いたら待機に戻す
+function startMove(actor, mv, autoWalk) {
+  const dur = moveSeconds(actor.x, mv.to, mv.time) * 1000;
+  actor.move = { from: actor.x, to: mv.to, start: now(), dur, autoWalk };
+  if (Math.abs(mv.to - actor.x) > 1) actor.flip = mv.to < actor.x;
+  if (autoWalk) setMotion(actor, 'walk', { loop: true });
+}
+
+// 一番近い相手のほうを向く
+function faceNearest(actor) {
+  let best = null;
+  for (const o of actors.values()) if (o !== actor && (!best || Math.abs(o.x - actor.x) < Math.abs(best.x - actor.x))) best = o;
+  if (best && Math.abs(best.x - actor.x) > 20) actor.flip = best.x < actor.x;
+}
+
+function focusPoint(focus) {
+  const a = actors.get(focus);
+  if (a) return { fx: Math.max(0, Math.min(1, a.x / STAGE_WIDTH)), fy: 0.42 }; // 寄りは上半身（顔）を入れる
+  return { fx: 0.5, fy: 0.55 };
+}
+
+function applyCamera(c) {
+  const t = now();
+  const cur = cameraState(t);
+  camera.from = cur;
+  camera.start = t;
+  camera.dur = (c.time ?? 0.6) * 1000;
+  if (c.zoom) camera.zoom = c.zoom;
+  if (c.focus) camera.focus = c.focus;
+  if (c.shake) { camera.shakeStart = t; camera.shakeUntil = t + c.shake * 1000; }
+}
+
+// 今の時刻のカメラ（ズームと注視点）。注視している役が動けば追いかける
+function cameraState(t) {
+  const target = { zoom: camera.zoom, ...focusPoint(camera.focus) };
+  if (!camera.from || camera.dur <= 0) return target;
+  const k = ease((t - camera.start) / camera.dur);
+  if (k >= 1) { camera.from = null; return target; }
+  const f = camera.from;
+  return { zoom: f.zoom + (target.zoom - f.zoom) * k, fx: f.fx + (target.fx - f.fx) * k, fy: f.fy + (target.fy - f.fy) * k };
 }
 
 function applyCue(c) {
+  if (c.cam) { applyCamera(c.cam); return; }
   const actor = actors.get(c.role);
   if (!actor) return;
   if (c.emote) showEmote(actor, c.emote);
+  if (c.move) startMove(actor, c.move, !c.motion);
+  if (c.face) { actor.flip = c.face === 'left'; actor.faceFixed = true; }
   if (c.motion) {
     setMotion(actor, c.motion, { loop: c.loop, then: c.then, restart: true });
     actor.cueActive = true;
@@ -235,10 +301,10 @@ function applyCue(c) {
   }
 }
 
-// 台詞が終わったら、ループ中の演技を待機に戻す（keep 指定は次の指定まで続ける）
+// 台詞が終わったら、ループ中の演技を待機に戻す（keep 指定と移動中は除く）
 function endLineReset() {
   for (const a of actors.values()) {
-    if (a.cueActive && !a.keep && a.cur?.loop) setMotion(a, a.base, { restart: true });
+    if (a.cueActive && !a.keep && !a.move && a.cur?.loop) setMotion(a, a.base, { restart: true });
     a.cueActive = false;
   }
 }
@@ -250,8 +316,43 @@ function resetActors() {
   }
 }
 
-function animate(t) {
+// 台詞を飛ばして選んだとき：同じシーンの前の台詞の移動・向き・カメラを済ませた状態にする
+function settleTo(i) {
+  const si = lines[i]?.sceneIndex;
+  if (!lines[i] || lines.findIndex(l => l.sceneIndex === si) === i) return; // シーンの最初の台詞なら登場の移動はそのまま
+  for (const a of actors.values()) if (a.move) { a.x = a.move.to; a.move = null; }
+  for (let j = 0; j < i; j++) {
+    const l = lines[j];
+    if (l.sceneIndex !== si) continue;
+    for (const c of lineCues(l)) {
+      const a = actors.get(c.role);
+      if (!a) continue;
+      if (c.move) { a.flip = c.move.to < a.x; a.x = c.move.to; }
+      if (c.face) a.flip = c.face === 'left';
+    }
+    for (const c of lineCameras(l)) { if (c.zoom) camera.zoom = c.zoom; if (c.focus) camera.focus = c.focus; }
+  }
+  camera.from = null;
+  for (const a of actors.values()) if (!a.faceFixed) faceNearest(a);
+}
+
+// 1コマ分の更新（絵・位置・向き・カメラ・記号）
+function step(t) {
   for (const a of actors.values()) {
+    if (a.move) {
+      const k = (t - a.move.start) / a.move.dur;
+      a.x = a.move.from + (a.move.to - a.move.from) * ease(k);
+      if (k >= 1) {
+        const auto = a.move.autoWalk;
+        a.x = a.move.to; a.move = null;
+        if (auto) setMotion(a, a.base, { restart: true });
+        if (!a.faceFixed) faceNearest(a);
+      }
+    }
+    a.el.style.left = (a.x / STAGE_WIDTH) * 100 + '%';
+    const mirror = a.flip !== (a.info.ch?.facing === 'left');
+    if (mirror !== a.shownFlip) { a.img.style.transform = mirror ? 'scaleX(-1)' : ''; a.shownFlip = mirror; }
+    if (a.emoteUntil && t > a.emoteUntil) { a.emote.classList.remove('on'); a.emoteUntil = 0; }
     const cur = a.cur;
     if (!cur) continue;
     const { index, done } = frameAt(cur.frames.length, cur.fps, (t - cur.start) / 1000, cur);
@@ -262,6 +363,19 @@ function animate(t) {
       else setMotion(a, cur.then, { restart: true });
     }
   }
+  const { w, h } = stageSize();
+  const cs = cameraState(t);
+  const off = cameraOffset(cs.zoom, cs.fx, cs.fy, w, h);
+  let sx = 0, sy = 0;
+  if (t < camera.shakeUntil) {
+    const k = 1 - (t - camera.shakeStart) / (camera.shakeUntil - camera.shakeStart);
+    sx = Math.sin(t / 23) * 9 * k; sy = Math.cos(t / 31) * 6 * k;
+  }
+  $('world').style.transform = `translate(${off.x + sx}px, ${off.y + sy}px) scale(${cs.zoom})`;
+}
+
+function animate() {
+  if (!renderMode) step(now());
   requestAnimationFrame(animate);
 }
 requestAnimationFrame(animate);
@@ -295,10 +409,13 @@ function stop() {
 
 function select(i) {
   stop();
+  const prev = lines[idx]?.sceneIndex;
   idx = Math.max(0, Math.min(lines.length - 1, i));
   clearAnswer();
+  if (lines[idx]?.sceneIndex === prev) currentScene = -1; // 同じシーンでも組み直してから前の台詞の移動を済ませる
   show();
   resetActors();
+  settleTo(idx);
 }
 
 function pickVoice(role) {
@@ -330,7 +447,7 @@ function play(all) {
     if (v) u.voice = v;
     // 英語の声が一覧に無くても、lang=en-US を指定して端末の読み上げに任せる（多くの端末はこれで英語で読む）
 
-    const cues = lineCues(l);
+    const cues = [...lineCues(l), ...lineCameras(l).map(c => ({ cam: c, at: c.at }))];
     const startCues = cues.filter(x => cueRatio(x.at) === 0);
     const midCues = cues.filter(x => { const r = cueRatio(x.at); return r !== null && r > 0 && r < 1; });
     const endCues = cues.filter(x => cueRatio(x.at) === 1);
@@ -550,4 +667,80 @@ $('save').onclick = () => {
 addEventListener('resize', () => { if (Math.abs(innerWidth - lastWidth) > 40) { lastWidth = innerWidth; rebuildStage(); } });
 lastWidth = innerWidth;
 if (synth) synth.addEventListener?.('voiceschanged', loadVoices);
+// ---------- 動画の書き出し（?render=1） ----------
+// scripts/render-video.py が window.theater.prepare(各台詞の秒数) → frame(t) を順に呼び、画面を1コマずつ撮る
+let renderPlan = null;
+function setupRenderMode() {
+  document.body.classList.add('render');
+  $('mode').value = 'both';
+  const video = document.createElement('div');
+  video.id = 'video';
+  const head = document.createElement('header');
+  head.innerHTML = '<div class="brand">English Theater</div><div class="vtitle"></div>';
+  const foot = document.createElement('footer');
+  foot.textContent = params.get('credit') || 'Characters: PixelPlay Studio';
+  const card = document.createElement('div');
+  card.id = 'card';
+  card.innerHTML = '<div class="c1">English Theater</div><div class="c2">毎朝、ニュースから新しい英語寸劇</div><div class="c3">字幕・速度調整・聞き取り練習つき</div><div class="c4">kitune2go.github.io/english-theater</div>';
+  video.append(head, $('stage'), $('subtitle'), foot, card);
+  document.body.prepend(video);
+  document.querySelector('main').hidden = true;
+}
+if (renderMode) setupRenderMode();
+
+window.theater = {
+  // 台本と素材の読み込み、使う絵の先読みが終わるまで待つ
+  async ready(timeoutMs = 30000) {
+    const t0 = performance.now();
+    while (!(skit && lines.length && Object.values(cast).every(c => c.ch || c.error || c.c.type !== 'character') && Object.keys(cast).length)) {
+      if (performance.now() - t0 > timeoutMs) throw new Error('台本・素材の読み込みが終わりません');
+      await new Promise(r => setTimeout(r, 100));
+    }
+    const urls = new Set();
+    lines.forEach(l => {
+      const scene = skit.scenes[l.sceneIndex];
+      for (const role of Object.keys(scene.actors || skit.cast)) motionUrlsAll(role, sceneBaseMotion(scene, role)).forEach(u => urls.add(u));
+      for (const c of lineCues(l)) { if (c.motion) motionUrlsAll(c.role, c.motion).forEach(u => urls.add(u)); if (c.move) motionUrlsAll(c.role, 'walk').forEach(u => urls.add(u)); }
+    });
+    await Promise.all([...urls].map(u => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = u; })));
+    document.querySelector('#video .vtitle').textContent = skit.title || '';
+    return { lines: lines.length, images: urls.size };
+  },
+  prepare(durations) {
+    const plan = renderTimeline(lines, durations);
+    const ev = [];
+    plan.items.forEach((it, i) => {
+      ev.push({ t: it.start, p: 0, k: 'line', i });
+      const l = lines[i];
+      for (const c of [...lineCues(l), ...lineCameras(l).map(c => ({ cam: c, at: c.at }))]) ev.push({ t: it.start + cueRatio(c.at) * it.dur, p: 1, k: 'cue', c });
+      ev.push({ t: it.start + it.dur + it.pause - 0.001, p: 2, k: 'reset' });
+    });
+    ev.push({ t: plan.storyEnd, p: 3, k: 'card' });
+    ev.sort((a, b) => a.t - b.t || a.p - b.p);
+    renderPlan = { plan, ev, next: 0 };
+    virtualNow = 0;
+    idx = 0; currentScene = -1;
+    show();
+    $('subtitle').replaceChildren();
+    for (const a of actors.values()) a.el.classList.remove('active');
+    return { total: plan.total, storyEnd: plan.storyEnd, items: plan.items };
+  },
+  async frame(t) {
+    const r = renderPlan;
+    virtualNow = t * 1000;
+    while (r.next < r.ev.length && r.ev[r.next].t <= t) {
+      const e = r.ev[r.next++];
+      virtualNow = e.t * 1000;
+      if (e.k === 'line') { idx = e.i; show(); }
+      else if (e.k === 'cue') applyCue(e.c);
+      else if (e.k === 'reset') { endLineReset(); $('subtitle').replaceChildren(); for (const a of actors.values()) a.el.classList.remove('active'); }
+      else if (e.k === 'card') $('card').classList.add('on');
+    }
+    virtualNow = t * 1000;
+    step(virtualNow);
+    await Promise.all([...document.querySelectorAll('#video img:not([hidden])')].map(im => (im.complete ? null : im.decode().catch(() => {}))));
+  },
+};
+function motionUrlsAll(role, name) { return motionUrls(role, name); }
+
 loadEpisodes();

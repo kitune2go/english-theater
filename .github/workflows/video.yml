@@ -1,0 +1,48 @@
+name: video
+# 寸劇を MP4（720x1280・英語音声＋日本語字幕）に書き出し、GitHub のリリースに置く。手動実行のみ
+on:
+  workflow_dispatch:
+    inputs:
+      skit:
+        description: '台本の id（空なら最新回）'
+        required: false
+        default: ''
+permissions:
+  contents: write
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 日本語・絵文字フォント
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-color-emoji
+      - name: 道具
+        run: |
+          pip install -q kokoro-onnx soundfile numpy playwright
+          python -m playwright install --with-deps chromium
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/kokoro
+          key: kokoro-v1.0-int8
+      - name: 書き出し
+        id: render
+        run: |
+          ID="${{ github.event.inputs.skit }}"
+          if [ -z "$ID" ]; then ID=$(python3 -c "import json;c=json.load(open('skits/catalog.json'))['skits'];print(sorted(enumerate(c),key=lambda p:(p[1].get('date',''),p[0]))[-1][1]['id'])"); fi
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+          python3 scripts/render-video.py "$ID" -o "video/$ID.mp4"
+      - name: リリースに置く
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ID="${{ steps.render.outputs.id }}"
+          TAG="video-$ID"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "video/$ID.mp4" --clobber
+          else
+            gh release create "$TAG" "video/$ID.mp4" --title "動画: $ID" --notes "English Theater の寸劇「$ID」の動画（720x1280・英語音声＋日本語字幕）。声: Kokoro TTS / キャラ: PixelPlay Studio"
+          fi

@@ -18,7 +18,65 @@ export function normalizeCue(raw) {
   if (typeof raw.loop === 'boolean') cue.loop = raw.loop;
   if (typeof raw.then === 'string' && raw.then) cue.then = raw.then;
   if (raw.keep === true) cue.keep = true;
+  const mv = normalizeMove(raw.move);
+  if (mv) cue.move = mv;
+  if (raw.face === 'left' || raw.face === 'right') cue.face = raw.face;
   return cue;
+}
+
+// ---------- 舞台演出：移動・背景・カメラ ----------
+export const STAGE_WIDTH = 1080;
+// 組み込みの背景。PixelPlay の "preview" は day、"night" はそのまま
+export const BACKGROUNDS = ['day', 'sunset', 'night', 'room', 'street', 'plain'];
+export const backgroundName = b => (b === 'preview' ? 'day' : BACKGROUNDS.includes(b) ? b : 'night');
+
+// 移動の指定：数（行き先の x）か { to, time }
+export function normalizeMove(raw) {
+  if (typeof raw === 'number') return { to: raw };
+  if (isObj(raw) && typeof raw.to === 'number') {
+    const m = { to: raw.to };
+    if (typeof raw.time === 'number' && raw.time > 0) m.time = raw.time;
+    return m;
+  }
+  return null;
+}
+// 移動にかける秒数。省略時は 1 秒で 320px 歩く速さ
+export const moveSeconds = (from, to, time) => (typeof time === 'number' && time > 0 ? time : Math.max(0.4, Math.min(4, Math.abs(to - from) / 320)));
+export const ease = k => (k <= 0 ? 0 : k >= 1 ? 1 : k * k * (3 - 2 * k));
+
+// カメラの指定：{ at, zoom, focus, time, shake }
+export function normalizeCamera(raw) {
+  if (!isObj(raw)) return null;
+  const c = { at: raw.at ?? 'start' };
+  if (typeof raw.zoom === 'number') c.zoom = Math.max(1, Math.min(2.5, raw.zoom));
+  if (typeof raw.focus === 'string') c.focus = raw.focus;
+  if (typeof raw.time === 'number' && raw.time >= 0) c.time = raw.time;
+  if (typeof raw.shake === 'number' && raw.shake > 0) c.shake = Math.min(3, raw.shake);
+  return c;
+}
+export function lineCameras(line) {
+  const v = line?.camera;
+  return (Array.isArray(v) ? v : v ? [v] : []).map(normalizeCamera).filter(Boolean);
+}
+// 注視点（舞台の左上を 0,0 とする 0〜1 の割合）とズームから、舞台をはみ出さない平行移動量（px）
+export function cameraOffset(zoom, fx, fy, w, h) {
+  const z = Math.max(1, zoom || 1);
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  return { x: clamp(w / 2 - fx * w * z, w - w * z, 0), y: clamp(h / 2 - fy * h * z, h - h * z, 0) };
+}
+
+// 動画用の時間割：各台詞の開始・長さ・後の間
+export function renderTimeline(lines, durations, { intro = 1.2, hold = 2.2, card = 2.6 } = {}) {
+  let t = intro;
+  const items = lines.map((l, i) => {
+    const dur = durations[i] || estimateSpeechSeconds(l.read || l.text);
+    const hasEnd = lineCues(l).some(c => cueRatio(c.at) === 1) || lineCameras(l).some(c => cueRatio(c.at) === 1);
+    const pause = typeof l.after === 'number' ? l.after : hasEnd ? 0.9 : 0.45;
+    const item = { start: t, dur, pause };
+    t += dur + pause;
+    return item;
+  });
+  return { intro, items, storyEnd: t + hold, total: t + hold + card };
 }
 
 // "start" / "mid" / "end" / 0〜1 の数 → 0〜1 の割合。不正なら null。
@@ -107,6 +165,8 @@ export function validateSkit(s, { daily = false, assets = null } = {}) {
   let count = 0;
   s.scenes.forEach((scene, si) => {
     if (!isObj(scene)) { errors.push(`scenes[${si}] が不正です`); return; }
+    if (scene.background !== undefined && scene.background !== 'preview' && !BACKGROUNDS.includes(scene.background)) warnings.push(`scenes[${si}].background「${scene.background}」は無いので night にします（使えるもの: ${BACKGROUNDS.join(' / ')}）`);
+    if (scene.camera !== undefined && !normalizeCamera(scene.camera)) errors.push(`scenes[${si}].camera は { zoom, focus } にしてください`);
     for (const [role, a] of Object.entries(scene.actors || {})) {
       if (!(role in s.cast)) errors.push(`scenes[${si}].actors.${role} は配役にいません`);
       else if (isObj(a)) checkMotion(`scenes[${si}].actors.${role}`, role, sceneBaseMotion(scene, role));
@@ -122,9 +182,22 @@ export function validateSkit(s, { daily = false, assets = null } = {}) {
       for (const c of lineCues(l)) {
         if (!(c.role in s.cast)) { errors.push(`${at}.act.${c.role} は配役にいません`); continue; }
         if (cueRatio(c.at) === null) errors.push(`${at}.act.${c.role}.at は start / mid / end / 0〜1 にしてください`);
-        if (!c.motion && !c.emote) errors.push(`${at}.act.${c.role} に motion も emote もありません`);
+        if (!c.motion && !c.emote && !c.move && !c.face) errors.push(`${at}.act.${c.role} に motion・emote・move・face のどれもありません`);
+        if (c.move && (c.move.to < -400 || c.move.to > STAGE_WIDTH + 400)) errors.push(`${at}.act.${c.role}.move.to は -400〜1480 にしてください（画面の外は登場・退場用）`);
+        if (c.move && !(scene.actors && c.role in scene.actors)) warnings.push(`${at}.act.${c.role}: そのシーンに出ていない役は動けません`);
         checkMotion(`${at}.act.${c.role}`, c.role, c.motion);
         checkMotion(`${at}.act.${c.role}.then`, c.role, c.then);
+      }
+      if (l.camera !== undefined) {
+        const cams = Array.isArray(l.camera) ? l.camera : [l.camera];
+        cams.forEach((raw, ci) => {
+          const c = normalizeCamera(raw);
+          const w = `${at}.camera${Array.isArray(l.camera) ? `[${ci}]` : ''}`;
+          if (!c) { errors.push(`${w} は { at, zoom, focus, time, shake } にしてください`); return; }
+          if (cueRatio(c.at) === null) errors.push(`${w}.at は start / mid / end / 0〜1 にしてください`);
+          if (c.focus && c.focus !== 'center' && !(c.focus in s.cast)) errors.push(`${w}.focus「${c.focus}」は役の名前か "center" にしてください`);
+          if (raw.zoom !== undefined && (typeof raw.zoom !== 'number' || raw.zoom < 1 || raw.zoom > 2.5)) warnings.push(`${w}.zoom は 1〜2.5（範囲に丸めます）`);
+        });
       }
       if (l.notes !== undefined) {
         if (!Array.isArray(l.notes)) errors.push(`${at}.notes は配列にしてください`);
@@ -198,7 +271,7 @@ export function stagePlacement(scene, roles, width = 1080) {
     const a = scene?.actors?.[role] || {};
     let x = Array.isArray(a.x) ? a.x[0] : a.x;
     const pct = typeof x === 'number' ? Math.max(5, Math.min(95, (x / width) * 100)) : ((i + 1) / (roles.length + 1)) * 100;
-    out[role] = { left: pct, flip: typeof a.flip === 'boolean' ? a.flip : pct > 50 };
+    out[role] = { left: pct, x: typeof x === 'number' ? x : (pct / 100) * width, flip: typeof a.flip === 'boolean' ? a.flip : pct > 50 };
   });
   return out;
 }

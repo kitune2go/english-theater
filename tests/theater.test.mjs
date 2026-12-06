@@ -98,3 +98,38 @@ test('旧形式：ja も act も無い PixelPlay の寸劇台本も読める（�
     assert.deepEqual(r.errors, [], n);
   }
 });
+
+test('移動・カメラ・動画の時間割', async () => {
+  const { normalizeMove, moveSeconds, cameraOffset, renderTimeline, normalizeCamera, lineCameras, backgroundName } = await import('../js/theater.js');
+  assert.deepEqual(normalizeMove(700), { to: 700 });
+  assert.deepEqual(normalizeMove({ to: -200, time: 1.5 }), { to: -200, time: 1.5 });
+  assert.equal(normalizeMove('x'), null);
+  assert.equal(moveSeconds(0, 640), 2);
+  assert.equal(moveSeconds(0, 10), 0.4);
+  assert.equal(moveSeconds(0, 640, 1), 1);
+  assert.deepEqual(cameraOffset(1, 0.5, 0.5, 600, 300), { x: 0, y: 0 });
+  assert.deepEqual(cameraOffset(2, 0, 0, 600, 300), { x: 0, y: 0 }, '端は舞台の外を映さない');
+  assert.deepEqual(cameraOffset(2, 1, 1, 600, 300), { x: -600, y: -300 });
+  assert.equal(normalizeCamera({ zoom: 9 }).zoom, 2.5);
+  assert.equal(lineCameras({ camera: [{ zoom: 1.5 }, { shake: 0.5, at: 'end' }] }).length, 2);
+  assert.equal(backgroundName('preview'), 'day');
+  assert.equal(backgroundName('mars'), 'night');
+  const plan = renderTimeline([{ text: 'Hi.' }, { text: 'Yo.', act: { a: { emote: '!', at: 'end' } } }], [1, 2], { intro: 1, hold: 2, card: 3 });
+  assert.deepEqual(plan.items.map(i => [i.start, i.dur, i.pause]), [[1, 1, 0.45], [2.45, 2, 0.9]]);
+  assert.ok(Math.abs(plan.total - 10.35) < 1e-9);
+});
+
+test('検査：移動・カメラ・背景', () => {
+  const s = {
+    format: 'PixelPlaySkit-v1', id: 'x', cast: { a: { type: 'character', character: 'c' }, b: { type: 'character', character: 'c' } },
+    scenes: [{ background: 'mars', actors: { a: {} }, lines: [
+      { who: 'a', text: 'Hi', ja: 'やあ', act: { a: { move: { to: 9999 } }, b: { move: 300 } }, camera: { focus: 'zed', at: 'soon' } },
+    ] }],
+  };
+  const r = validateSkit(s);
+  assert.ok(r.errors.some(e => e.includes('move.to')));
+  assert.ok(r.errors.some(e => e.includes('focus')));
+  assert.ok(r.errors.some(e => e.includes('camera.at')));
+  assert.ok(r.warnings.some(w => w.includes('mars')));
+  assert.ok(r.warnings.some(w => w.includes('出ていない役')));
+});

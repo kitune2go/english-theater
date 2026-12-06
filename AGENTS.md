@@ -114,9 +114,12 @@ PixelPlay Studio の寸劇台本と同じ `PixelPlaySkit-v1`。下の項目を�
 |---|---|
 | `level` / `theme` | 難しさ（`beginner` / `intermediate` / `advanced`）と話題 |
 | `source` | ネタ帳から選んだ話題：`{ "title": 見出し, "link": URL, "site": 配信元名 }` |
-| `cast.<役>.voice` | `lang`（既定 `en-US`。`en-GB` なども可）、`pitch`（0.5〜2）、`rate`（話す速さの倍率） |
+| `cast.<役>.voice` | `lang`（既定 `en-US`。`en-GB` なども可）、`pitch`（0.5〜2）、`rate`（話す速さの倍率）、`kokoro`（動画の声。`af_heart`・`am_puck`・`af_bella`・`am_michael`・`bf_emma`・`bm_george` など。省略時は配役の順に割り当て） |
 | `cast.<役>.name` | 画面に出す名前（英語） |
-| `scenes[].actors.<役>` | そのシーンに出る役。`x`（横位置。画面幅 1080 として px）、`motion`（シーン中の待機モーション）、`flip`（左向き）。書かない役は出ない。flip を省くと舞台の中央を向く |
+| `scenes[].actors.<役>` | そのシーンに出る役。`x`（横位置。画面幅 1080 として px。画面の外は -400〜1480）、`motion`（シーン中の待機モーション）、`flip`（左向き）。書かない役は出ない。flip を省くと舞台の中央を向く。`x: [始め, 終わり]` と `moveTime`（秒）でシーンの始めに歩いて来る・去る |
+| `scenes[].background` | 背景：`day`・`sunset`・`night`・`room`・`street`・`plain`（省略時 `night`） |
+| `scenes[].camera` | シーン開始時のカメラ：`{ "zoom": 1〜2.5, "focus": 役 か "center" }` |
+| `lines[].camera` | 台詞中のカメラ。次の節 |
 | `lines[].read` | 読み上げだけ変えたいとき（`text` と違う読み） |
 | `lines[].act` | 演技。次の節 |
 | `lines[].notes` | 口語・熟語の解説 `[{ "phrase", "ja", "note" }]`。「正解と解説を表示」で出る |
@@ -141,9 +144,37 @@ PixelPlay Studio の寸劇台本と同じ `PixelPlaySkit-v1`。下の項目を�
 | `then` | 1回再生の後に移るモーション。省略時はシーンの待機モーションへ戻る。`"hold"` で最後のコマのまま止める |
 | `keep` | `true` なら台詞が終わってもループを続ける（省略時はループ演技は台詞の終わりで待機に戻る） |
 | `emote` | 頭の上に出す短い記号（`!` `?` `…` `💢` `♪` `💦` など）。1.5秒で消える |
+| `move` | 歩いて移動：`{ "to": x, "time": 秒 }`（数だけなら行き先の x）。`time` を省くと 1 秒 320px の速さ。移動中は自動で歩き、進む向きを向き、着いたら待機に戻って一番近い相手のほうを向く。`motion` も書くと歩きの代わりにそのモーション。画面の外（`-300` や `1380`）へ動かすと退場、外から入れると登場 |
+| `face` | 向きを変える：`"left"` / `"right"` |
+
+### カメラ（lines[].camera）
+
+台詞ごとに1つ、または配列で複数。`at` は演技と同じ（`start`・`mid`・`end`・0〜1）。一度変えたカメラは次の指定かシーンの終わりまで続く。
+
+```json
+"camera": { "at": "start", "zoom": 1.6, "focus": "pink", "time": 0.8 }
+"camera": [ { "at": "start", "shake": 0.6 }, { "at": "end", "zoom": 1, "focus": "center" } ]
+```
+
+| キー | 内容 |
+|---|---|
+| `zoom` | 1（引き）〜2.5（寄り）。寄りは上半身を映す |
+| `focus` | 映す役の名前か `"center"`。役を映していると、その役が歩けばカメラも追う |
+| `time` | ズーム・移動にかける秒数（既定 0.6） |
+| `shake` | 揺らす秒数（驚き・衝撃に。0.3〜1） |
+
+演出は「意味を伝える」ために使う。目安は1本でカメラ2〜4回、移動1〜3回。驚き→`shake`、決め台詞・オチ→話し手に寄る、言い合い→2人を引きで、登場・退場→`move`。毎台詞動かすと見づらい。
 
 - 無いモーション名を書いても止まらない（シーンの待機 → `idle` の順で置き換える）が、検査で注意が出るので直す
 - 単発モーションの長さは `seconds` を見る。長いもの（3秒以上）は `at: "end"` や最後の台詞に向く
+
+## 動画（MP4）
+
+アプリの画面をそのまま撮って MP4（720x1280・英語音声＋日本語字幕）にする。声は Kokoro（無料）。
+
+- GitHub の Actions →「video」→ Run workflow（台本の id を空にすると最新回）。数分でリリース（`video-<id>`）に MP4 が置かれる
+- 手元では `python3 scripts/render-video.py [id] -o out.mp4`
+- 日次台本の担当は動画を作らなくてよい（必要なときに人が実行する）
 
 ## 書くときの目安
 
@@ -161,4 +192,4 @@ PixelPlay Studio の寸劇台本と同じ `PixelPlaySkit-v1`。下の項目を�
 5. 検査が通れば main に直接コミットしてよい（PR 不要）。コミットメッセージは `skit: 2026-12-07 The Late Train` の形
 6. GitHub Actions（`.github/workflows/validate.yml`）でも同じ検査が走る。失敗したら直す
 
-アプリを直す変更（`index.html`・`js/`・`scripts/`）は、これまでどおり PR にする。`js/` を変えたら、ブラウザの古いキャッシュを使わせないため `index.html` の `js/app.js?v=…` と `js/app.js` の `./theater.js?v=…` の版を同じ新しい値に上げる。
+アプリを直す変更（`index.html`・`js/`・`scripts/`・`.github/`）は、これまでどおり PR にする。`js/` を変えたら、ブラウザの古いキャッシュを使わせないため `index.html` の `js/app.js?v=…` と `js/app.js` の `./theater.js?v=…` の版を同じ新しい値に上げる。
