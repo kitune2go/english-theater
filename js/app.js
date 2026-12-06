@@ -398,6 +398,15 @@ function apply(s) {
   idx = 0;
   currentScene = -1;
   $('title').textContent = s.title || 'Untitled';
+  const src = $('source');
+  src.replaceChildren();
+  src.hidden = !s.source?.link;
+  if (s.source?.link) {
+    const a = document.createElement('a');
+    a.href = s.source.link; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = s.source.title + (s.source.site ? `（${s.source.site}）` : '');
+    src.append('今日のネタ元: ', a);
+  }
   $('editor').value = JSON.stringify(s, null, 2);
   clearAnswer();
   loadVoices();

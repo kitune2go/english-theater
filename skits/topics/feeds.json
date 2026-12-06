@@ -1,0 +1,20 @@
+{
+  "note": "寸劇のネタ集め（scripts/fetch-topics.mjs）の設定。見出し・短い要約・リンクだけを使い、記事本文は使わない",
+  "maxItems": 8,
+  "perFeed": 3,
+  "recentDays": 14,
+  "feeds": [
+    { "name": "BBC Technology", "url": "https://feeds.bbci.co.uk/news/technology/rss.xml" },
+    { "name": "BBC Science & Environment", "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml" },
+    { "name": "NPR Technology", "url": "https://feeds.npr.org/1019/rss.xml" },
+    { "name": "NPR Food", "url": "https://feeds.npr.org/1053/rss.xml" },
+    { "name": "The Guardian Lifestyle", "url": "https://www.theguardian.com/lifeandstyle/rss" },
+    { "name": "The Guardian Technology", "url": "https://www.theguardian.com/technology/rss" }
+  ],
+  "exclude": [
+    "dead", "death", "dies", "died", "die ", "killed", "kill", "murder", "shooting", "shot", "stabbing", "attack", "terror",
+    "war", "missile", "bomb", "crash", "collision", "accident", "disaster", "earthquake", "flood", "wildfire", "hurricane",
+    "suicide", "abuse", "assault", "rape", "victim", "funeral", "tribute", "hostage", "arrest", "charged", "court", "trial",
+    "sentenced", "jail", "prison", "police", "genocide", "famine", "cancer", "overdose", "election", "trump", "gaza", "ukraine", "israel", "russia"
+  ]
+}

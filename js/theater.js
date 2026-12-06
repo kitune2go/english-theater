@@ -79,6 +79,7 @@ export function validateSkit(s, { daily = false, assets = null } = {}) {
     if (typeof s.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s.date)) errors.push('date（YYYY-MM-DD）がありません');
     if (typeof s.title !== 'string' || !s.title.trim()) errors.push('title がありません');
   }
+  if (s.source !== undefined && (!isObj(s.source) || typeof s.source.title !== 'string' || !/^https?:\/\//.test(s.source.link || ''))) errors.push('source は { title, link（http〜）, site } にしてください');
   if (!isObj(s.cast) || !Object.keys(s.cast).length) errors.push('cast（配役）がありません');
   if (!Array.isArray(s.scenes) || !s.scenes.length) errors.push('scenes がありません');
   if (errors.length) return { errors, warnings };
