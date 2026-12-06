@@ -61,6 +61,8 @@ test('立ち位置と向き', () => {
 test('一覧は新しい日付が先', () => {
   const list = sortCatalog({ skits: [{ id: 'a', path: 'a', date: '2026-12-05' }, { id: 'b', path: 'b', date: '2026-12-06' }, { id: 'x' }] });
   assert.deepEqual(list.map(e => e.id), ['b', 'a']);
+  const same = sortCatalog({ skits: [{ id: '2026-12-06-z', path: 'z', date: '2026-12-06' }, { id: '2026-12-06-a', path: 'a', date: '2026-12-06' }] });
+  assert.deepEqual(same.map(e => e.id), ['2026-12-06-a', '2026-12-06-z'], '同じ日は後から追加した回が先');
 });
 
 test('同梱の日次台本は検査を通る', async () => {
