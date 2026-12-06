@@ -23,6 +23,8 @@ const preloaded = new Set();
 
 const sayStatus = s => { $('status').textContent = s; };
 const later = (fn, ms) => { timers.push(setTimeout(fn, ms)); };
+// Android の一部では lang が en_US（下線）になるので両方受け付ける
+const isEnglish = v => /^en(?:[-_]|$)/i.test(v.lang || '') || /english/i.test(v.name || '');
 
 async function fetchJson(url) {
   let r;
@@ -288,7 +290,8 @@ function select(i) {
 function pickVoice(role) {
   const chosen = voices.find(v => v.voiceURI === $('voice-' + role)?.value);
   if (chosen) return chosen;
-  const en = voices.filter(v => /^en(?:-|$)/i.test(v.lang));
+  if (!voices.length) voices = synth?.getVoices() || [];
+  const en = voices.filter(isEnglish);
   return en.length ? en[Object.keys(skit.cast).indexOf(role) % en.length] : null;
 }
 
@@ -306,7 +309,7 @@ function play(all) {
     u.pitch = c.voice?.pitch || 1;
     const v = pickVoice(l.who);
     if (v) u.voice = v;
-    else if (voices.length) { sayStatus('英語音声が端末にありません。英語の読み上げ音声を追加してください'); return; }
+    // 英語の声が一覧に無くても、lang=en-US を指定して端末の読み上げに任せる（多くの端末はこれで英語で読む）
 
     const cues = lineCues(l);
     const startCues = cues.filter(x => cueRatio(x.at) === 0);
@@ -346,7 +349,7 @@ function play(all) {
     u.onend = finish;
     u.onerror = e => { if (run === token && e.error !== 'interrupted' && e.error !== 'canceled') sayStatus('音声エラー: ' + e.error); };
     later(() => { if (run === token && !ended) { stop(); sayStatus('音声が応答しません。端末の読み上げ設定を確認してください'); } }, Math.max(15000, u.text.length * 180));
-    sayStatus('再生中');
+    sayStatus(v ? '再生中' : '再生中（英語の声が一覧に無いため、端末の既定の読み上げで再生）');
     synth.speak(u);
   };
   one();
@@ -380,7 +383,7 @@ function loadVoices() {
     const s = document.createElement('select');
     s.id = 'voice-' + id;
     s.add(new Option('自動選択', ''));
-    for (const v of voices.filter(v => /^en(?:-|$)/i.test(v.lang))) s.add(new Option(v.name + ' (' + v.lang + ')', v.voiceURI));
+    for (const v of voices.filter(isEnglish)) s.add(new Option(v.name + ' (' + v.lang + ')', v.voiceURI));
     s.value = old[s.id] || '';
     label.append(s);
     root.append(label);
