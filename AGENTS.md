@@ -27,6 +27,7 @@
    - 192px 版・384px 版・`character.json`・`still.png` だけをコピーする。480px 版と元画像（720px）、3D モデルは持ってこない
    - 取り込むキャラのフォルダは丸ごと入れ替える。最後に `docs/assets-index.json` を作り直す
    - 要らないモーションは `assets/import.json` の `exclude` に書く（例：ピンクちゃんの `turn-to-front`）
+   - 取り込んだ絵は `scripts/defringe.py` で切り抜きの縁を整える（髪の白いフチ・体がうっすら透けるのを直す。元の PixelPlay の素材は変えない）。キャラごとに `assets/import.json` の `defringe` で `{ "low": 40, "high": 235 }` の強さを変えたり `false` で止めたりできる
 3. `node scripts/validate-skits.mjs` と `node --test tests/*.test.mjs` を通して PR にする
 
 アプリは既定で同じサイトの `assets/` を読む。試験用に `?assets=<URL>` で別の配信元に切り替えられる。

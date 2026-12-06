@@ -48,8 +48,9 @@ body.render{margin:0;background:#101827;width:720px;height:1280px;overflow:hidde
 #card .c2{font-weight:bold;font-size:32px}
 #card .c3{color:#b9cbe0;font-size:28px}
 #card .c4{color:#a0ebce;font-weight:bold;font-size:30px;margin-top:60px}
-.actor{position:absolute;bottom:4%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;transition:filter .2s,opacity .2s;opacity:.82}
-.actor.active{opacity:1;filter:drop-shadow(0 0 10px #a0ebce88)}
+.actor{position:absolute;bottom:4%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;transition:filter .2s}
+.actor.active{opacity:1}
+.actor.active .name{background:#a0ebce;color:#102a25;font-weight:bold}
 .actor img{display:block;width:100%;height:auto;image-rendering:auto}
 .actor .name{position:absolute;bottom:-2px;background:#101827cc;padding:2px 10px;border-radius:20px;font-size:13px;white-space:nowrap}
 .actor .ball{width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#f0a83c);margin-bottom:22px}
@@ -129,6 +130,6 @@ select{max-width:100%}
     </details>
   </section>
 </main>
-<script type="module" src="js/app.js?v=20261206h"></script>
+<script type="module" src="js/app.js?v=20261206i"></script>
 </body>
 </html>

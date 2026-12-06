@@ -77,4 +77,11 @@ outCatalog.note = 'scripts/import-assets.mjs で PixelPlay Studio から取り�
 await writeFile(outCatalogPath, JSON.stringify(outCatalog, null, 1) + '\n');
 console.log(`コピーしたファイル: ${files}`);
 
+// 切り抜きの縁を整える（白いフチ・半透明の体を直す。設定は assets/import.json の defringe）
+const dirs = targets.map(t => path.basename(path.dirname(t.path)));
+try {
+  execFileSync('python3', [path.join(root, 'scripts/defringe.py'), ...dirs], { stdio: 'inherit' });
+} catch (e) {
+  console.warn('縁の整えを省略（python3 と numpy・Pillow が必要）: ' + e.message);
+}
 execFileSync(process.execPath, [path.join(root, 'scripts/sync-assets-index.mjs')], { stdio: 'inherit' });
