@@ -49,7 +49,7 @@ GitHub Actions（`.github/workflows/topics.yml`）が毎朝 5:00（日本時間�
 
 - ファイル：`skits/<YYYY-MM-DD>-<英小文字の題名>.json`（例 `skits/2026-12-06-missing-wallet.json`）
 - `id` はファイル名から `.json` を除いたもの。`date` は公開日（日本時間）。定期自動制作のみ1日1本。ユーザーの明示的な手動制作・登録依頼には回数制限を設けず、同日でも異なる一意の `id` で追加する。既存作品は上書きしない。自動制作は当日の作品が既にあれば重複防止のためスキップしてよい。
-- `skits/catalog.json` の `skits` 配列に1件追記する（並び順は自由。アプリは日付の新しい順、同日はID順に並べる）
+- `skits/catalog.json` の `skits` 配列に1件追記する（並び順は自由。アプリは日付の新しい順、同じ日付は目録で後に追加したものを先に並べ、いちばん上を最初に出す）
 
 ```json
 { "id": "2026-12-07-late-train", "date": "2026-12-07", "title": "The Late Train", "level": "beginner", "path": "skits/2026-12-07-late-train.json" }

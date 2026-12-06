@@ -1,7 +1,7 @@
 import {
   CHARACTER_FORMAT, DEFAULT_ASSET_BASE, chooseSize, cueRatio, estimateSpeechSeconds, flattenLines,
   frameAt, lineCues, pickFrames, resolveMotion, sceneBaseMotion, sortCatalog, stagePlacement, validateSkit,
-} from './theater.js?v=20261206f';
+} from './theater.js?v=20261206g';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);

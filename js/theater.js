@@ -183,10 +183,12 @@ export function estimateSpeechSeconds(text, rate = 1) {
   return Math.max(0.8, (words * 0.36 + 0.3) / (rate || 1));
 }
 
-// 寸劇一覧を新しい順に。date が無いものは最後。
+// 寸劇一覧を新しい順に。同じ日付は目録で後に追加したものが先。date が無いものは最後。
 export function sortCatalog(catalog) {
   const list = Array.isArray(catalog?.skits) ? catalog.skits.filter(e => isObj(e) && e.id && e.path) : [];
-  return list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(a.id).localeCompare(String(b.id)));
+  return list.map((e, i) => [e, i])
+    .sort(([a, i], [b, j]) => String(b.date || '').localeCompare(String(a.date || '')) || j - i)
+    .map(([e]) => e);
 }
 
 // 立ち位置（0〜100%）と向き。x が無ければ等間隔。flip が無ければ舞台の中央を向く。
