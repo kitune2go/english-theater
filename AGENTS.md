@@ -34,7 +34,7 @@
 
 ## ネタ帳（毎朝自動）
 
-GitHub Actions（`.github/workflows/topics.yml`）が毎朝 5:00（日本時間）に英語ニュースの RSS から話題を集め、`skits/topics/<YYYY-MM-DD>.json` にコミットする。配信元と除外語は `skits/topics/feeds.json`。
+GitHub Actions（`.github/workflows/topics.yml`）が毎朝 4:43ごろ（日本時間）に英語ニュースの RSS から話題を集め、`skits/topics/<YYYY-MM-DD>.json` にコミットする。配信元と除外語は `skits/topics/feeds.json`。GitHub の定時実行は遅れることがあるので、日次台本を書く時点でネタ帳が無ければ、Actions の「topics」を手動実行（Run workflow）してから読むか、日常の題材で書く。
 
 ```json
 { "date": "2026-12-07", "items": [ { "title": "Robot learns to fold laundry", "summary": "…", "link": "https://…", "source": "BBC Technology", "published": "…" } ] }

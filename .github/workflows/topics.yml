@@ -1,8 +1,9 @@
 name: topics
-# 毎朝 5:00（日本時間）に寸劇のネタ帳 skits/topics/<日付>.json を作ってコミットする
+# 毎朝 4:43ごろ（日本時間）に寸劇のネタ帳 skits/topics/<日付>.json を作ってコミットする
+# 定時実行は混み合う「0分」を避ける（GitHub の schedule は0分ちょうどだと遅延・取りこぼしが起きやすい）
 on:
   schedule:
-    - cron: '0 20 * * *'
+    - cron: '43 19 * * *'
   workflow_dispatch:
 permissions:
   contents: write
