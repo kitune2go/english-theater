@@ -1,6 +1,6 @@
 # AGENTS.md — English Theater
 
-毎日1本、英語の寸劇を公開する聴解練習サイト。このファイルは、日次台本を書く AI（主に ChatGPT）と、アプリを直す AI（主に Claude）に向けた作業手順です。
+自動制作は毎日1本、手動制作は回数制限なしで英語の寸劇を公開する聴解練習サイト。このファイルは、日次台本を書く AI（主に ChatGPT）と、アプリを直す AI（主に Claude）に向けた作業手順です。
 
 ## 役割分担（変えない）
 
@@ -47,8 +47,8 @@ GitHub Actions（`.github/workflows/topics.yml`）が毎朝 5:00（日本時間�
 ## 日次台本の置き方
 
 - ファイル：`skits/<YYYY-MM-DD>-<英小文字の題名>.json`（例 `skits/2026-12-06-missing-wallet.json`）
-- `id` はファイル名から `.json` を除いたもの。`date` は公開日（日本時間）。1日1本
-- `skits/catalog.json` の `skits` 配列に1件追記する（並び順は自由。アプリは日付の新しい順に並べ、最新回を最初に出す）
+- `id` はファイル名から `.json` を除いたもの。`date` は公開日（日本時間）。定期自動制作のみ1日1本。ユーザーの明示的な手動制作・登録依頼には回数制限を設けず、同日でも異なる一意の `id` で追加する。既存作品は上書きしない。自動制作は当日の作品が既にあれば重複防止のためスキップしてよい。
+- `skits/catalog.json` の `skits` 配列に1件追記する（並び順は自由。アプリは日付の新しい順、同日はID順に並べる）
 
 ```json
 { "id": "2026-12-07-late-train", "date": "2026-12-07", "title": "The Late Train", "level": "beginner", "path": "skits/2026-12-07-late-train.json" }
