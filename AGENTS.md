@@ -11,7 +11,7 @@
 | ChatGPT | 毎日の教材（台本・日本語字幕・口語解説）の生成と登録 |
 
 - 素材（キャラの絵）は PixelPlay Studio で作り、`scripts/import-assets.mjs` でこのリポジトリの `assets/` に取り込む。`assets/` を手で編集しない（PixelPlay Studio は非公開・アクセス保護つきなので、公開サイトから直接は読めない）
-- 日次台本の担当は `skits/` と `skits/catalog.json` だけを変更する。`index.html`・`js/`・`scripts/`・`assets/` は変更しない
+- 日次台本の担当は `skits/` の台本と `skits/catalog.json` だけを変更する（`skits/topics/` は読むだけ）。`index.html`・`js/`・`scripts/`・`assets/` は変更しない
 - 新しいキャラやモーションが欲しいときは、PixelPlay Studio 側で作って素材目録に登録し、取り込みを依頼する。アプリ本体の改修はいらない
 
 ## 使えるキャラとモーションの調べ方
@@ -29,6 +29,20 @@
 3. `node scripts/validate-skits.mjs` と `node --test tests/*.test.mjs` を通して PR にする
 
 アプリは既定で同じサイトの `assets/` を読む。試験用に `?assets=<URL>` で別の配信元に切り替えられる。
+
+## ネタ帳（毎朝自動）
+
+GitHub Actions（`.github/workflows/topics.yml`）が毎朝 5:00（日本時間）に英語ニュースの RSS から話題を集め、`skits/topics/<YYYY-MM-DD>.json` にコミットする。配信元と除外語は `skits/topics/feeds.json`。
+
+```json
+{ "date": "2026-12-07", "items": [ { "title": "Robot learns to fold laundry", "summary": "…", "link": "https://…", "source": "BBC Technology", "published": "…" } ] }
+```
+
+- その日のネタ帳から **1つ選んで** 寸劇にする。どれも寸劇に向かなければ、ネタ帳を使わず日常の場面で書いてよい（その場合 `source` は書かない）
+- **記事の文章は台本に使わない**。使うのは話題だけ。台本は「その話題を見聞きした登場人物の日常会話」としてオリジナルで書く（例：洗濯物をたたむロボットのニュース → 洗濯が面倒な2人の会話）
+- 事故・事件・訃報・戦争・政治・病気などの重い話題は除外語で外してあるが、残っていても選ばない
+- 選んだ話題は台本の `source` に書く（アプリに「今日のネタ元」としてリンクが出る）
+- ネタ帳のファイルは変更しない
 
 ## 日次台本の置き方
 
@@ -98,6 +112,7 @@ PixelPlay Studio の寸劇台本と同じ `PixelPlaySkit-v1`。下の項目を�
 | キー | 内容 |
 |---|---|
 | `level` / `theme` | 難しさ（`beginner` / `intermediate` / `advanced`）と話題 |
+| `source` | ネタ帳から選んだ話題：`{ "title": 見出し, "link": URL, "site": 配信元名 }` |
 | `cast.<役>.voice` | `lang`（既定 `en-US`。`en-GB` なども可）、`pitch`（0.5〜2）、`rate`（話す速さの倍率） |
 | `cast.<役>.name` | 画面に出す名前（英語） |
 | `scenes[].actors.<役>` | そのシーンに出る役。`x`（横位置。画面幅 1080 として px）、`motion`（シーン中の待機モーション）、`flip`（左向き）。書かない役は出ない。flip を省くと舞台の中央を向く |
@@ -138,10 +153,11 @@ PixelPlay Studio の寸劇台本と同じ `PixelPlaySkit-v1`。下の項目を�
 
 ## 検査と登録の手順
 
-1. 台本ファイルを作り、`skits/catalog.json` に追記する
-2. `node scripts/validate-skits.mjs` を実行し、エラー 0 を確認する（注意は直せるものは直す）
-3. `node --test tests/*.test.mjs` も通ることを確認する
-4. 検査が通れば main に直接コミットしてよい（PR 不要）。コミットメッセージは `skit: 2026-12-07 The Late Train` の形
-5. GitHub Actions（`.github/workflows/validate.yml`）でも同じ検査が走る。失敗したら直す
+1. `skits/topics/<今日の日付>.json` を読んで話題を1つ選ぶ（無ければ自由に書く）
+2. 台本ファイルを作り、`skits/catalog.json` に追記する
+3. `node scripts/validate-skits.mjs` を実行し、エラー 0 を確認する（注意は直せるものは直す）
+4. `node --test tests/*.test.mjs` も通ることを確認する
+5. 検査が通れば main に直接コミットしてよい（PR 不要）。コミットメッセージは `skit: 2026-12-07 The Late Train` の形
+6. GitHub Actions（`.github/workflows/validate.yml`）でも同じ検査が走る。失敗したら直す
 
 アプリを直す変更（`index.html`・`js/`・`scripts/`）は、これまでどおり PR にする。

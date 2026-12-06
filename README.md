@@ -28,6 +28,8 @@ GitHub Pages（main ブランチのルート）で公開する。ビルドは不
 | `index.html` / `js/app.js` | 画面と再生 |
 | `js/theater.js` | 台本の検査・演技の解釈・モーション選択など（DOM なし。検査スクリプトとテストでも使う） |
 | `skits/` | 日次台本と一覧 `catalog.json` |
+| `skits/topics/` | 毎朝のネタ帳（RSS から自動生成、設定は `feeds.json`） |
+| `scripts/fetch-topics.mjs` / `js/topics.js` | ネタ集め（`.github/workflows/topics.yml` で毎朝実行） |
 | `assets/` | キャラ素材（取り込み専用） |
 | `scripts/import-assets.mjs` | PixelPlay Studio からの素材の取り込み |
 | `docs/assets-index.json` | 使えるキャラとモーションの一覧（取り込み時に自動生成） |

@@ -1,0 +1,29 @@
+name: topics
+# 毎朝 5:00（日本時間）に寸劇のネタ帳 skits/topics/<日付>.json を作ってコミットする
+on:
+  schedule:
+    - cron: '0 20 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: topics
+  cancel-in-progress: false
+jobs:
+  topics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/fetch-topics.mjs
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add skits/topics
+          if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+          git commit -m "topics: $(TZ=Asia/Tokyo date +%F)"
+          git pull --rebase origin main
+          git push
