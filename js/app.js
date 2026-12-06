@@ -1,7 +1,7 @@
 import {
   CHARACTER_FORMAT, DEFAULT_ASSET_BASE, chooseSize, cueRatio, estimateSpeechSeconds, flattenLines,
   frameAt, lineCues, pickFrames, resolveMotion, sceneBaseMotion, sortCatalog, stagePlacement, validateSkit,
-} from './theater.js?v=20261206e';
+} from './theater.js?v=20261206f';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -39,11 +39,11 @@ const later = (fn, ms) => { timers.push(setTimeout(fn, ms)); };
 // Android の一部では lang が en_US（下線）になるので両方受け付ける
 const isEnglish = v => /^en(?:[-_]|$)/i.test(v.lang || '') || /english/i.test(v.name || '');
 
-async function fetchJson(url) {
+async function fetchJson(url, { fresh = false } = {}) {
   let r;
   try {
     const signal = AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined;
-    r = await fetch(url, { signal });
+    r = await fetch(url, { signal, ...(fresh ? { cache: 'no-store' } : {}) });
   } catch (e) {
     throw new Error(e?.name === 'TimeoutError' ? '時間切れ' : '接続できません（配信元のアクセス保護・CORS・URL を確認）');
   }
@@ -491,7 +491,7 @@ function apply(s) {
 
 async function openEpisode(entry) {
   try {
-    apply(await fetchJson(entry.path));
+    apply(await fetchJson(entry.path, { fresh: true }));
     $('episode').value = entry.id;
     const q = new URLSearchParams(location.search);
     q.set('skit', entry.id);
@@ -501,7 +501,7 @@ async function openEpisode(entry) {
 
 async function loadEpisodes() {
   try {
-    episodes = sortCatalog(await fetchJson('skits/catalog.json'));
+    episodes = sortCatalog(await fetchJson('skits/catalog.json', { fresh: true }));
   } catch (e) {
     $('title').textContent = '寸劇一覧を読めません';
     sayStatus(e.message + '（HTTP サーバーで開いてください）');
