@@ -1,8 +1,12 @@
 name: topics
-# 毎朝 5:00（日本時間）に寸劇のネタ帳 skits/topics/<日付>.json を作ってコミットする
+# 毎朝（日本時間）寸劇のネタ帳 skits/topics/<日付>.json を作ってコミットする
+# GitHub の schedule は遅延・取りこぼしがあるので、混み合う「0分」を避けて3回仕掛ける。
+# 2回目以降は、当日のネタ帳がもうあれば何もしない（手動実行は常に取り直す）
 on:
   schedule:
-    - cron: '0 20 * * *'
+    - cron: '43 19 * * *'   # 4:43
+    - cron: '17 20 * * *'   # 5:17（予備）
+    - cron: '51 20 * * *'   # 5:51（予備）
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,11 +18,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: 当日分があるか確かめる
+        id: check
+        run: |
+          f="skits/topics/$(TZ=Asia/Tokyo date +%F).json"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "$f" ]; then
+            echo "$f はもうあるので取得しない"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.check.outputs.skip != 'true'
+        uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/fetch-topics.mjs
+      - if: steps.check.outputs.skip != 'true'
+        run: node scripts/fetch-topics.mjs
       - name: commit
+        if: steps.check.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
