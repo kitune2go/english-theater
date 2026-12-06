@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "skits": [
+    {
+      "id": "2026-12-06-missing-wallet",
+      "date": "2026-12-06",
+      "title": "The Missing Wallet",
+      "level": "beginner",
+      "path": "skits/2026-12-06-missing-wallet.json"
+    }
+  ]
+}

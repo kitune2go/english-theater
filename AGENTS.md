@@ -1,0 +1,139 @@
+# AGENTS.md — English Theater
+
+毎日1本、英語の寸劇を公開する聴解練習サイト。このファイルは、日次台本を書く AI（主に ChatGPT）と、アプリを直す AI（主に Claude）に向けた作業手順です。
+
+## 役割分担（変えない）
+
+| 担当 | 範囲 |
+|---|---|
+| PixelPlay Studio（別リポジトリ） | キャラ・背景・モーションの制作と管理。共通素材の供給元 |
+| Claude | このリポジトリのアプリ（UI・演出・再生機構・検査） |
+| ChatGPT | 毎日の教材（台本・日本語字幕・口語解説）の生成と登録 |
+
+- 素材（画像）はこのリポジトリにコピーしない。PixelPlay Studio の配信元から実行時に読む
+- 日次台本の担当は `skits/` と `skits/catalog.json` だけを変更する。`index.html`・`js/`・`scripts/` は変更しない
+- 新しいキャラやモーションが欲しいときは、PixelPlay Studio 側で作って素材目録に登録する。このリポジトリの改修はいらない
+
+## 使えるキャラとモーションの調べ方
+
+1. まず **`docs/assets-index.json`** を見る。キャラID（`characters[].id`）とモーション名（`motions[].name`）、ループするか（`loop`）、長さ（`seconds`）が載っている
+2. 一覧が古いと思ったら、更新する：`node scripts/sync-assets-index.mjs`（配信元から取得）。手元に PixelPlay Studio があれば `node scripts/sync-assets-index.mjs ../pixel-play-studio`
+3. 元データは PixelPlay Studio の `assets/catalog.json`（ID → `character.json` の場所）と、各 `character.json` の `motions`
+
+配信元の既定は `https://pixel-play-studio-preview.vercel.app/`。アプリでは `?assets=<URL>` で切り替えられる。
+
+## 日次台本の置き方
+
+- ファイル：`skits/<YYYY-MM-DD>-<英小文字の題名>.json`（例 `skits/2026-12-06-missing-wallet.json`）
+- `id` はファイル名から `.json` を除いたもの。`date` は公開日（日本時間）。1日1本
+- `skits/catalog.json` の `skits` 配列に1件追記する（並び順は自由。アプリは日付の新しい順に並べ、最新回を最初に出す）
+
+```json
+{ "id": "2026-12-07-late-train", "date": "2026-12-07", "title": "The Late Train", "level": "beginner", "path": "skits/2026-12-07-late-train.json" }
+```
+
+## 台本の形式（PixelPlaySkit-v1 ＋ 英語学習用の項目）
+
+PixelPlay Studio の寸劇台本と同じ `PixelPlaySkit-v1`。下の項目を足している（PixelPlay 側では無視される）。
+
+```json
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-07-late-train",
+  "date": "2026-12-07",
+  "title": "The Late Train",
+  "level": "beginner",
+  "theme": "通勤",
+  "cast": {
+    "pink": { "type": "character", "character": "char.pink-girl", "name": "Pink", "voice": { "lang": "en-US", "pitch": 1.15 } },
+    "cat":  { "type": "character", "character": "char.black-cat",  "name": "Cat",  "voice": { "lang": "en-US", "pitch": 0.85 } }
+  },
+  "scenes": [
+    {
+      "id": "platform",
+      "actors": {
+        "pink": { "x": 330, "motion": "idle" },
+        "cat":  { "x": 760, "motion": "idle", "flip": true }
+      },
+      "lines": [
+        {
+          "who": "pink",
+          "text": "Ugh, the train's late again.",
+          "ja": "うわ、また電車遅れてる。",
+          "act": {
+            "pink": { "motion": "damage", "at": "start" },
+            "cat":  { "emote": "…", "at": "end" }
+          },
+          "notes": [
+            { "phrase": "Ugh", "ja": "うわっ／もう", "note": "うんざりした気持ち" }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+### 必須
+
+| キー | 内容 |
+|---|---|
+| `format` | `"PixelPlaySkit-v1"` |
+| `id` / `date` / `title` | 上の「置き方」のとおり。title は英語 |
+| `cast.<役>` | 役の名前は英小文字・数字・ハイフン。`type: "character"` と `character`（`docs/assets-index.json` のID） |
+| `scenes[].lines[].who` | 話す役 |
+| `scenes[].lines[].text` | 英文（字幕・聞き取りの正解） |
+| `scenes[].lines[].ja` | 日本語字幕 |
+
+### 任意
+
+| キー | 内容 |
+|---|---|
+| `level` / `theme` | 難しさ（`beginner` / `intermediate` / `advanced`）と話題 |
+| `cast.<役>.voice` | `lang`（既定 `en-US`。`en-GB` なども可）、`pitch`（0.5〜2）、`rate`（話す速さの倍率） |
+| `cast.<役>.name` | 画面に出す名前（英語） |
+| `scenes[].actors.<役>` | そのシーンに出る役。`x`（横位置。画面幅 1080 として px）、`motion`（シーン中の待機モーション）、`flip`（左向き）。書かない役は出ない。flip を省くと舞台の中央を向く |
+| `lines[].read` | 読み上げだけ変えたいとき（`text` と違う読み） |
+| `lines[].act` | 演技。次の節 |
+| `lines[].notes` | 口語・熟語の解説 `[{ "phrase", "ja", "note" }]`。「正解と解説を表示」で出る |
+| `lines[].after` | 台詞の後の間（秒）。省略時 0.3 秒、終わりに演技があれば 1 秒 |
+
+### 演技（act）
+
+話し手だけでなく、聞き手のリアクションも書ける。**動きや表情から意味が推測できるように付ける**のが目的なので、1本に数か所は入れる。
+
+```json
+"act": {
+  "pink": { "motion": "walk", "at": "start" },
+  "cat": [ { "emote": "?", "at": "mid" }, { "motion": "jump", "at": "end", "then": "idle" } ]
+}
+```
+
+| キー | 内容 |
+|---|---|
+| `motion` | モーション名（`docs/assets-index.json`）。文字列だけ書くと「台詞の開始時にそのモーション」 |
+| `at` | いつ始めるか：`"start"`（既定）・`"mid"`・`"end"`、または 0〜1 の数（台詞の中の割合） |
+| `loop` | `true` でループ、`false` で1回。省略時はモーション本来の設定 |
+| `then` | 1回再生の後に移るモーション。省略時はシーンの待機モーションへ戻る。`"hold"` で最後のコマのまま止める |
+| `keep` | `true` なら台詞が終わってもループを続ける（省略時はループ演技は台詞の終わりで待機に戻る） |
+| `emote` | 頭の上に出す短い記号（`!` `?` `…` `💢` `♪` `💦` など）。1.5秒で消える |
+
+- 無いモーション名を書いても止まらない（シーンの待機 → `idle` の順で置き換える）が、検査で注意が出るので直す
+- 単発モーションの長さは `seconds` を見る。長いもの（3秒以上）は `at: "end"` や最後の台詞に向く
+
+## 書くときの目安
+
+- 1本 6〜10 台詞、2〜3人。映画やドラマの台詞の引き写しはしない（オリジナルで書く）
+- 日常の自然な口語。短縮形・つなぎ言葉・決まり文句を入れ、`notes` で1台詞1〜2個説明する
+- `ja` は直訳でなく、場面に合う自然な日本語字幕
+- ディクテーションの正解は `text` なので、記号や綴りは標準的に（`gonna` などの崩しは `notes` で説明）
+
+## 検査と登録の手順
+
+1. 台本ファイルを作り、`skits/catalog.json` に追記する
+2. `node scripts/validate-skits.mjs` を実行し、エラー 0 を確認する（注意は直せるものは直す）
+3. `node --test tests/*.test.mjs` も通ることを確認する
+4. 検査が通れば main に直接コミットしてよい（PR 不要）。コミットメッセージは `skit: 2026-12-07 The Late Train` の形
+5. GitHub Actions（`.github/workflows/validate.yml`）でも同じ検査が走る。失敗したら直す
+
+アプリを直す変更（`index.html`・`js/`・`scripts/`）は、これまでどおり PR にする。

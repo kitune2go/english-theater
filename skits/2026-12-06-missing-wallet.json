@@ -1,0 +1,105 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-06-missing-wallet",
+  "date": "2026-12-06",
+  "title": "The Missing Wallet",
+  "level": "beginner",
+  "theme": "探し物",
+  "cast": {
+    "pink": {
+      "type": "character",
+      "character": "char.pink-girl",
+      "name": "Pink",
+      "voice": { "lang": "en-US", "pitch": 1.15 }
+    },
+    "cat": {
+      "type": "character",
+      "character": "char.black-cat",
+      "name": "Cat",
+      "voice": { "lang": "en-US", "pitch": 0.85 }
+    }
+  },
+  "scenes": [
+    {
+      "id": "main",
+      "actors": {
+        "pink": { "x": 330, "motion": "idle" },
+        "cat": { "x": 760, "motion": "idle", "flip": true }
+      },
+      "lines": [
+        {
+          "who": "pink",
+          "text": "Hey, have you seen my wallet?",
+          "ja": "ねえ、私の財布見なかった？",
+          "act": {
+            "pink": { "motion": "walk", "at": "start" },
+            "cat": { "emote": "?", "at": "end" }
+          },
+          "notes": [
+            { "phrase": "have you seen ~?", "ja": "〜を見かけた？", "note": "探し物を聞くときの定番。現在完了で「今までに」の意味" }
+          ]
+        },
+        {
+          "who": "cat",
+          "text": "Didn't you leave it in the car?",
+          "ja": "車の中に置いてきたんじゃない？",
+          "act": {
+            "cat": { "emote": "…", "at": "start" },
+            "pink": { "motion": "turn-to-front", "at": "end", "then": "idle" }
+          },
+          "notes": [
+            { "phrase": "Didn't you ~?", "ja": "〜したんじゃないの？", "note": "否定疑問。相手がそうしたと思っているときに使う" },
+            { "phrase": "leave it in ~", "ja": "〜に置き忘れる" }
+          ]
+        },
+        {
+          "who": "pink",
+          "text": "I thought I put it in my bag.",
+          "ja": "バッグに入れたと思ったんだけど。",
+          "act": {
+            "pink": { "motion": "idle-45-step", "at": "start", "loop": true }
+          },
+          "notes": [
+            { "phrase": "I thought ~", "ja": "〜だと思ったのに", "note": "思い込みが外れたときの言い方" }
+          ]
+        },
+        {
+          "who": "cat",
+          "text": "Well, check your pockets.",
+          "ja": "じゃあ、ポケットを確認してみなよ。",
+          "act": {
+            "cat": { "motion": "walk", "at": "start" },
+            "pink": { "emote": "!", "at": "end" }
+          },
+          "notes": [
+            { "phrase": "Well,", "ja": "じゃあ／まあ", "note": "考えながら提案するときのつなぎ言葉" }
+          ]
+        },
+        {
+          "who": "pink",
+          "text": "Oh... Here it is.",
+          "read": "Oh... Here it is!",
+          "ja": "あっ……あった。",
+          "act": {
+            "pink": { "motion": "jump", "at": "mid" }
+          },
+          "notes": [
+            { "phrase": "Here it is.", "ja": "あった／はい、これ", "note": "見つけたとき・物を渡すときの決まり文句" }
+          ]
+        },
+        {
+          "who": "cat",
+          "text": "Seriously?",
+          "ja": "マジで？",
+          "act": {
+            "cat": { "emote": "💢", "at": "start" },
+            "pink": { "motion": "damage", "at": "end" }
+          },
+          "notes": [
+            { "phrase": "Seriously?", "ja": "マジで？／本気？", "note": "あきれ・驚き。上げ調子で言う" }
+          ]
+        }
+      ]
+    }
+  ]
+}

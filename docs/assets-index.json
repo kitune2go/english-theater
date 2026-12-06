@@ -1,0 +1,289 @@
+{
+  "note": "scripts/sync-assets-index.mjs で自動生成。手で編集しない。台本の配役 character には id、演技 motion には motions[].name を使う",
+  "source": "PixelPlay Studio（ローカル）",
+  "characters": [
+    {
+      "id": "char.pink-girl",
+      "name": "ピンク髪の少女",
+      "facing": "right",
+      "scale": 1,
+      "motions": [
+        {
+          "name": "idle",
+          "label": "待機",
+          "loop": true,
+          "fps": 12,
+          "frames": 24,
+          "seconds": 2,
+          "group": "basic"
+        },
+        {
+          "name": "walk",
+          "label": "歩き",
+          "loop": true,
+          "fps": 12,
+          "frames": 15,
+          "seconds": 1.3,
+          "group": "basic"
+        },
+        {
+          "name": "run",
+          "label": "走り",
+          "loop": true,
+          "fps": 24,
+          "frames": 76,
+          "seconds": 3.2,
+          "group": "basic"
+        },
+        {
+          "name": "jump",
+          "label": "ジャンプ",
+          "loop": false,
+          "fps": 24,
+          "frames": 97,
+          "seconds": 4,
+          "group": "basic"
+        },
+        {
+          "name": "damage",
+          "label": "ダメージ",
+          "loop": false,
+          "fps": 24,
+          "frames": 24,
+          "seconds": 1,
+          "group": "basic"
+        },
+        {
+          "name": "idle-45",
+          "label": "45度待機",
+          "loop": false,
+          "fps": 24,
+          "frames": 145,
+          "seconds": 6,
+          "group": "event"
+        },
+        {
+          "name": "idle-45-step",
+          "label": "45度待機（足踏み）",
+          "loop": false,
+          "fps": 24,
+          "frames": 145,
+          "seconds": 6,
+          "group": "event"
+        },
+        {
+          "name": "sleepy",
+          "label": "寝てねーわ（居眠り）",
+          "loop": false,
+          "fps": 24,
+          "frames": 145,
+          "seconds": 6,
+          "group": "event"
+        },
+        {
+          "name": "turn-to-front",
+          "label": "振り向き（横→正面）",
+          "loop": false,
+          "fps": 18,
+          "frames": 18,
+          "seconds": 1,
+          "group": "event"
+        }
+      ]
+    },
+    {
+      "id": "char.black-cat",
+      "name": "黒猫",
+      "facing": "right",
+      "scale": 0.85,
+      "motions": [
+        {
+          "name": "idle",
+          "label": "待機",
+          "loop": true,
+          "fps": 12,
+          "frames": 108,
+          "seconds": 9,
+          "group": "basic"
+        },
+        {
+          "name": "walk",
+          "label": "歩き",
+          "loop": true,
+          "fps": 12,
+          "frames": 14,
+          "seconds": 1.2,
+          "group": "basic"
+        }
+      ]
+    },
+    {
+      "id": "char.cogito-oneesan",
+      "name": "cogito-oneesan",
+      "facing": "right",
+      "scale": 1,
+      "motions": [
+        {
+          "name": "idle",
+          "label": "待機",
+          "loop": true,
+          "fps": 12,
+          "frames": 48,
+          "seconds": 4,
+          "group": "basic"
+        },
+        {
+          "name": "walk",
+          "label": "歩行",
+          "loop": true,
+          "fps": 12,
+          "frames": 50,
+          "seconds": 4.2,
+          "group": "basic"
+        },
+        {
+          "name": "idle-45",
+          "label": "斜め45度待機",
+          "loop": true,
+          "fps": 12,
+          "frames": 72,
+          "seconds": 6,
+          "group": "basic"
+        }
+      ]
+    },
+    {
+      "id": "char.penguin-3d",
+      "name": "ペンギン（3D）",
+      "facing": "right",
+      "scale": 0.65,
+      "motions": [
+        {
+          "name": "idle",
+          "label": "待機",
+          "loop": true,
+          "fps": 12,
+          "frames": 29,
+          "seconds": 2.4,
+          "group": "basic"
+        },
+        {
+          "name": "walk",
+          "label": "歩行",
+          "loop": true,
+          "fps": 12,
+          "frames": 21,
+          "seconds": 1.8,
+          "group": "basic"
+        },
+        {
+          "name": "jump",
+          "label": "小ジャンプ",
+          "loop": false,
+          "fps": 12,
+          "frames": 18,
+          "seconds": 1.5,
+          "group": "basic"
+        },
+        {
+          "name": "damage",
+          "label": "はばたき（ダメージ）",
+          "loop": false,
+          "fps": 12,
+          "frames": 18,
+          "seconds": 1.5,
+          "group": "basic"
+        },
+        {
+          "name": "flap",
+          "label": "はばたき",
+          "loop": true,
+          "fps": 12,
+          "frames": 18,
+          "seconds": 1.5,
+          "group": "action"
+        },
+        {
+          "name": "idle-45",
+          "label": "斜め45度待機",
+          "loop": true,
+          "fps": 12,
+          "frames": 29,
+          "seconds": 2.4,
+          "group": "basic"
+        },
+        {
+          "name": "idle-front",
+          "label": "正面待機",
+          "loop": true,
+          "fps": 12,
+          "frames": 29,
+          "seconds": 2.4,
+          "group": "basic"
+        },
+        {
+          "name": "flap-front",
+          "label": "正面はばたき",
+          "loop": true,
+          "fps": 12,
+          "frames": 18,
+          "seconds": 1.5,
+          "group": "action"
+        }
+      ]
+    },
+    {
+      "id": "char.dekotora-shigure",
+      "name": "デコトラ（水袋しぐれ号）",
+      "facing": "right",
+      "scale": 1,
+      "motions": [
+        {
+          "name": "drive",
+          "label": "走る（真横）",
+          "loop": true,
+          "fps": 12,
+          "frames": 24,
+          "seconds": 2,
+          "group": "basic"
+        },
+        {
+          "name": "idle",
+          "label": "停車・アイドリング（真横）",
+          "loop": true,
+          "fps": 12,
+          "frames": 12,
+          "seconds": 1,
+          "group": "basic"
+        },
+        {
+          "name": "drive-left",
+          "label": "走る（真横・左向き）",
+          "loop": true,
+          "fps": 12,
+          "frames": 24,
+          "seconds": 2,
+          "group": "basic"
+        },
+        {
+          "name": "idle-left",
+          "label": "停車・アイドリング（左向き）",
+          "loop": true,
+          "fps": 12,
+          "frames": 12,
+          "seconds": 1,
+          "group": "basic"
+        },
+        {
+          "name": "idle-45",
+          "label": "停車（斜め前）",
+          "loop": true,
+          "fps": 12,
+          "frames": 12,
+          "seconds": 1,
+          "group": "basic"
+        }
+      ]
+    }
+  ]
+}
