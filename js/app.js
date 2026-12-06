@@ -1,7 +1,7 @@
 import {
   CHARACTER_FORMAT, DEFAULT_ASSET_BASE, chooseSize, cueRatio, estimateSpeechSeconds, flattenLines,
   frameAt, lineCues, pickFrames, resolveMotion, sceneBaseMotion, sortCatalog, stagePlacement, validateSkit,
-} from './theater.js?v=20261206c';
+} from './theater.js?v=20261206d';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -22,7 +22,19 @@ const catalogCache = new Map(); // 配信元 → Promise<catalog>
 const charCache = new Map();    // character.json の URL → Promise<character>
 const preloaded = new Set();
 
-const sayStatus = s => { $('status').textContent = s; };
+const sayStatus = s => { $('status').textContent = s; log('状態: ' + s); };
+// ?debug=1 で画面に記録を出す（スマホでの不具合の切り分け用）
+const debugLog = [];
+const debugOn = params.get('debug') === '1';
+function log(msg) {
+  const t = (performance.now() / 1000).toFixed(1);
+  debugLog.push(`${t}s ${msg}`);
+  if (debugLog.length > 80) debugLog.shift();
+  if (debugOn) { const el = document.getElementById('debug'); if (el) el.textContent = debugLog.join('\n'); }
+}
+addEventListener('error', e => log('エラー: ' + e.message));
+addEventListener('unhandledrejection', e => log('エラー: ' + (e.reason?.message || e.reason)));
+let currentUtterance = null; // Chrome は参照の切れた読み上げの onend を落とすことがあるので持っておく
 const later = (fn, ms) => { timers.push(setTimeout(fn, ms)); };
 // Android の一部では lang が en_US（下線）になるので両方受け付ける
 const isEnglish = v => /^en(?:[-_]|$)/i.test(v.lang || '') || /english/i.test(v.name || '');
@@ -293,14 +305,19 @@ function pickVoice(role) {
   const chosen = voices.find(v => v.voiceURI === $('voice-' + role)?.value);
   if (chosen) return chosen;
   if (!voices.length) voices = synth?.getVoices() || [];
-  const en = voices.filter(isEnglish);
-  return en.length ? en[Object.keys(skit.cast).indexOf(role) % en.length] : null;
+  // 端末内の声（localService）・en-US を優先。ネット経由の声は失敗しやすい
+  const score = v => (v.localService ? 2 : 0) + (/^en[-_]us$/i.test(v.lang || '') ? 1 : 0);
+  const en = voices.filter(isEnglish).sort((a, b) => score(b) - score(a));
+  const local = en.filter(v => v.localService);
+  const pool = local.length ? local : en;
+  return pool.length ? pool[Object.keys(skit.cast).indexOf(role) % pool.length] : null;
 }
 
 function play(all) {
   stop();
   if (!synth || !window.SpeechSynthesisUtterance) { sayStatus('このブラウザは音声合成に対応していません'); return; }
   const run = token;
+  let speechBroken = false; // 一度読み上げが失敗したら、この再生の間は無音で進める
   const one = () => {
     if (run !== token) return;
     show();
@@ -327,8 +344,6 @@ function play(all) {
       const est = estimateSpeechSeconds(u.text, u.rate) * 1000;
       for (const x of midCues) later(() => fire(x), cueRatio(x.at) * est);
     };
-    u.onstart = onStart;
-    later(onStart, 700); // onstart が来ない端末向け
     u.onboundary = e => {
       const p = (e.charIndex || 0) / Math.max(1, u.text.length);
       for (const x of midCues) if (p >= cueRatio(x.at)) fire(x);
@@ -348,12 +363,52 @@ function play(all) {
         else sayStatus('再生完了');
       }, pause);
     };
-    u.onend = finish;
-    u.onerror = e => { if (run === token && e.error !== 'interrupted' && e.error !== 'canceled') sayStatus('音声エラー: ' + e.error); };
-    later(() => { if (run === token && !ended) { stop(); sayStatus('音声が応答しません。端末の読み上げ設定を確認してください'); } }, Math.max(15000, u.text.length * 180));
+    // 読み上げが失敗・無反応でも、字幕と動きだけで台本を進める
+    const est = estimateSpeechSeconds(u.text, u.rate) * 1000;
+    let silent = false;
+    const goSilent = (why, wait = est) => {
+      if (silent || ended || run !== token) return;
+      silent = true;
+      speechBroken = true;
+      log('無音で進行: ' + why);
+      sayStatus(`読み上げできません（${why}）。字幕と動きだけで進めます`);
+      onStart();
+      later(finish, wait);
+    };
+    let retried = false;
+    u.onstart = () => { log('読み上げ開始'); onStart(); };
+    u.onend = () => { log('読み上げ終了'); finish(); };
+    u.onerror = e => {
+      log('読み上げエラー: ' + e.error);
+      if (run !== token || e.error === 'interrupted' || e.error === 'canceled') return;
+      // 選んだ声で失敗したら、声を指定せず（端末の既定の英語で）1回だけやり直す
+      if (u.voice && !retried && !started) {
+        retried = true;
+        log('声を指定せずにやり直し');
+        const u2 = new SpeechSynthesisUtterance(u.text);
+        u2.lang = u.lang; u2.rate = u.rate; u2.pitch = u.pitch;
+        u2.onstart = u.onstart; u2.onend = u.onend; u2.onboundary = u.onboundary;
+        u2.onerror = ev => { log('読み上げエラー(再): ' + ev.error); if (run === token && ev.error !== 'interrupted' && ev.error !== 'canceled') goSilent(ev.error); };
+        currentUtterance = u2;
+        synth.speak(u2);
+        return;
+      }
+      goSilent(e.error);
+    };
+    // onstart が来ない端末向け：話していれば開始扱い、3秒たっても話していなければ無音で進める
+    later(() => { if (!started && synth.speaking) onStart(); }, 700);
+    later(() => { if (!started) { if (synth.speaking) onStart(); else goSilent('開始しない'); } }, 3000);
+    later(() => { if (!ended) goSilent('終了しない', 0); }, Math.max(12000, est * 3));
+    if (speechBroken) { goSilent('この端末で読み上げが失敗したため'); return; }
     sayStatus(v ? `再生中（声: ${v.name}）` : '再生中（英語の声が一覧に無いため、端末の既定の読み上げで再生）');
     // Android の Chrome は cancel() の直後の speak() を落とすことがあるので、少し間を空ける
-    const speak = () => { if (run !== token) return; synth.resume?.(); synth.speak(u); };
+    const speak = () => {
+      if (run !== token) return;
+      currentUtterance = u;
+      log(`speak: "${u.text}" lang=${u.lang} voice=${u.voice ? u.voice.name + '/' + u.voice.lang : 'なし'} rate=${u.rate}`);
+      synth.resume?.();
+      synth.speak(u);
+    };
     const wait = 250 - (performance.now() - lastCancel);
     if (wait > 0) later(speak, wait); else speak();
   };
@@ -378,6 +433,7 @@ function showNotes() {
 // ---------- 台本 ----------
 function loadVoices() {
   voices = synth?.getVoices() || [];
+  log(`声の一覧: ${voices.length} 件（英語 ${voices.filter(isEnglish).length}）` + voices.filter(isEnglish).slice(0, 6).map(v => ` ${v.name}/${v.lang}${v.localService ? '' : '(ネット)'}`).join(''));
   const root = $('voices');
   const old = Object.fromEntries([...root.querySelectorAll('select')].map(x => [x.id, x.value]));
   root.replaceChildren();
