@@ -45,7 +45,7 @@
           "ja": "車の中に置いてきたんじゃない？",
           "act": {
             "cat": { "emote": "…", "at": "start" },
-            "pink": { "motion": "turn-to-front", "at": "end", "then": "idle" }
+            "pink": { "emote": "💦", "at": "end" }
           },
           "notes": [
             { "phrase": "Didn't you ~?", "ja": "〜したんじゃないの？", "note": "否定疑問。相手がそうしたと思っているときに使う" },

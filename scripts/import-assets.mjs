@@ -4,6 +4,7 @@
 //   node scripts/import-assets.mjs ../pixel-play-studio              # 全キャラ
 //   node scripts/import-assets.mjs ../pixel-play-studio char.pink-girl char.black-cat
 // 取り込んだキャラは丸ごと入れ替える（消えたモーションの絵も残らない）。最後に docs/assets-index.json を作り直す。
+// 要らないモーションは assets/import.json の exclude に書く。
 import { readFile, writeFile, mkdir, copyFile, rm, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,6 +16,8 @@ if (!src) { console.error('使い方: node scripts/import-assets.mjs <PixelPlay 
 const readJson = async p => JSON.parse(await readFile(p, 'utf8'));
 const exists = async p => access(p).then(() => true, () => false);
 const KEEP = ['192', '384'];
+// assets/import.json：キャラごとに取り込まないモーション
+const settings = await readJson(path.join(root, 'assets/import.json')).catch(() => ({ characters: {} }));
 
 const srcCatalog = await readJson(path.join(src, 'assets/catalog.json'));
 const outCatalogPath = path.join(root, 'assets/catalog.json');
@@ -45,7 +48,9 @@ for (const entry of targets) {
   const out = { ...ch, motions: {} };
   delete out.note;
   out.source = `PixelPlay Studio ${entry.path}（192/384px 版のみ取り込み）`;
+  const exclude = new Set(settings.characters?.[entry.id]?.exclude || []);
   for (const [mName, m] of Object.entries(ch.motions || {})) {
+    if (exclude.has(mName)) { console.log(`  ${entry.id}: ${mName} は取り込まない（assets/import.json）`); continue; }
     const { frames, variants = {}, master720, ...rest } = m;
     const kept = {};
     for (const size of KEEP) {

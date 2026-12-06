@@ -26,6 +26,7 @@
 2. `node scripts/import-assets.mjs ../pixel-play-studio`（全キャラ）または `node scripts/import-assets.mjs ../pixel-play-studio char.pink-girl`（指定キャラだけ）
    - 192px 版・384px 版・`character.json`・`still.png` だけをコピーする。480px 版と元画像（720px）、3D モデルは持ってこない
    - 取り込むキャラのフォルダは丸ごと入れ替える。最後に `docs/assets-index.json` を作り直す
+   - 要らないモーションは `assets/import.json` の `exclude` に書く（例：ピンクちゃんの `turn-to-front`）
 3. `node scripts/validate-skits.mjs` と `node --test tests/*.test.mjs` を通して PR にする
 
 アプリは既定で同じサイトの `assets/` を読む。試験用に `?assets=<URL>` で別の配信元に切り替えられる。

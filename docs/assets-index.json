@@ -273,15 +273,6 @@
           "frames": 145,
           "seconds": 6,
           "group": "event"
-        },
-        {
-          "name": "turn-to-front",
-          "label": "振り向き（横→正面）",
-          "loop": false,
-          "fps": 18,
-          "frames": 18,
-          "seconds": 1,
-          "group": "event"
         }
       ]
     }
