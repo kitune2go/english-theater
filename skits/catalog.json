@@ -7,6 +7,13 @@
       "title": "The Missing Wallet",
       "level": "beginner",
       "path": "skits/2026-12-06-missing-wallet.json"
+    },
+    {
+      "id": "2026-12-06-too-cold-for-stars",
+      "date": "2026-12-06",
+      "title": "Too Cold for Stars",
+      "level": "beginner",
+      "path": "skits/2026-12-06-too-cold-for-stars.json"
     }
   ]
 }

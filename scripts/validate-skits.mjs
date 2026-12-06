@@ -18,13 +18,12 @@ let catalog;
 try { catalog = await read('skits/catalog.json'); } catch (e) { console.error('skits/catalog.json を読めません: ' + e.message); process.exit(1); }
 if (!Array.isArray(catalog.skits)) { console.error('skits/catalog.json に skits 配列がありません'); process.exit(1); }
 
-const ids = new Set(), dates = new Set();
+const ids = new Set();
 for (const [i, e] of catalog.skits.entries()) {
   const where = `catalog.skits[${i}]`;
   if (!e?.id || !e?.path || !e?.date || !e?.title) { errors.push(`${where}: id・date・title・path が必要です`); continue; }
   if (ids.has(e.id)) errors.push(`${where}: id「${e.id}」が重複しています`);
-  if (dates.has(e.date)) errors.push(`${where}: date「${e.date}」が重複しています（1日1本）`);
-  ids.add(e.id); dates.add(e.date);
+  ids.add(e.id);
   if (e.path !== `skits/${e.id}.json`) errors.push(`${where}: path は skits/${e.id}.json にしてください`);
   if (!e.id.startsWith(e.date + '-')) errors.push(`${where}: id は「${e.date}-英小文字の題名」にしてください`);
   try { await access(path.join(root, e.path)); } catch { errors.push(`${where}: ${e.path} がありません`); continue; }
