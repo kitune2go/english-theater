@@ -1,7 +1,7 @@
 import {
   CHARACTER_FORMAT, DEFAULT_ASSET_BASE, chooseSize, cueRatio, estimateSpeechSeconds, flattenLines,
   frameAt, lineCues, pickFrames, resolveMotion, sceneBaseMotion, sortCatalog, stagePlacement, validateSkit,
-} from './theater.js';
+} from './theater.js?v=20261206c';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -12,6 +12,7 @@ const store = {
 };
 
 let skit = null, lines = [], idx = 0, token = 0, timers = [], voices = [];
+let lastCancel = -1e9;
 let episodes = [], currentScene = -1, size = '192', assetRun = 0, lastWidth = 0;
 const defaultAssetBase = new URL(DEFAULT_ASSET_BASE, location.href).href;
 let assetBase = params.get('assets') || store.get('assetSource', '') || defaultAssetBase;
@@ -276,6 +277,7 @@ function stop() {
   timers.forEach(clearTimeout);
   timers = [];
   synth?.cancel();
+  lastCancel = performance.now();
   sayStatus('停止中');
 }
 
@@ -349,8 +351,11 @@ function play(all) {
     u.onend = finish;
     u.onerror = e => { if (run === token && e.error !== 'interrupted' && e.error !== 'canceled') sayStatus('音声エラー: ' + e.error); };
     later(() => { if (run === token && !ended) { stop(); sayStatus('音声が応答しません。端末の読み上げ設定を確認してください'); } }, Math.max(15000, u.text.length * 180));
-    sayStatus(v ? '再生中' : '再生中（英語の声が一覧に無いため、端末の既定の読み上げで再生）');
-    synth.speak(u);
+    sayStatus(v ? `再生中（声: ${v.name}）` : '再生中（英語の声が一覧に無いため、端末の既定の読み上げで再生）');
+    // Android の Chrome は cancel() の直後の speak() を落とすことがあるので、少し間を空ける
+    const speak = () => { if (run !== token) return; synth.resume?.(); synth.speak(u); };
+    const wait = 250 - (performance.now() - lastCancel);
+    if (wait > 0) later(speak, wait); else speak();
   };
   one();
 }
