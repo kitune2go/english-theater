@@ -29,8 +29,9 @@ async function fetchJson(url) {
     const signal = AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined;
     r = await fetch(url, { signal });
   } catch (e) {
-    throw new Error(e?.name === 'TimeoutError' ? '時間切れ' : '接続できません（CORS 設定か URL を確認）');
+    throw new Error(e?.name === 'TimeoutError' ? '時間切れ' : '接続できません（配信元のアクセス保護・CORS・URL を確認）');
   }
+  if (r.status === 401 || r.status === 403) throw new Error('HTTP ' + r.status + '（配信元にアクセス保護がかかっています）');
   if (!r.ok) throw new Error('HTTP ' + r.status);
   try { return await r.json(); } catch { throw new Error('JSON ではありません'); }
 }
