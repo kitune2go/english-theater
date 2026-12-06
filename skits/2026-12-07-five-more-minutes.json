@@ -1,0 +1,219 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-07-five-more-minutes",
+  "date": "2026-12-07",
+  "title": "Five More Minutes",
+  "level": "beginner",
+  "theme": "寝坊と曜日の勘違い",
+  "cast": {
+    "pink": {
+      "type": "character",
+      "character": "char.pink-girl",
+      "name": "Pink",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.15,
+        "kokoro": "af_heart"
+      }
+    },
+    "cat": {
+      "type": "character",
+      "character": "char.black-cat",
+      "name": "Cat",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 0.85,
+        "kokoro": "am_puck"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "morning",
+      "background": "room",
+      "actors": {
+        "pink": {
+          "x": 350,
+          "motion": "idle"
+        },
+        "cat": {
+          "x": 900,
+          "motion": "idle",
+          "flip": true
+        }
+      },
+      "lines": [
+        {
+          "who": "cat",
+          "text": "Come on, Pink. It's time to get up.",
+          "ja": "ほら、ピンク。起きる時間だよ。",
+          "act": {
+            "cat": {
+              "move": {
+                "to": 650,
+                "time": 1.2
+              },
+              "at": "start"
+            }
+          },
+          "notes": [
+            {
+              "phrase": "get up",
+              "ja": "起きる",
+              "note": "目を覚ますだけでなく、寝床から起き上がること。"
+            }
+          ]
+        },
+        {
+          "who": "pink",
+          "text": "Just five more minutes, please.",
+          "ja": "あと5分だけ、お願い。",
+          "act": {
+            "pink": {
+              "motion": "sleepy",
+              "at": "start",
+              "then": "idle"
+            }
+          },
+          "notes": [
+            {
+              "phrase": "five more minutes",
+              "ja": "あと5分",
+              "note": "more はここでは追加の時間を表す。"
+            }
+          ],
+          "camera": {
+            "at": "start",
+            "zoom": 1.5,
+            "focus": "pink"
+          }
+        },
+        {
+          "who": "cat",
+          "text": "You said that ten minutes ago.",
+          "ja": "10分前にもそう言ったよ。",
+          "act": {
+            "cat": {
+              "emote": "…",
+              "at": "end"
+            }
+          },
+          "notes": [
+            {
+              "phrase": "ten minutes ago",
+              "ja": "10分前",
+              "note": "現在からさかのぼった時間を表す。"
+            }
+          ]
+        },
+        {
+          "who": "pink",
+          "text": "Wait, what time is it?",
+          "ja": "待って、今何時？",
+          "act": {
+            "pink": {
+              "emote": "?",
+              "at": "start"
+            }
+          },
+          "notes": [
+            {
+              "phrase": "What time is it?",
+              "ja": "今何時？",
+              "note": "現在の時刻を尋ねる定番表現。"
+            }
+          ]
+        },
+        {
+          "who": "cat",
+          "text": "It's eight. Your bus leaves in ten minutes.",
+          "ja": "8時だよ。バスはあと10分で出るよ。",
+          "act": {
+            "pink": {
+              "motion": "damage",
+              "at": "end",
+              "emote": "!"
+            }
+          },
+          "notes": [
+            {
+              "phrase": "in ten minutes",
+              "ja": "あと10分で",
+              "note": "未来の出来事までの時間を示す。"
+            }
+          ],
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Oh no! I'd better hurry.",
+          "ja": "大変！ 急がなきゃ。",
+          "act": {
+            "pink": {
+              "move": {
+                "to": 150,
+                "time": 1
+              },
+              "motion": "run",
+              "at": "end"
+            }
+          },
+          "notes": [
+            {
+              "phrase": "I'd better hurry",
+              "ja": "急いだほうがいい",
+              "note": "I'd は I had の短縮。had better は切迫した状況での助言や判断。"
+            }
+          ]
+        },
+        {
+          "who": "cat",
+          "text": "Hang on. It's Sunday.",
+          "ja": "ちょっと待って。今日は日曜日だよ。",
+          "act": {
+            "cat": {
+              "emote": "!",
+              "at": "start"
+            }
+          },
+          "notes": [
+            {
+              "phrase": "Hang on",
+              "ja": "ちょっと待って",
+              "note": "相手の行動を止めたり注意を引いたりする口語。"
+            }
+          ]
+        },
+        {
+          "who": "pink",
+          "text": "In that case, make it an hour.",
+          "ja": "それなら、あと1時間にして。",
+          "act": {
+            "pink": {
+              "motion": "sleepy",
+              "at": "end",
+              "then": "hold"
+            }
+          },
+          "notes": [
+            {
+              "phrase": "In that case",
+              "ja": "それなら",
+              "note": "直前に分かった事情を受けて判断を変える表現。"
+            }
+          ],
+          "camera": {
+            "at": "start",
+            "zoom": 1.5,
+            "focus": "pink"
+          },
+          "after": 6
+        }
+      ]
+    }
+  ]
+}

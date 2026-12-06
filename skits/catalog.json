@@ -21,6 +21,13 @@
       "title": "Today's Struggles",
       "level": "beginner",
       "path": "skits/2026-12-06-todays-struggles.json"
+    },
+    {
+      "id": "2026-12-07-five-more-minutes",
+      "date": "2026-12-07",
+      "title": "Five More Minutes",
+      "level": "beginner",
+      "path": "skits/2026-12-07-five-more-minutes.json"
     }
   ]
 }
