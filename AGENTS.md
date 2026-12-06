@@ -160,4 +160,4 @@ PixelPlay Studio の寸劇台本と同じ `PixelPlaySkit-v1`。下の項目を�
 5. 検査が通れば main に直接コミットしてよい（PR 不要）。コミットメッセージは `skit: 2026-12-07 The Late Train` の形
 6. GitHub Actions（`.github/workflows/validate.yml`）でも同じ検査が走る。失敗したら直す
 
-アプリを直す変更（`index.html`・`js/`・`scripts/`）は、これまでどおり PR にする。
+アプリを直す変更（`index.html`・`js/`・`scripts/`）は、これまでどおり PR にする。`js/` を変えたら、ブラウザの古いキャッシュを使わせないため `index.html` の `js/app.js?v=…` と `js/app.js` の `./theater.js?v=…` の版を同じ新しい値に上げる。
