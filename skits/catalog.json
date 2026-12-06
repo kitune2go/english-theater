@@ -14,6 +14,13 @@
       "title": "Too Cold for Stars",
       "level": "beginner",
       "path": "skits/2026-12-06-too-cold-for-stars.json"
+    },
+    {
+      "id": "2026-12-06-todays-struggles",
+      "date": "2026-12-06",
+      "title": "Today's Struggles",
+      "level": "beginner",
+      "path": "skits/2026-12-06-todays-struggles.json"
     }
   ]
 }

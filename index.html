@@ -21,7 +21,33 @@ label{display:inline-flex;align-items:center;gap:6px;margin:5px 0}
 .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .head h2{margin:0;font-size:20px}
-.stage{position:relative;height:clamp(200px,46vw,360px);background:linear-gradient(#263e5a 0,#1d3048 78%,#2d4433 78%,#22362a);border-radius:12px;overflow:hidden;margin-top:10px}
+.stage{position:relative;height:clamp(200px,46vw,360px);background:#1d3048;border-radius:12px;overflow:hidden;margin-top:10px}
+.world{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+.world .bg,.world .actors{position:absolute;inset:0}
+.bg-night{background:radial-gradient(1.5px 1.5px at 12% 18%,#dfe8ff 99%,#0000),radial-gradient(1px 1px at 30% 32%,#dfe8ff 99%,#0000),radial-gradient(1.5px 1.5px at 47% 12%,#fff 99%,#0000),radial-gradient(1px 1px at 63% 40%,#dfe8ff 99%,#0000),radial-gradient(1.5px 1.5px at 78% 22%,#fff 99%,#0000),radial-gradient(1px 1px at 90% 48%,#dfe8ff 99%,#0000),radial-gradient(1px 1px at 22% 55%,#dfe8ff 99%,#0000),radial-gradient(1.5px 1.5px at 55% 60%,#fff 99%,#0000),linear-gradient(#1b2b4a 0,#2d4670 78%,#2d4433 78%,#22362a)}
+.bg-day{background:radial-gradient(60px 40px at 20% 25%,#fff9 98%,#0000),radial-gradient(80px 34px at 70% 18%,#fffa 98%,#0000),linear-gradient(#7cc4f4 0,#bfe6ff 78%,#6fae5e 78%,#4f8f43)}
+.bg-sunset{background:radial-gradient(70px 70px at 75% 70%,#ffd37a 90%,#0000),linear-gradient(#3b3070 0,#c8657a 45%,#f6a65e 78%,#5b4a3e 78%,#3e3129)}
+.bg-room{background:linear-gradient(90deg,#0000 0 16%,#cfe9ff 16% 32%,#0000 32%) 0 0/100% 46% no-repeat,repeating-linear-gradient(90deg,#efe2cf 0 38px,#e6d6c0 38px 40px) 0 0/100% 78% no-repeat,linear-gradient(#efe2cf 0,#efe2cf 78%,#a87b55 78%,#8c6444)}
+.bg-street{background:linear-gradient(#0000 0,#0000 30%,#3a4660 30% 78%,#0000 78%) 0 0/18% 100%,linear-gradient(#0000 0,#0000 45%,#2f3a52 45% 78%,#0000 78%) 9% 0/16% 100%,linear-gradient(#8fb8de 0,#c9dbea 78%,#7b7f87 78%,#5f636b)}
+.bg-plain{background:linear-gradient(#263e5a 0,#1d3048 78%,#2d4433 78%,#22362a)}
+body.render *{transition:none!important}
+body.render{margin:0;background:#101827;width:720px;height:1280px;overflow:hidden}
+#video{position:relative;width:720px;height:1280px;background:#101827;display:flex;flex-direction:column}
+#video header{padding:34px 36px 0;height:150px}
+#video .brand{color:#a0ebce;font-weight:bold;font-size:26px}
+#video .vtitle{font-weight:bold;font-size:44px;margin-top:4px}
+#video .stage{height:760px;margin:0 24px;border-radius:28px}
+#video .actor .name{font-size:20px;padding:3px 14px}
+#video .actor .emote{font-size:40px;padding:4px 16px;border-radius:22px}
+#video .subtitle{flex:1;padding:26px 40px 0;font-size:38px;line-height:1.3}
+#video .subtitle div+div{font-size:28px;margin-top:14px}
+#video footer{text-align:center;color:#6e8098;font-size:18px;padding-bottom:24px}
+#card{position:absolute;inset:0;background:#101827;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+#card.on{display:flex}
+#card .c1{color:#a0ebce;font-weight:bold;font-size:58px}
+#card .c2{font-weight:bold;font-size:32px}
+#card .c3{color:#b9cbe0;font-size:28px}
+#card .c4{color:#a0ebce;font-weight:bold;font-size:30px;margin-top:60px}
 .actor{position:absolute;bottom:4%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;transition:filter .2s,opacity .2s;opacity:.82}
 .actor.active{opacity:1;filter:drop-shadow(0 0 10px #a0ebce88)}
 .actor img{display:block;width:100%;height:auto;image-rendering:auto}
@@ -59,7 +85,7 @@ select{max-width:100%}
       <label>回 <select id="episode"></select></label>
     </div>
     <p id="source" class="source" hidden></p>
-    <div class="stage" id="stage"></div>
+    <div class="stage" id="stage"><div class="world" id="world"><div class="bg" id="bg"></div><div class="actors" id="actors"></div></div></div>
     <div class="subtitle" id="subtitle" aria-live="polite"></div>
     <div class="controls">
       <button id="play" class="primary">▶ 全編再生</button>
@@ -103,6 +129,6 @@ select{max-width:100%}
     </details>
   </section>
 </main>
-<script type="module" src="js/app.js?v=20261206g"></script>
+<script type="module" src="js/app.js?v=20261206h"></script>
 </body>
 </html>

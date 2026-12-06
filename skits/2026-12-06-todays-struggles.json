@@ -1,0 +1,282 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-06-todays-struggles",
+  "date": "2026-12-06",
+  "title": "Today's Struggles",
+  "level": "beginner",
+  "theme": "アプリ作りの苦労話",
+  "cast": {
+    "pink": {
+      "type": "character",
+      "character": "char.pink-girl",
+      "name": "Pink",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.15,
+        "kokoro": "af_heart"
+      }
+    },
+    "cat": {
+      "type": "character",
+      "character": "char.black-cat",
+      "name": "Cat",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 0.85,
+        "kokoro": "am_puck"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "launch",
+      "background": "night",
+      "actors": {
+        "pink": {
+          "x": 360,
+          "motion": "idle"
+        },
+        "cat": {
+          "x": 1350,
+          "motion": "idle",
+          "flip": true
+        }
+      },
+      "lines": [
+        {
+          "who": "pink",
+          "text": "Good news! My English theater app is finally online!",
+          "ja": "いいニュース！ 英語寸劇アプリ、ついに公開したよ！",
+          "act": {
+            "pink": {
+              "motion": "jump",
+              "at": "start"
+            }
+          },
+          "notes": [
+            {
+              "phrase": "finally",
+              "ja": "ついに",
+              "note": "待ちに待った感じを出す"
+            }
+          ]
+        },
+        {
+          "who": "cat",
+          "text": "Then why am I invisible?",
+          "ja": "じゃあ、なんで僕は画面にいないの？",
+          "camera": {
+            "at": "start",
+            "zoom": 1.25,
+            "focus": "pink",
+            "time": 0.8
+          },
+          "act": {
+            "pink": {
+              "emote": "?",
+              "at": "end"
+            }
+          },
+          "notes": [
+            {
+              "phrase": "Then why ~?",
+              "ja": "じゃあなんで〜なの？",
+              "note": "相手の話の矛盾をつく言い方"
+            }
+          ]
+        },
+        {
+          "who": "pink",
+          "text": "The art server wanted a password. So I just moved all the art in.",
+          "ja": "素材の置き場がパスワードを要求してきたの。だから素材ごと引っ越したよ。",
+          "camera": {
+            "at": "mid",
+            "zoom": 1,
+            "focus": "center",
+            "time": 1
+          },
+          "act": {
+            "cat": {
+              "move": {
+                "to": 760,
+                "time": 2.2
+              },
+              "at": "mid"
+            }
+          },
+          "notes": [
+            {
+              "phrase": "move ~ in",
+              "ja": "〜を運び込む／引っ越して入れる"
+            }
+          ]
+        },
+        {
+          "who": "cat",
+          "text": "Okay. Now say something in English.",
+          "ja": "はいはい。じゃあ英語でなんか言ってみて。",
+          "notes": [
+            {
+              "phrase": "say something",
+              "ja": "何か言う"
+            }
+          ]
+        },
+        {
+          "who": "pink",
+          "text": "My phone says it has no English voice.",
+          "ja": "スマホが「英語の声がありません」って言うの。",
+          "camera": {
+            "at": "start",
+            "shake": 0.6
+          },
+          "act": {
+            "pink": {
+              "motion": "damage",
+              "at": "start"
+            },
+            "cat": {
+              "emote": "…",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "cat",
+          "text": "It reads English to you every morning in your other app!",
+          "ja": "別のアプリでは毎朝英語を読んでくれてるじゃん！",
+          "act": {
+            "cat": {
+              "move": {
+                "to": 620
+              },
+              "at": "start",
+              "emote": "💢"
+            }
+          },
+          "notes": [
+            {
+              "phrase": "read ~ to you",
+              "ja": "あなたに〜を読み上げる"
+            }
+          ]
+        },
+        {
+          "who": "pink",
+          "text": "It wrote en underscore US. One tiny line!",
+          "read": "It wrote E N underscore U S. One tiny line!",
+          "ja": "「en_US」って下線で書いてたの。たった1行のせい！",
+          "camera": {
+            "at": "start",
+            "zoom": 1.7,
+            "focus": "pink",
+            "time": 0.6
+          },
+          "act": {
+            "pink": {
+              "motion": "idle-45-step",
+              "at": "start",
+              "loop": true
+            }
+          },
+          "notes": [
+            {
+              "phrase": "One tiny line",
+              "ja": "たった1行",
+              "note": "tiny で「ほんの小さな」を強調"
+            }
+          ]
+        },
+        {
+          "who": "cat",
+          "text": "And now your voice is three lines behind your face.",
+          "ja": "で、今度は声が口より3台詞遅れてる。",
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center",
+            "time": 0.6
+          },
+          "act": {
+            "pink": {
+              "emote": "💦",
+              "at": "end"
+            }
+          },
+          "notes": [
+            {
+              "phrase": "behind",
+              "ja": "〜より遅れて"
+            }
+          ]
+        },
+        {
+          "who": "pink",
+          "text": "Fixed! Now it even writes a new skit every morning.",
+          "ja": "直した！ しかも毎朝、新しい寸劇を自分で書くんだよ。",
+          "act": {
+            "pink": {
+              "motion": "jump",
+              "at": "mid"
+            }
+          },
+          "notes": [
+            {
+              "phrase": "even",
+              "ja": "〜さえ／しかも"
+            }
+          ]
+        },
+        {
+          "who": "cat",
+          "text": "Wait. So who's actually doing the work here?",
+          "ja": "待って。じゃあ実際に働いてるのは誰？",
+          "camera": {
+            "at": "start",
+            "zoom": 1.4,
+            "focus": "cat",
+            "time": 0.8
+          },
+          "act": {
+            "cat": {
+              "emote": "?",
+              "at": "end"
+            }
+          },
+          "notes": [
+            {
+              "phrase": "actually",
+              "ja": "実際には"
+            }
+          ]
+        },
+        {
+          "who": "pink",
+          "text": "Not me, apparently.",
+          "ja": "……私じゃないみたい。",
+          "after": 2.0,
+          "camera": {
+            "at": "start",
+            "zoom": 1.6,
+            "focus": "pink",
+            "time": 1.5
+          },
+          "act": {
+            "pink": {
+              "motion": "sleepy",
+              "at": "start",
+              "loop": false,
+              "then": "hold"
+            }
+          },
+          "notes": [
+            {
+              "phrase": "apparently",
+              "ja": "どうやら〜らしい"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
