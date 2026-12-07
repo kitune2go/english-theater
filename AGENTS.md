@@ -20,6 +20,15 @@
 
 元データは `assets/catalog.json`（ID → `character.json` の場所）と、各 `assets/characters/<名前>/character.json` の `motions`。
 
+## キャラ設定（ペルソナ）
+
+**`skits/cast.json`** に、キャラごとの性格・口ぐせ・話し方・見せ場のモーションと、キャラ同士の関係を置いている。日次台本はこれに沿って書く（日次担当は読むだけで、変更しない）。
+
+- 台本の `cast` の役名・`character`・`name`・`voice` は `skits/cast.json` から写す（声をキャラごとにそろえ、聞き手が「この人の声」と覚えられるようにする）
+- 性格と口ぐせは守るが、**場面と展開は毎回変える**。口ぐせは1本に1〜2回まで（毎台詞は言わせない）
+- 話し方の担当（Cat は短文、Penguin は曖昧な言い方、Cogito はイギリス英語のイディオム、Shigure は乗り物のスラングなど）に合う表現を `notes` で説明する
+- `skits/cast.json` に無いキャラを使うときは、性格をその回の中で一貫させる
+
 ## 素材の取り込み（Claude の作業）
 
 1. PixelPlay Studio を手元に用意する（`../pixel-play-studio`）
@@ -195,7 +204,7 @@ PixelPlay Studio の寸劇台本と同じ `PixelPlaySkit-v1`。下の項目を�
 ## 検査と登録の手順
 
 1. `skits/topics/<今日の日付>.json` があれば読んで話題を1つ選ぶ。無ければ `skits/topics/feeds.json` の RSS をタスク自身で取得して選ぶ（それも取れなければ日常の場面で書く）
-2. 台本ファイルを作り、`skits/catalog.json` に追記する
+2. `skits/cast.json` の設定に沿って台本ファイルを作り、`skits/catalog.json` に追記する
 3. `node scripts/validate-skits.mjs` を実行し、エラー 0 を確認する（注意は直せるものは直す）
 4. `node --test tests/*.test.mjs` も通ることを確認する
 5. 検査が通れば main に直接コミットしてよい（PR 不要）。コミットメッセージは `skit: 2026-12-07 The Late Train` の形
