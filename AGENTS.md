@@ -34,15 +34,21 @@
 
 ## ネタ帳（毎朝自動）
 
-日次制作タスクは定期起動に依存しない。当日分が無い場合、可能なら topics を workflow_dispatch で実行する。直接起動できない接続では `.github/topics-request.json` に日本時間の当日の日付と一意の requestId を記録して main にコミットすると、専用の push トリガーで取得が起動する。この要求ファイルだけは日次担当の変更を許可する。取得完了と main 上の当日ネタ帳を確認してから執筆する。取得済みなら要求不要。
+日次制作タスクは定期起動に依存しない。話題は次の順で決める（**待たない**）。
 
-GitHub Actions（`.github/workflows/topics.yml`）が毎朝（日本時間 4:43ごろ。取りこぼしに備えて 5:17・5:51 にも予備の実行があり、当日分が無いときだけ取得する）英語ニュースの RSS から話題を集め、`skits/topics/<YYYY-MM-DD>.json` にコミットする。配信元と除外語は `skits/topics/feeds.json`。それでも日次台本を書く時点でネタ帳が無ければ、Actions の「topics」を手動実行（Run workflow）してから読むか、日常の題材で書く。
+1. **ネタ帳があればそれを使う**：main に `skits/topics/<日本時間の今日の日付>.json` があれば、その中から選ぶ。
+2. **無ければタスク自身が RSS を取得する**：`skits/topics/feeds.json` の `feeds` の RSS を直接読み、`exclude` の語を含む話題は外して選ぶ。取得した結果は `skits/topics/` に書かない（ネタ帳は Actions だけが作る）。
+3. **RSS も取れなければ日常の場面で書く**（`source` は書かない）。
+
+ネタ帳の取得を Actions に頼みたいときだけ、topics を workflow_dispatch で実行するか、`.github/topics-request.json` に日本時間の当日の日付と一意の requestId を記録して main にコミットする（専用の push トリガーで取得が起動する。この要求ファイルだけは日次担当の変更を許可する）。どちらも任意で、完了を待つ必要はない。
+
+ネタ帳そのものは、GitHub Actions（`.github/workflows/topics.yml`）が毎朝（日本時間 4:43ごろ。取りこぼしに備えて 5:17・5:51 にも予備の実行があり、当日分が無いときだけ取得する）英語ニュースの RSS から話題を集め、`skits/topics/<YYYY-MM-DD>.json` にコミットする。配信元と除外語は `skits/topics/feeds.json`。GitHub の定時実行は遅れたり飛んだりするので、執筆時点で無いこともある。その場合は上の 2. に進む。
 
 ```json
 { "date": "2026-12-07", "items": [ { "title": "Robot learns to fold laundry", "summary": "…", "link": "https://…", "source": "BBC Technology", "published": "…" } ] }
 ```
 
-- その日のネタ帳から **1つ選んで** 寸劇にする。どれも寸劇に向かなければ、ネタ帳を使わず日常の場面で書いてよい（その場合 `source` は書かない）
+- その日のネタ帳（無ければタスクが取得した RSS）から **1つ選んで** 寸劇にする。どれも寸劇に向かなければ、日常の場面で書いてよい（その場合 `source` は書かない）
 - **記事の文章は台本に使わない**。使うのは話題だけ。台本は「その話題を見聞きした登場人物の日常会話」としてオリジナルで書く（例：洗濯物をたたむロボットのニュース → 洗濯が面倒な2人の会話）
 - 事故・事件・訃報・戦争・政治・病気などの重い話題は除外語で外してあるが、残っていても選ばない
 - 選んだ話題は台本の `source` に書く（アプリに「今日のネタ元」としてリンクが出る）
@@ -188,7 +194,7 @@ PixelPlay Studio の寸劇台本と同じ `PixelPlaySkit-v1`。下の項目を�
 
 ## 検査と登録の手順
 
-1. `skits/topics/<今日の日付>.json` を読んで話題を1つ選ぶ（無ければ自由に書く）
+1. `skits/topics/<今日の日付>.json` があれば読んで話題を1つ選ぶ。無ければ `skits/topics/feeds.json` の RSS をタスク自身で取得して選ぶ（それも取れなければ日常の場面で書く）
 2. 台本ファイルを作り、`skits/catalog.json` に追記する
 3. `node scripts/validate-skits.mjs` を実行し、エラー 0 を確認する（注意は直せるものは直す）
 4. `node --test tests/*.test.mjs` も通ることを確認する
