@@ -34,6 +34,8 @@
 
 ## ネタ帳（毎朝自動）
 
+日次制作タスクは定期起動に依存しない。当日分が無い場合、可能なら topics を workflow_dispatch で実行する。直接起動できない接続では `.github/topics-request.json` に日本時間の当日の日付と一意の requestId を記録して main にコミットすると、専用の push トリガーで取得が起動する。この要求ファイルだけは日次担当の変更を許可する。取得完了と main 上の当日ネタ帳を確認してから執筆する。取得済みなら要求不要。
+
 GitHub Actions（`.github/workflows/topics.yml`）が毎朝（日本時間 4:43ごろ。取りこぼしに備えて 5:17・5:51 にも予備の実行があり、当日分が無いときだけ取得する）英語ニュースの RSS から話題を集め、`skits/topics/<YYYY-MM-DD>.json` にコミットする。配信元と除外語は `skits/topics/feeds.json`。それでも日次台本を書く時点でネタ帳が無ければ、Actions の「topics」を手動実行（Run workflow）してから読むか、日常の題材で書く。
 
 ```json
