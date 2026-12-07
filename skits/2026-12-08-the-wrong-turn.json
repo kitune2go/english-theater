@@ -1,0 +1,211 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-08-the-wrong-turn",
+  "date": "2026-12-08",
+  "title": "The Wrong Turn",
+  "level": "beginner",
+  "theme": "道案内と地図の勘違い",
+  "cast": {
+    "pink": {
+      "type": "character",
+      "character": "char.pink-girl",
+      "name": "Pink",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.15,
+        "kokoro": "af_heart"
+      }
+    },
+    "penguin": {
+      "type": "character",
+      "character": "char.penguin-3d",
+      "name": "Penguin",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.05,
+        "kokoro": "am_puck"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "street",
+      "background": "street",
+      "actors": {
+        "pink": {
+          "x": 350,
+          "motion": "idle"
+        },
+        "penguin": {
+          "x": 760,
+          "motion": "idle"
+        }
+      },
+      "lines": [
+        {
+          "who": "penguin",
+          "text": "Are we there yet?",
+          "ja": "まだ着かないの？",
+          "notes": [
+            {
+              "phrase": "Are we there yet?",
+              "ja": "もう着いた？",
+              "note": "移動中に目的地に着いたか尋ねる定番表現。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "emote": "?",
+              "at": "start"
+            }
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Almost. We just need to turn left.",
+          "ja": "もうすぐ。あとは左に曲がるだけ。",
+          "notes": [
+            {
+              "phrase": "just need to",
+              "ja": "〜するだけでいい",
+              "note": "残っている作業が少ないことを表す。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "face": "left",
+              "move": {
+                "to": 220,
+                "time": 0.8
+              },
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "Wait, didn't we come this way before?",
+          "ja": "待って、さっきもこの道を通らなかった？",
+          "notes": [
+            {
+              "phrase": "this way",
+              "ja": "この道を／こちらの方向に",
+              "note": "come this way はこの経路を通って来ること。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "emote": "!",
+              "at": "start"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        },
+        {
+          "who": "pink",
+          "text": "No, I'm pretty sure it's this way.",
+          "ja": "いや、こっちで合ってると思うよ。",
+          "notes": [
+            {
+              "phrase": "pretty sure",
+              "ja": "かなり確信している",
+              "note": "pretty はここでは程度を強める副詞。"
+            }
+          ]
+        },
+        {
+          "who": "penguin",
+          "text": "Then why are we back where we started?",
+          "ja": "じゃあ、なんで出発した場所に戻ってるの？",
+          "notes": [
+            {
+              "phrase": "back where we started",
+              "ja": "出発地点に戻って",
+              "note": "where we started は出発した場所を表す。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "flap",
+              "at": "start"
+            }
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Oops. I've been holding the map upside down.",
+          "ja": "あっ。地図をずっと逆さまに持ってた。",
+          "notes": [
+            {
+              "phrase": "upside down",
+              "ja": "上下逆さまに",
+              "note": "地図の上と下が逆になっている状態。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "motion": "damage",
+              "emote": "💦",
+              "at": "start"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.5,
+            "focus": "pink"
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "How about we ask someone for directions?",
+          "ja": "誰かに道を聞いてみない？",
+          "notes": [
+            {
+              "phrase": "ask someone for directions",
+              "ja": "誰かに道を尋ねる",
+              "note": "directions は目的地への行き方を指す。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "move": {
+                "to": 510,
+                "time": 0.8
+              },
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Good idea. Let's start with you.",
+          "ja": "いい考えね。まずあなたに聞こうかな。",
+          "notes": [
+            {
+              "phrase": "start with",
+              "ja": "〜から始める",
+              "note": "最初に相手を選ぶという意味で、ここでは冗談。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "jump",
+              "emote": "?",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.5,
+            "focus": "pink"
+          },
+          "after": 2
+        }
+      ]
+    }
+  ]
+}
