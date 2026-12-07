@@ -35,6 +35,13 @@
       "title": "The Wrong Turn",
       "level": "beginner",
       "path": "skits/2026-12-08-the-wrong-turn.json"
+    },
+    {
+      "id": "2026-12-08-a-gift-on-a-budget",
+      "date": "2026-12-08",
+      "title": "A Gift on a Budget",
+      "level": "beginner",
+      "path": "skits/2026-12-08-a-gift-on-a-budget.json"
     }
   ]
 }
