@@ -1,0 +1,216 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-08-shopping-for-sleep",
+  "date": "2026-12-08",
+  "title": "Shopping for Sleep",
+  "level": "beginner",
+  "theme": "睡眠グッズを調べて夜更かし",
+  "source": {
+    "title": "We found 12 gifts for people who need a good night’s sleep and zzz …",
+    "link": "https://www.theguardian.com/thefilter-us/2026/dec/07/best-sleep-holiday-gift-ideas",
+    "site": "The Guardian Lifestyle"
+  },
+  "cast": {
+    "pink": {
+      "type": "character",
+      "character": "char.pink-girl",
+      "name": "Pink",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.15,
+        "kokoro": "af_heart"
+      }
+    },
+    "cat": {
+      "type": "character",
+      "character": "char.black-cat",
+      "name": "Cat",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 0.85,
+        "kokoro": "am_puck"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "late-night-shopping",
+      "background": "room",
+      "actors": {
+        "pink": {
+          "x": 350,
+          "motion": "idle"
+        },
+        "cat": {
+          "x": 750,
+          "motion": "idle"
+        }
+      },
+      "lines": [
+        {
+          "who": "pink",
+          "text": "Oh my gosh! You can buy so many things to help you sleep!",
+          "ja": "すごい！よく眠るためのグッズって、こんなにあるんだ！",
+          "notes": [
+            {
+              "phrase": "so many",
+              "ja": "こんなにたくさん",
+              "note": "数えられる名詞 things の多さに驚く言い方。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "!",
+              "at": "start"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.45,
+            "focus": "pink",
+            "time": 0.5
+          }
+        },
+        {
+          "who": "cat",
+          "text": "You could also close your eyes. Just a thought.",
+          "ja": "目を閉じる手もあるよ。ひとつの案だけど。",
+          "notes": [
+            {
+              "phrase": "Just a thought.",
+              "ja": "ちょっと言ってみただけ",
+              "note": "提案を控えめに添える言い方。ここではネコの皮肉。"
+            }
+          ],
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center",
+            "time": 0.4
+          }
+        },
+        {
+          "who": "pink",
+          "text": "I need the perfect pillow, a sleep mask, and a fancy tracker.",
+          "ja": "完璧な枕に、アイマスク、それと高級な睡眠計測器！",
+          "notes": [
+            {
+              "phrase": "fancy",
+              "ja": "高級な・凝った",
+              "note": "日常会話では「高そうな・しゃれた」という意味でも使う。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "move": {
+                "to": 440,
+                "time": 0.7
+              },
+              "at": "start"
+            }
+          }
+        },
+        {
+          "who": "cat",
+          "text": "How long have you been looking at those?",
+          "ja": "それ、いつから調べてるの？",
+          "notes": [
+            {
+              "phrase": "How long have you been ...?",
+              "ja": "いつからずっと〜しているの？",
+              "note": "現在完了進行形で、過去から今まで続く行動の長さを尋ねる。"
+            }
+          ],
+          "act": {
+            "cat": {
+              "emote": "?",
+              "at": "mid"
+            }
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Since midnight. I'm still comparing the reviews.",
+          "ja": "夜中の12時から。まだ口コミを比べてるの。",
+          "notes": [
+            {
+              "phrase": "still",
+              "ja": "まだ",
+              "note": "比較が今も終わらず続いていることを表す。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "…",
+              "at": "end"
+            }
+          },
+          "after": 0.5
+        },
+        {
+          "who": "cat",
+          "text": "It's four in the morning. You're losing sleep over sleeping.",
+          "ja": "もう朝の4時だよ。眠るために寝不足になってる。",
+          "notes": [
+            {
+              "phrase": "lose sleep over",
+              "ja": "〜が気になって眠れなくなる",
+              "note": "本来は心配で眠れないという表現。ここでは睡眠の準備で夜更かしする皮肉。"
+            }
+          ],
+          "camera": {
+            "at": "start",
+            "zoom": 1.4,
+            "focus": "cat",
+            "time": 0.5
+          },
+          "after": 0.8
+        },
+        {
+          "who": "pink",
+          "text": "Fine. I'll sleep on it. Just five more minutes.",
+          "ja": "分かった。一晩寝て考える。あと5分だけ…。",
+          "notes": [
+            {
+              "phrase": "sleep on it",
+              "ja": "一晩寝て考える",
+              "note": "即決せず一晩考えるという熟語。実際に眠る動作も重ねた言葉遊び。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "motion": "sleepy",
+              "at": "start"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center",
+            "time": 0.5
+          },
+          "after": 1.1
+        },
+        {
+          "who": "cat",
+          "text": "Great. Your first free trial of sleep.",
+          "ja": "よかったね。睡眠の無料お試し、始まったよ。",
+          "notes": [
+            {
+              "phrase": "free trial",
+              "ja": "無料お試し",
+              "note": "サービスの体験利用という言い方を、眠ることに当てはめたオチ。"
+            }
+          ],
+          "act": {
+            "cat": {
+              "emote": "…",
+              "at": "mid"
+            }
+          },
+          "after": 1.8
+        }
+      ]
+    }
+  ]
+}

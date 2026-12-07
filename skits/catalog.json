@@ -49,6 +49,13 @@
       "title": "Opening Night",
       "level": "beginner",
       "path": "skits/2026-12-08-opening-night.json"
+    },
+    {
+      "id": "2026-12-08-shopping-for-sleep",
+      "date": "2026-12-08",
+      "title": "Shopping for Sleep",
+      "level": "beginner",
+      "path": "skits/2026-12-08-shopping-for-sleep.json"
     }
   ]
 }
