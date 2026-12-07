@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-08",
+  "note": "寸劇のネタ帳。使うのは話題だけで、記事の文章は台本に使わない。1つ選んで台本の source に title・link・site を書く",
+  "items": [
+    {
+      "title": "Seven key questions about the UK's social media ban for under-16s",
+      "summary": "When will the social media ban come in, what's included, how will age checks work and other questions answered.",
+      "link": "https://www.bbc.co.uk/news/articles/ckn90qz0e4lyo?at_medium=RSS&at_campaign=rss",
+      "published": "Mon, 07 Dec 2026 22:30:14 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "Nasa publishes first images of the Universe from new space telescope",
+      "summary": "Take a look at the first photos captured by Nasa's super-powerful Nancy Grace Roman telescope of our Universe.",
+      "link": "https://www.bbc.co.uk/news/articles/cq782zn2p104o?at_medium=RSS&at_campaign=rss",
+      "published": "Mon, 07 Dec 2026 21:42:06 GMT",
+      "source": "BBC Science & Environment"
+    },
+    {
+      "title": "Tesla and SpaceX call off a merger — at least for now",
+      "summary": "A merger between the two companies would have consolidated Elon Musk's power over both.",
+      "link": "https://www.npr.org/2026/12/07/nx-s1-6067972/tesla-spacex-merger-called-off",
+      "published": "Mon, 07 Dec 2026 10:38:23 -0500",
+      "source": "NPR Technology"
+    },
+    {
+      "title": "What do you cook the night you tell the kids you're getting divorced?",
+      "summary": "Chef Carla Lalli didn't want to ruin her kids' favorite meal by tying it to bad news. But skipping dinner wasn't an option — so she settled on pork chops. Her new cookbook/memoir is Food is a Feeling.",
+      "link": "https://www.npr.org/2026/11/30/nx-s1-6054026/carla-lalli-food-is-a-feeling",
+      "published": "Mon, 30 Nov 2026 14:02:46 -0500",
+      "source": "NPR Food"
+    },
+    {
+      "title": "On a budget? We found 60 gifts under $50 that punch above their weight",
+      "summary": "We looked through our guides to find our favorite, obsessively tested gift ideas – all under $50. From neckwarmers to leggings to coffee makes, here are our most-loved presents for anyone on your list The best gifts…",
+      "link": "https://www.theguardian.com/thefilter-us/2026/nov/22/best-gift-ideas-50",
+      "published": "Mon, 07 Dec 2026 20:20:45 GMT",
+      "source": "The Guardian Lifestyle"
+    },
+    {
+      "title": "Elon Musk’s Tesla and SpaceX end merger talks",
+      "summary": "Carmaker reveals valuation was a sticking point as it says tech companies were ‘unable to reach agreement’ The billionaire Elon Musk’s Tesla and SpaceX ventures have abruptly abandoned talks about a mooted mega…",
+      "link": "https://www.theguardian.com/technology/2026/dec/07/elon-musk-tesla-spacex-end-merger-talks",
+      "published": "Mon, 07 Dec 2026 18:08:42 GMT",
+      "source": "The Guardian Technology"
+    },
+    {
+      "title": "UK social media ban for under-16s to start on 26 May",
+      "summary": "The government estimates around 200 services could meet its criteria for the ban, including YouTube, Facebook, Instagram, Snapchat and TikTok.",
+      "link": "https://www.bbc.co.uk/news/articles/c6ly59eq830po?at_medium=RSS&at_campaign=rss",
+      "published": "Mon, 07 Dec 2026 22:30:03 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "Why are data centres such a big deal in Scotland?",
+      "summary": "At least 23 huge data centres are planned in Scotland, causing significant concern for campaigners.",
+      "link": "https://www.bbc.co.uk/news/articles/c6qxv55882z1o?at_medium=RSS&at_campaign=rss",
+      "published": "Mon, 07 Dec 2026 15:56:02 GMT",
+      "source": "BBC Science & Environment"
+    }
+  ],
+  "failures": []
+}
