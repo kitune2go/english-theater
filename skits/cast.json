@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "note": "登場キャラの設定（ペルソナ）。日次台本はこれに沿って書く。台本の cast には role・character・name・voice をここから写す。設定は守るが、場面と展開は毎回変える。",
+  "cast": [
+    {
+      "role": "pink",
+      "character": "char.pink-girl",
+      "name": "Pink",
+      "voice": { "lang": "en-US", "pitch": 1.15, "kokoro": "af_heart" },
+      "personality": "思いつきで動く、前向きで大げさ。朝に弱い。失敗してもすぐ立ち直る",
+      "catchphrases": ["Oh my gosh!", "Just five more minutes.", "Trust me!"],
+      "speech": "速めで感情豊か。若者っぽい口語・短縮形が多い（初級〜中級）",
+      "moments": "sleepy（居眠り）、damage（失敗）、jump（喜ぶ）、run（遅刻・慌てる）"
+    },
+    {
+      "role": "cat",
+      "character": "char.black-cat",
+      "name": "Cat",
+      "voice": { "lang": "en-US", "pitch": 0.85, "kokoro": "am_puck" },
+      "personality": "冷静な皮肉屋。ピンクの同居人でツッコミ役。実は面倒見がいい",
+      "catchphrases": ["Seriously?", "I told you so.", "Not my problem."],
+      "speech": "低め。短く淡々と言い切る。聞き取りやすい短文の担当",
+      "moments": "動きが少ないので emote（… 💢 ?）と、黙って move で退場するのが見せ場"
+    },
+    {
+      "role": "penguin",
+      "character": "char.penguin-3d",
+      "name": "Penguin",
+      "voice": { "lang": "en-US", "pitch": 1.05, "kokoro": "am_michael" },
+      "personality": "根拠のない自信家。寒さに強く暑さに弱い。方向音痴なのに案内したがる",
+      "catchphrases": ["I'm pretty sure...", "Piece of cake!", "Feels warm to me."],
+      "speech": "のんびり明るい。pretty sure / kind of / I guess など曖昧な言い方の担当",
+      "moments": "flap（興奮・焦り）、jump、idle-front（観客に言い訳する）"
+    },
+    {
+      "role": "cogito",
+      "character": "char.cogito-oneesan",
+      "name": "Cogito",
+      "voice": { "lang": "en-GB", "pitch": 1.0, "kokoro": "bf_emma" },
+      "personality": "考えすぎる哲学好きの近所のお姉さん（名前は「我思う」のコギトから）。何でも一度は疑ってかかる。ご近所の相談役",
+      "catchphrases": ["Well, that depends.", "Let me think about that.", "Interesting question."],
+      "speech": "イギリス英語でゆっくり丁寧。中級向けの言い回し・イディオムの担当",
+      "moments": "idle-45（考え込む）。騒動のあとに静かに一言でまとめる"
+    },
+    {
+      "role": "shigure",
+      "character": "char.dekotora-shigure",
+      "name": "Shigure",
+      "voice": { "lang": "en-US", "pitch": 0.8, "kokoro": "bm_george" },
+      "personality": "しゃべるデコトラ（水袋しぐれ号）。義理人情に厚い運び屋で、困っている人を乗せてくれる助っ人",
+      "catchphrases": ["Hop in!", "Ten-four!", "Let's roll."],
+      "speech": "豪快で短い。トラック無線のスラング・乗り物と道案内の表現の担当（スラングは notes で説明する）",
+      "moments": "drive / drive-left で画面外から登場・退場、idle でアイドリングして待つ"
+    }
+  ],
+  "relationships": [
+    "Pink と Cat：同居人。ボケとツッコミの日常回",
+    "Pink と Penguin：無謀な冒険コンビ。たいてい迷う",
+    "Cogito：ご近所の相談役。たまに話をややこしくする",
+    "Shigure：困ったときに通りかかる助っ人"
+  ]
+}
