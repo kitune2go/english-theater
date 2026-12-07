@@ -115,11 +115,6 @@
               "emote": "💢",
               "at": "mid"
             }
-          },
-          "camera": {
-            "at": "start",
-            "zoom": 1.5,
-            "focus": "cat"
           }
         },
         {
@@ -215,13 +210,13 @@
       "background": "street",
       "actors": {
         "pink": {
-          "x": 300,
+          "x": 660,
           "motion": "idle"
         },
         "penguin": {
           "x": [
             1400,
-            760
+            920
           ],
           "motion": "idle",
           "moveTime": 1.6
@@ -297,8 +292,8 @@
           "act": {
             "shigure": {
               "move": {
-                "to": 520,
-                "time": 1.6
+                "to": 170,
+                "time": 1.4
               },
               "motion": "drive",
               "at": "start"
@@ -435,8 +430,8 @@
           },
           "camera": {
             "at": "start",
-            "zoom": 1.6,
-            "focus": "cat"
+            "zoom": 1,
+            "focus": "center"
           },
           "after": 1.2
         }
