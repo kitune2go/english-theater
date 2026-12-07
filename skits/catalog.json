@@ -42,6 +42,13 @@
       "title": "A Gift on a Budget",
       "level": "beginner",
       "path": "skits/2026-12-08-a-gift-on-a-budget.json"
+    },
+    {
+      "id": "2026-12-08-opening-night",
+      "date": "2026-12-08",
+      "title": "Opening Night",
+      "level": "beginner",
+      "path": "skits/2026-12-08-opening-night.json"
     }
   ]
 }

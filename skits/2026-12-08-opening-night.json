@@ -1,0 +1,446 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-08-opening-night",
+  "date": "2026-12-08",
+  "title": "Opening Night",
+  "level": "beginner",
+  "theme": "劇場のここまでの道のり（新しい宇宙望遠鏡の初画像）",
+  "source": {
+    "title": "Nasa publishes first images of the Universe from new space telescope",
+    "link": "https://www.bbc.co.uk/news/articles/cq782zn2p104o",
+    "site": "BBC Science & Environment"
+  },
+  "cast": {
+    "pink": {
+      "type": "character",
+      "character": "char.pink-girl",
+      "name": "Pink",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.15,
+        "kokoro": "af_heart"
+      }
+    },
+    "cat": {
+      "type": "character",
+      "character": "char.black-cat",
+      "name": "Cat",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 0.85,
+        "kokoro": "am_puck"
+      }
+    },
+    "penguin": {
+      "type": "character",
+      "character": "char.penguin-3d",
+      "name": "Penguin",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.05,
+        "kokoro": "am_michael"
+      }
+    },
+    "shigure": {
+      "type": "character",
+      "character": "char.dekotora-shigure",
+      "name": "Shigure",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 0.8,
+        "kokoro": "bm_george"
+      }
+    },
+    "cogito": {
+      "type": "character",
+      "character": "char.cogito-oneesan",
+      "name": "Cogito",
+      "voice": {
+        "lang": "en-GB",
+        "pitch": 1.0,
+        "kokoro": "bf_emma"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "room",
+      "background": "room",
+      "actors": {
+        "pink": {
+          "x": 360,
+          "motion": "idle"
+        },
+        "cat": {
+          "x": 740,
+          "motion": "idle"
+        }
+      },
+      "lines": [
+        {
+          "who": "pink",
+          "text": "Guess what? Our little theater is three days old!",
+          "ja": "ねえ聞いて！わたしたちの小さな劇場、もう3日目だよ！",
+          "notes": [
+            {
+              "phrase": "Guess what?",
+              "ja": "ねえ聞いて",
+              "note": "話を切り出すときの決まり文句"
+            }
+          ],
+          "act": {
+            "pink": {
+              "motion": "jump",
+              "at": "start"
+            },
+            "cat": {
+              "emote": "…",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Three days. And on day one, I was invisible.",
+          "ja": "3日ね。初日なんて、ぼくは透明だったけど。",
+          "notes": [
+            {
+              "phrase": "on day one",
+              "ja": "初日に",
+              "note": "day one で「最初の日」"
+            }
+          ],
+          "act": {
+            "cat": {
+              "emote": "💢",
+              "at": "mid"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.5,
+            "focus": "cat"
+          }
+        },
+        {
+          "who": "pink",
+          "text": "The art server wanted a password, so I moved everything in.",
+          "ja": "絵の置き場がパスワードを要求してきたから、全部こっちに引っ越したの。",
+          "notes": [
+            {
+              "phrase": "moved everything in",
+              "ja": "全部運び込んだ",
+              "note": "move in は「中に運び込む・引っ越してくる」"
+            }
+          ],
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        },
+        {
+          "who": "cat",
+          "text": "And this morning, the robots didn't show up at all.",
+          "ja": "で、今朝はロボットたちが一人も来なかった。",
+          "notes": [
+            {
+              "phrase": "show up",
+              "ja": "現れる・来る",
+              "note": "約束の場所に来ること。didn't show up で「来なかった」"
+            }
+          ]
+        },
+        {
+          "who": "pink",
+          "text": "Maybe they needed five more minutes, too.",
+          "ja": "ロボットたちも、あと5分寝たかったのかもね。",
+          "notes": [
+            {
+              "phrase": "too",
+              "ja": "〜も",
+              "note": "文末の too で「〜もまた」"
+            }
+          ],
+          "act": {
+            "pink": {
+              "motion": "sleepy",
+              "at": "start"
+            },
+            "cat": {
+              "emote": "…",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.7,
+            "focus": "pink",
+            "time": 0.8
+          },
+          "after": 1.2
+        },
+        {
+          "who": "cat",
+          "text": "Seriously? You're the one who sleeps in.",
+          "ja": "本気で言ってる？寝坊するのはきみのほうでしょ。",
+          "notes": [
+            {
+              "phrase": "Seriously?",
+              "ja": "本気？／マジで？",
+              "note": "あきれたときの一言"
+            },
+            {
+              "phrase": "sleep in",
+              "ja": "寝坊する・朝ゆっくり寝る",
+              "note": ""
+            }
+          ],
+          "act": {
+            "cat": {
+              "emote": "💢",
+              "at": "start"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        }
+      ]
+    },
+    {
+      "id": "street",
+      "background": "street",
+      "actors": {
+        "pink": {
+          "x": 300,
+          "motion": "idle"
+        },
+        "penguin": {
+          "x": [
+            1400,
+            760
+          ],
+          "motion": "idle",
+          "moveTime": 1.6
+        },
+        "shigure": {
+          "x": -400,
+          "motion": "idle"
+        }
+      },
+      "lines": [
+        {
+          "who": "penguin",
+          "text": "Good news! Now the writer picks up the news all by itself.",
+          "ja": "いい知らせ！これからは台本係が、ニュースを自分で拾ってくるんだ。",
+          "notes": [
+            {
+              "phrase": "pick up",
+              "ja": "拾う・手に入れる",
+              "note": "情報やものを取ってくること"
+            },
+            {
+              "phrase": "all by itself",
+              "ja": "全部自分で",
+              "note": "by itself を all で強めている"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "flap",
+              "at": "start"
+            }
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Wait, who's going to deliver it?",
+          "ja": "待って、それって誰が運んでくるの？",
+          "notes": [
+            {
+              "phrase": "Wait,",
+              "ja": "待って",
+              "note": "話の途中で引っかかったときに"
+            },
+            {
+              "phrase": "deliver",
+              "ja": "届ける",
+              "note": ""
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "?",
+              "at": "mid"
+            }
+          }
+        },
+        {
+          "who": "shigure",
+          "text": "Hop in! Today's headlines, special delivery!",
+          "ja": "乗りな！今日の見出し、特急便でお届けだ！",
+          "notes": [
+            {
+              "phrase": "Hop in!",
+              "ja": "乗って！",
+              "note": "車に誘うときの気軽な一言"
+            },
+            {
+              "phrase": "special delivery",
+              "ja": "速達・特別便",
+              "note": ""
+            }
+          ],
+          "act": {
+            "shigure": {
+              "move": {
+                "to": 520,
+                "time": 1.6
+              },
+              "motion": "drive",
+              "at": "start"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "shake": 0.5
+          },
+          "after": 1.0
+        },
+        {
+          "who": "penguin",
+          "text": "Piece of cake! I know the way to the stars.",
+          "ja": "楽勝さ！星までの道なら知ってるよ。",
+          "notes": [
+            {
+              "phrase": "Piece of cake!",
+              "ja": "朝飯前／楽勝",
+              "note": "簡単だという意味のイディオム"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "jump",
+              "at": "start"
+            },
+            "pink": {
+              "emote": "💦",
+              "at": "end"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "night",
+      "background": "night",
+      "actors": {
+        "cogito": {
+          "x": 300,
+          "motion": "idle"
+        },
+        "pink": {
+          "x": 560,
+          "motion": "idle"
+        },
+        "cat": {
+          "x": 800,
+          "motion": "idle"
+        }
+      },
+      "lines": [
+        {
+          "who": "cogito",
+          "text": "Did you see? NASA's new telescope just sent its very first pictures.",
+          "ja": "見た？NASAの新しい望遠鏡が、最初の写真を送ってきたのよ。",
+          "notes": [
+            {
+              "phrase": "very first",
+              "ja": "いちばん最初の",
+              "note": "very で first を強めている"
+            }
+          ],
+          "act": {
+            "cogito": {
+              "motion": "idle-45",
+              "at": "start",
+              "then": "idle"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.5,
+            "focus": "cogito"
+          }
+        },
+        {
+          "who": "pink",
+          "text": "First pictures? Just like our first shows!",
+          "ja": "最初の写真？わたしたちの最初の公演みたい！",
+          "notes": [
+            {
+              "phrase": "Just like",
+              "ja": "〜みたいに・まるで〜",
+              "note": ""
+            }
+          ],
+          "act": {
+            "pink": {
+              "motion": "jump",
+              "at": "start"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Well, that depends. Theirs took years. Ours took three days.",
+          "ja": "まあ、それは見方次第ね。あちらは何年もかかったけど、うちは3日だもの。",
+          "notes": [
+            {
+              "phrase": "that depends",
+              "ja": "場合による・見方次第",
+              "note": "Cogito の口ぐせ。断定を避ける言い方"
+            },
+            {
+              "phrase": "Theirs / Ours",
+              "ja": "あちらのもの／うちのもの",
+              "note": "所有代名詞で名詞の繰り返しを省いている"
+            }
+          ]
+        },
+        {
+          "who": "cat",
+          "text": "And three backup plans.",
+          "ja": "それと、予備の作戦が3つね。",
+          "notes": [
+            {
+              "phrase": "backup plan",
+              "ja": "予備の計画",
+              "note": "うまくいかないときのための次の手"
+            }
+          ],
+          "act": {
+            "cat": {
+              "emote": "…",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.6,
+            "focus": "cat"
+          },
+          "after": 1.2
+        }
+      ]
+    }
+  ]
+}
