@@ -28,6 +28,13 @@
       "title": "Five More Minutes",
       "level": "beginner",
       "path": "skits/2026-12-07-five-more-minutes.json"
+    },
+    {
+      "id": "2026-12-08-the-wrong-turn",
+      "date": "2026-12-08",
+      "title": "The Wrong Turn",
+      "level": "beginner",
+      "path": "skits/2026-12-08-the-wrong-turn.json"
     }
   ]
 }
