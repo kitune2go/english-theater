@@ -1,0 +1,226 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-08-a-gift-on-a-budget",
+  "date": "2026-12-08",
+  "title": "A Gift on a Budget",
+  "level": "beginner",
+  "theme": "予算内のプレゼント選び",
+  "source": {
+    "title": "On a budget? We found 60 gifts under $50 that punch above their weight",
+    "link": "https://www.theguardian.com/thefilter-us/2026/nov/22/best-gift-ideas-50",
+    "site": "The Guardian Lifestyle"
+  },
+  "cast": {
+    "pink": {
+      "type": "character",
+      "character": "char.pink-girl",
+      "name": "Pink",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.15,
+        "kokoro": "af_heart"
+      }
+    },
+    "cat": {
+      "type": "character",
+      "character": "char.black-cat",
+      "name": "Cat",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 0.85,
+        "kokoro": "am_michael"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "shopping",
+      "background": "street",
+      "actors": {
+        "pink": {
+          "x": 300,
+          "motion": "idle"
+        },
+        "cat": {
+          "x": 780,
+          "motion": "idle"
+        }
+      },
+      "camera": {
+        "zoom": 1,
+        "focus": "center"
+      },
+      "lines": [
+        {
+          "who": "pink",
+          "text": "I need to get Penguin a gift, but I'm on a tight budget.",
+          "ja": "ペンギンにプレゼントを買わなきゃ。でも予算が厳しいんだ。",
+          "notes": [
+            {
+              "phrase": "get someone a gift",
+              "ja": "誰かにプレゼントを買う",
+              "note": "get はここでは買う・手に入れる。"
+            },
+            {
+              "phrase": "on a tight budget",
+              "ja": "予算に余裕がない",
+              "note": "tight は金銭的な余裕が乏しいこと。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "move": {
+                "to": 400,
+                "time": 0.7
+              },
+              "at": "start"
+            }
+          }
+        },
+        {
+          "who": "cat",
+          "text": "How much are you willing to spend?",
+          "ja": "いくらまでなら出せるの？",
+          "notes": [
+            {
+              "phrase": "be willing to spend",
+              "ja": "お金を出しても構わない",
+              "note": "支出する意思があること。"
+            }
+          ],
+          "act": {
+            "cat": {
+              "emote": "?",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Twenty dollars, tops.",
+          "ja": "多くても20ドルかな。",
+          "notes": [
+            {
+              "phrase": "tops",
+              "ja": "多くても／せいぜい",
+              "note": "金額や数量の後に置く口語的な上限表現。"
+            }
+          ],
+          "camera": {
+            "at": "start",
+            "zoom": 1.5,
+            "focus": "pink"
+          }
+        },
+        {
+          "who": "cat",
+          "text": "What about a nice pair of socks?",
+          "ja": "ちょっといい靴下はどう？",
+          "notes": [
+            {
+              "phrase": "What about ~?",
+              "ja": "〜はどう？",
+              "note": "選択肢を提案するときに使う。"
+            }
+          ],
+          "act": {
+            "cat": {
+              "move": {
+                "to": 650,
+                "time": 0.6
+              },
+              "at": "start"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        },
+        {
+          "who": "pink",
+          "text": "He's a penguin. Do they even make socks in his size?",
+          "ja": "ペンギンだよ。あの子の足に合う靴下なんて売ってるの？",
+          "notes": [
+            {
+              "phrase": "in his size",
+              "ja": "彼に合うサイズで",
+              "note": "衣類や靴のサイズを表す。even は意外性を強調する。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "?",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Fair point. How about a fish instead?",
+          "ja": "確かに。代わりに魚はどう？",
+          "notes": [
+            {
+              "phrase": "Fair point.",
+              "ja": "確かに一理あるね。",
+              "note": "相手の指摘がもっともだと認める口語表現。"
+            },
+            {
+              "phrase": "instead",
+              "ja": "その代わりに",
+              "note": "先ほどの提案を別のものに置き換える。"
+            }
+          ]
+        },
+        {
+          "who": "pink",
+          "text": "That's perfect! I can get him two and still have money left over.",
+          "ja": "それいいね！ 2匹買ってもお金が余るよ。",
+          "notes": [
+            {
+              "phrase": "have money left over",
+              "ja": "お金が余る",
+              "note": "必要な支出を済ませても金額が残ること。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "!",
+              "at": "start"
+            }
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Make that three. I've got a birthday coming up, too.",
+          "ja": "じゃあ3匹にして。僕ももうすぐ誕生日だから。",
+          "notes": [
+            {
+              "phrase": "Make that three.",
+              "ja": "それを3つにして。",
+              "note": "直前の数量を変更するときの表現。"
+            },
+            {
+              "phrase": "have a birthday coming up",
+              "ja": "もうすぐ誕生日を迎える",
+              "note": "coming up は予定が近づいていること。"
+            }
+          ],
+          "camera": {
+            "at": "start",
+            "zoom": 1.6,
+            "focus": "cat"
+          },
+          "act": {
+            "pink": {
+              "motion": "damage",
+              "at": "end"
+            }
+          },
+          "after": 1.3
+        }
+      ]
+    }
+  ]
+}
