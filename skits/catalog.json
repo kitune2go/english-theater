@@ -56,6 +56,13 @@
       "title": "Shopping for Sleep",
       "level": "beginner",
       "path": "skits/2026-12-08-shopping-for-sleep.json"
+    },
+    {
+      "id": "2026-12-09-an-otter-or-not",
+      "date": "2026-12-09",
+      "title": "An Otter or Not?",
+      "level": "intermediate",
+      "path": "skits/2026-12-09-an-otter-or-not.json"
     }
   ]
 }

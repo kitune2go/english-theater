@@ -1,0 +1,231 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-09-an-otter-or-not",
+  "date": "2026-12-09",
+  "title": "An Otter or Not?",
+  "level": "intermediate",
+  "theme": "川辺の野生動物観察",
+  "source": {
+    "title": "Otters returning to Welsh rivers after 50 years",
+    "link": "https://www.bbc.co.uk/news/videos/cwx2e37m525lo?at_medium=RSS&at_campaign=rss",
+    "site": "BBC Science & Environment"
+  },
+  "cast": {
+    "penguin": {
+      "type": "character",
+      "character": "char.penguin-3d",
+      "name": "Penguin",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.05,
+        "kokoro": "am_michael"
+      }
+    },
+    "cogito": {
+      "type": "character",
+      "character": "char.cogito-oneesan",
+      "name": "Cogito",
+      "voice": {
+        "lang": "en-GB",
+        "pitch": 1,
+        "kokoro": "bf_emma"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "riverside",
+      "background": "day",
+      "actors": {
+        "penguin": {
+          "x": 320,
+          "motion": "idle"
+        },
+        "cogito": {
+          "x": 760,
+          "motion": "idle"
+        }
+      },
+      "lines": [
+        {
+          "who": "penguin",
+          "text": "I saw the news about otters in Wales. Let's see if we can spot one here!",
+          "ja": "ウェールズのカワウソのニュースを見たよ。ここでも見つけられるか探そう！",
+          "notes": [
+            {
+              "phrase": "see if we can",
+              "ja": "〜できるか試してみる",
+              "note": "結果が分からないことを試すときの表現。"
+            },
+            {
+              "phrase": "spot one",
+              "ja": "1匹見つける",
+              "note": "spot は目で見つける、one はカワウソを指す。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "flap",
+              "at": "start"
+            }
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Keep an eye on the water, but don't get too close.",
+          "ja": "水面をよく見て。でも近づきすぎないでね。",
+          "notes": [
+            {
+              "phrase": "keep an eye on",
+              "ja": "〜を注意して見る",
+              "note": "対象から目を離さず観察するイディオム。"
+            }
+          ],
+          "act": {
+            "cogito": {
+              "move": {
+                "to": 650,
+                "time": 0.8
+              },
+              "at": "start"
+            }
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "Look! I'm pretty sure that's one over there.",
+          "ja": "見て！ あそこにいるの、きっとカワウソだよ。",
+          "notes": [
+            {
+              "phrase": "pretty sure",
+              "ja": "かなり確信している",
+              "note": "pretty は程度を表す副詞。完全な確信ではない。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "jump",
+              "emote": "!",
+              "at": "start"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.5,
+            "focus": "penguin"
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "It hasn't moved an inch. Are you sure it isn't a log?",
+          "ja": "少しも動いてないわ。丸太じゃないの？",
+          "notes": [
+            {
+              "phrase": "hasn't moved an inch",
+              "ja": "少しも動いていない",
+              "note": "an inch はわずかな距離を強調する表現。"
+            }
+          ],
+          "act": {
+            "cogito": {
+              "emote": "?",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "Maybe it's just holding its breath.",
+          "ja": "たぶん息を止めてるだけだよ。",
+          "notes": [
+            {
+              "phrase": "hold one's breath",
+              "ja": "息を止める",
+              "note": "its は動物を指す所有格。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "move": {
+                "to": 440,
+                "time": 0.8
+              },
+              "at": "start"
+            }
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Well, that depends. Does it have branches?",
+          "ja": "さて、どうかしら。枝は生えている？",
+          "notes": [
+            {
+              "phrase": "that depends",
+              "ja": "それは場合による",
+              "note": "判断が条件次第で変わるという言い方。ここでは穏やかな皮肉。"
+            }
+          ],
+          "act": {
+            "cogito": {
+              "motion": "idle-45",
+              "at": "start"
+            }
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "Oh. I guess I got a bit carried away.",
+          "ja": "あっ。ちょっと夢中になりすぎたみたい。",
+          "notes": [
+            {
+              "phrase": "get carried away",
+              "ja": "夢中になりすぎる",
+              "note": "興奮して冷静な判断を失うこと。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "damage",
+              "at": "start"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.5,
+            "focus": "penguin"
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Never mind. We've discovered a very convincing piece of wood.",
+          "ja": "気にしないで。本物そっくりの木片を発見したんだから。",
+          "notes": [
+            {
+              "phrase": "Never mind.",
+              "ja": "気にしないで",
+              "note": "失敗や間違いを気にしなくてよいと伝える。"
+            },
+            {
+              "phrase": "convincing",
+              "ja": "本物らしい",
+              "note": "ここではカワウソに見えるほど紛らわしいという冗談。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "idle-front",
+              "emote": "…",
+              "at": "end"
+            }
+          },
+          "after": 1.8
+        }
+      ]
+    }
+  ]
+}
