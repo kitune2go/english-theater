@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-09",
+  "note": "寸劇のネタ帳。使うのは話題だけで、記事の文章は台本に使わない。1つ選んで台本の source に title・link・site を書く",
+  "items": [
+    {
+      "title": "World on borrowed time with AI safety, Microsoft warns",
+      "summary": "Microsoft president Brad Smith says the world should not wait for \"something truly catastrophic\" before acting.",
+      "link": "https://www.bbc.co.uk/news/articles/c5vg2zxnz743o?at_medium=RSS&at_campaign=rss",
+      "published": "Tue, 08 Dec 2026 17:47:05 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "Otters returning to Welsh rivers after 50 years",
+      "summary": "Recovery is driven by legal protections, reduced pollution and wider conservation, an environmental body says.",
+      "link": "https://www.bbc.co.uk/news/videos/cwx2e37m525lo?at_medium=RSS&at_campaign=rss",
+      "published": "Mon, 07 Dec 2026 10:51:08 GMT",
+      "source": "BBC Science & Environment"
+    },
+    {
+      "title": "Inside one company's plans to mass-produce nuclear power",
+      "summary": "Austin-based Aalo Atomics hopes to begin cranking out nuclear plants in a matter of years.",
+      "link": "https://www.npr.org/2026/12/08/nx-s1-5980439/small-modular-reactor-smr-nuclear-power-aalo-trump",
+      "published": "Tue, 08 Dec 2026 05:00:00 -0500",
+      "source": "NPR Technology"
+    },
+    {
+      "title": "Some American farmers are betting big on ostrich meat",
+      "summary": "As beef prices rise, some Ostrich farmers are looking toward the big bird as a substitute. Chase Purdy, a Bloomberg freelancer, speaks with the show about why and how.",
+      "link": "https://www.npr.org/2026/11/27/nx-s1-6054177/some-american-farmers-are-betting-big-on-ostrich-meat",
+      "published": "Fri, 27 Nov 2026 16:52:31 -0500",
+      "source": "NPR Food"
+    },
+    {
+      "title": "The 31 best holiday gift ideas readers love – from a ‘deep-tissue’ neck massager to soft, gorgeous cashmere",
+      "summary": "Not sure what to buy? Here is inspiration from others who took the plunge with our recommendations – including a knife trio and gloves The best gifts under $10 The best gifts under $50 Last month, we published an…",
+      "link": "https://www.theguardian.com/thefilter-us/2026/nov/21/reader-favorite-holiday-gifts",
+      "published": "Tue, 08 Dec 2026 20:47:04 GMT",
+      "source": "The Guardian Lifestyle"
+    },
+    {
+      "title": "Microsoft calls for urgent safety laws as it says AI is ‘slipping beyond our control’",
+      "summary": "Tech company wants US Congress to pass sweeping laws by July 2027, saying ‘bold action’ needed to protect public AI is “veering off course” and “slipping beyond our control”, Microsoft has said, as it called on the…",
+      "link": "https://www.theguardian.com/technology/2026/dec/08/microsoft-calls-for-ai-safety-laws-brad-smith",
+      "published": "Tue, 08 Dec 2026 14:22:39 GMT",
+      "source": "The Guardian Technology"
+    },
+    {
+      "title": "Social media ban will be 'emergency brake' for online harm to children, government says",
+      "summary": "The restrictions for under-16s will come into force in May and affect a host of popular platforms including Instagram, TikTok and YouTube.",
+      "link": "https://www.bbc.co.uk/news/articles/c620521px5xzo?at_medium=RSS&at_campaign=rss",
+      "published": "Tue, 08 Dec 2026 17:14:28 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "Otters make 'remarkable' return to rivers after 50 years",
+      "summary": "Recovery is driven by legal protections, reduced pollution and wider conservation, an environmental body says.",
+      "link": "https://www.bbc.co.uk/news/articles/cm5y1vzgd3gdo?at_medium=RSS&at_campaign=rss",
+      "published": "Mon, 07 Dec 2026 06:30:24 GMT",
+      "source": "BBC Science & Environment"
+    }
+  ],
+  "failures": []
+}
