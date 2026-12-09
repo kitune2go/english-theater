@@ -63,6 +63,13 @@
       "title": "An Otter or Not?",
       "level": "intermediate",
       "path": "skits/2026-12-09-an-otter-or-not.json"
+    },
+    {
+      "id": "2026-12-10-the-museum-cafe",
+      "date": "2026-12-10",
+      "title": "The Museum Café",
+      "level": "intermediate",
+      "path": "skits/2026-12-10-the-museum-cafe.json"
     }
   ]
 }

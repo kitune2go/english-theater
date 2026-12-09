@@ -1,0 +1,218 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-10-the-museum-cafe",
+  "date": "2026-12-10",
+  "title": "The Museum Café",
+  "level": "intermediate",
+  "theme": "博物館とカフェ",
+  "source": {
+    "title": "At Albuquerque's Indian Pueblo Kitchen, Native American dishes are the main course",
+    "link": "https://www.npr.org/2026/11/26/nx-s1-5983712/indian-pueblo-kitchen-native-american-food-albuquerque",
+    "site": "NPR Food"
+  },
+  "cast": {
+    "pink": {
+      "type": "character",
+      "character": "char.pink-girl",
+      "name": "Pink",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.15,
+        "kokoro": "af_heart"
+      }
+    },
+    "cat": {
+      "type": "character",
+      "character": "char.black-cat",
+      "name": "Cat",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 0.85,
+        "kokoro": "am_puck"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "museum",
+      "background": "room",
+      "actors": {
+        "pink": {
+          "x": 300,
+          "motion": "idle"
+        },
+        "cat": {
+          "x": 800,
+          "motion": "idle"
+        }
+      },
+      "lines": [
+        {
+          "who": "pink",
+          "text": "I read about a museum with a really interesting restaurant. Let's check out our local museum café!",
+          "ja": "面白そうなレストランがある博物館の記事を読んだの。近所の博物館のカフェも行ってみようよ！",
+          "notes": [
+            {
+              "phrase": "read about",
+              "ja": "〜についての記事などを読む",
+              "note": "read は過去形なので発音は red と同じ。"
+            },
+            {
+              "phrase": "check out",
+              "ja": "ちょっと見に行く／試してみる",
+              "note": "店などに興味を持って訪れる口語表現。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "move": {
+                "to": 410,
+                "time": 0.8
+              },
+              "at": "start"
+            }
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Aren't we going there to see the exhibits?",
+          "ja": "展示を見に行くんじゃないの？",
+          "notes": [
+            {
+              "phrase": "exhibits",
+              "ja": "展示品",
+              "note": "博物館などで公開されている展示物。"
+            }
+          ],
+          "act": {
+            "cat": {
+              "emote": "?",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Of course! But we might as well grab a bite while we're there.",
+          "ja": "もちろん！ でもせっかく行くんだし、何か食べようよ。",
+          "notes": [
+            {
+              "phrase": "might as well",
+              "ja": "せっかくだから〜しよう",
+              "note": "ついでに行うのが合理的だという提案。"
+            },
+            {
+              "phrase": "grab a bite",
+              "ja": "軽く何か食べる",
+              "note": "手軽に食事を取る口語表現。"
+            }
+          ],
+          "camera": {
+            "at": "start",
+            "zoom": 1.5,
+            "focus": "pink"
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Fine. The exhibits come first.",
+          "ja": "いいよ。展示が先ね。",
+          "notes": [
+            {
+              "phrase": "come first",
+              "ja": "優先される",
+              "note": "順序や重要性において先であること。"
+            }
+          ],
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Oh my gosh! They have a whole dessert menu!",
+          "ja": "うわあ！ デザートだけでメニューが一つあるよ！",
+          "notes": [
+            {
+              "phrase": "a whole dessert menu",
+              "ja": "デザートだけのメニューが丸ごと一つ",
+              "note": "whole は充実ぶりへの驚きを強調する。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "!",
+              "at": "start",
+              "move": {
+                "to": 560,
+                "time": 0.7
+              }
+            }
+          }
+        },
+        {
+          "who": "cat",
+          "text": "You haven't even bought a ticket yet.",
+          "ja": "まだ入場券すら買ってないよ。",
+          "notes": [
+            {
+              "phrase": "haven't even bought a ticket yet",
+              "ja": "まだ入場券すら買っていない",
+              "note": "even は最低限のことさえ未完了だと強調する。"
+            }
+          ],
+          "act": {
+            "cat": {
+              "emote": "…",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Can't we save the exhibits for later?",
+          "ja": "展示は後のお楽しみにしちゃダメ？",
+          "notes": [
+            {
+              "phrase": "save the exhibits for later",
+              "ja": "展示を見るのを後に回す",
+              "note": "save A for later は今はせず、後の機会に回すこと。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "?",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Seriously? You're treating the museum like a food court.",
+          "ja": "本気？ 博物館をフードコート扱いしてるじゃないか。",
+          "notes": [
+            {
+              "phrase": "treating the museum like a food court",
+              "ja": "博物館をフードコートのように扱う",
+              "note": "treat A like B はAをBのように扱うこと。"
+            }
+          ],
+          "camera": {
+            "at": "start",
+            "zoom": 1.5,
+            "focus": "cat"
+          },
+          "act": {
+            "pink": {
+              "motion": "damage",
+              "at": "end"
+            }
+          },
+          "after": 1.5
+        }
+      ]
+    }
+  ]
+}
