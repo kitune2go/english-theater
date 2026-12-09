@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-10",
+  "note": "寸劇のネタ帳。使うのは話題だけで、記事の文章は台本に使わない。1つ選んで台本の source に title・link・site を書く",
+  "items": [
+    {
+      "title": "Businesses told to patch systems over vulnerability in Microsoft software",
+      "summary": "The NCSC says the weakness could allow malicious actors to remotely execute code on a computer.",
+      "link": "https://www.bbc.co.uk/news/articles/c6j9mpxz8e7go?at_medium=RSS&at_campaign=rss",
+      "published": "Wed, 09 Dec 2026 19:05:08 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "Elephant grave offers rare glimpse into life of early humans",
+      "summary": "The remains of a giant elephant have provided a rare glimpse into the lives of some of the earliest humans.",
+      "link": "https://www.bbc.co.uk/news/articles/cr8943k4890lo?at_medium=RSS&at_campaign=rss",
+      "published": "Wed, 09 Dec 2026 16:15:16 GMT",
+      "source": "BBC Science & Environment"
+    },
+    {
+      "title": "A week of uncertainty in tech after NSA and AI companies warn about internet encryption",
+      "summary": "Machine Gods hosts Kevin Roose and Casey Newton recap a week of uncertainty in tech after the NSA and leading AI companies issued warnings that conventional internet encryption may soon be vulnerable.",
+      "link": "https://www.npr.org/2026/12/09/nx-s1-6069845/a-week-of-uncertainty-in-tech-after-nsa-and-ai-companies-warn-about-internet-encryption",
+      "published": "Wed, 09 Dec 2026 16:38:31 -0500",
+      "source": "NPR Technology"
+    },
+    {
+      "title": "At Albuquerque's Indian Pueblo Kitchen, Native American dishes are the main course",
+      "summary": "At an Albuquerque, N.M., museum, the restaurant is just as much of a draw as the exhibitions, with dishes like green chile stew and sweet biscochitos flavored with anise and cinnamon.",
+      "link": "https://www.npr.org/2026/11/26/nx-s1-5983712/indian-pueblo-kitchen-native-american-food-albuquerque",
+      "published": "Thu, 26 Nov 2026 05:00:00 -0500",
+      "source": "NPR Food"
+    },
+    {
+      "title": "Poor sleep is bad for your health. Here’s how to start sleeping better",
+      "summary": "Experts share how to get a better night’s rest and why sleep is key to maintaining good health and overall wellbeing Tell us: what are the unusual ways you get together with friends? Good sleep, like productive work…",
+      "link": "https://www.theguardian.com/wellness/2026/dec/09/how-to-start-sleeping-better-experts",
+      "published": "Wed, 09 Dec 2026 20:57:24 GMT",
+      "source": "The Guardian Lifestyle"
+    },
+    {
+      "title": "Chinese open-weight AI found to be as good at cyber-attacks as restricted US models",
+      "summary": "Moonshot’s Kimi K3.1 Pro can equal Anthropic’s Mythos at hacking simulated business networks, AI Security Institute says An openly available Chinese AI model is now just as good at cyber-attacks as one of the US’s…",
+      "link": "https://www.theguardian.com/technology/2026/dec/09/open-source-china-ai-cyber-attacks-ai-security-institute",
+      "published": "Wed, 09 Dec 2026 17:11:36 GMT",
+      "source": "The Guardian Technology"
+    },
+    {
+      "title": "Megaspeed denies links to man accused of diverting Nvidia chips to China",
+      "summary": "Megaspeed's boss said a man claiming to act on the company's behalf was 'never authorised' to do so.",
+      "link": "https://www.bbc.co.uk/news/articles/c6jd7pvllve8o?at_medium=RSS&at_campaign=rss",
+      "published": "Wed, 09 Dec 2026 17:45:48 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "Tiny footprints lead to new nests of the elusive dormouse",
+      "summary": "More than 30 volunteers spent six months on the Gower Peninsula looking for signs of the fluffy creature.",
+      "link": "https://www.bbc.co.uk/news/articles/cmz742w13v29o?at_medium=RSS&at_campaign=rss",
+      "published": "Wed, 09 Dec 2026 11:25:28 GMT",
+      "source": "BBC Science & Environment"
+    }
+  ],
+  "failures": []
+}
