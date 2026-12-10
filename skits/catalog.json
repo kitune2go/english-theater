@@ -70,6 +70,13 @@
       "title": "The Museum Café",
       "level": "intermediate",
       "path": "skits/2026-12-10-the-museum-cafe.json"
+    },
+    {
+      "id": "2026-12-11-the-shortcut",
+      "date": "2026-12-11",
+      "title": "The Shortcut",
+      "level": "intermediate",
+      "path": "skits/2026-12-11-the-shortcut.json"
     }
   ]
 }

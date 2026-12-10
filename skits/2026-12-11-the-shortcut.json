@@ -1,0 +1,193 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-11-the-shortcut",
+  "date": "2026-12-11",
+  "title": "The Shortcut",
+  "level": "intermediate",
+  "theme": "道案内と近道",
+  "cast": {
+    "pink": {
+      "type": "character",
+      "character": "char.pink-girl",
+      "name": "Pink",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.15,
+        "kokoro": "af_heart"
+      }
+    },
+    "shigure": {
+      "type": "character",
+      "character": "char.dekotora-shigure",
+      "name": "Shigure",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 0.8,
+        "kokoro": "bm_george"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "street",
+      "background": "street",
+      "actors": {
+        "pink": {
+          "x": 300,
+          "motion": "idle"
+        },
+        "shigure": {
+          "x": 1380,
+          "motion": "idle"
+        }
+      },
+      "lines": [
+        {
+          "who": "pink",
+          "text": "Oh no, I'm running late for my English class!",
+          "ja": "まずい、英語の授業に遅れそう！",
+          "notes": [
+            {
+              "phrase": "running late",
+              "ja": "予定より遅れている",
+              "note": "到着が予定時刻に間に合いそうにない状態。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "!",
+              "at": "start"
+            }
+          }
+        },
+        {
+          "who": "shigure",
+          "text": "Need a lift? Hop in!",
+          "ja": "乗せていこうか？ 乗りな！",
+          "notes": [
+            {
+              "phrase": "Need a lift?",
+              "ja": "車で送ろうか？",
+              "note": "Do you need a lift? の口語的な省略。"
+            },
+            {
+              "phrase": "Hop in!",
+              "ja": "乗りな！",
+              "note": "車に気軽に乗るよう促す表現。"
+            }
+          ],
+          "act": {
+            "shigure": {
+              "move": {
+                "to": 790,
+                "time": 1.2
+              },
+              "motion": "drive-left",
+              "at": "start"
+            }
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Thanks! Do you know a shortcut to the school?",
+          "ja": "ありがとう！ 学校への近道を知ってる？",
+          "notes": [
+            {
+              "phrase": "a shortcut to",
+              "ja": "〜への近道",
+              "note": "通常より短い経路。"
+            }
+          ],
+          "camera": {
+            "at": "start",
+            "zoom": 1.4,
+            "focus": "pink"
+          }
+        },
+        {
+          "who": "shigure",
+          "text": "Sure do. But the road's closed today.",
+          "ja": "もちろん。でも今日は通行止めだ。",
+          "notes": [
+            {
+              "phrase": "Sure do.",
+              "ja": "もちろん知ってるよ",
+              "note": "I sure do. の主語を省いた肯定応答。"
+            }
+          ],
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        },
+        {
+          "who": "pink",
+          "text": "What if we go around the block?",
+          "ja": "この街区をぐるっと回ったらどう？",
+          "notes": [
+            {
+              "phrase": "What if we",
+              "ja": "〜してみたらどう？",
+              "note": "代替案を提案する表現。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "?",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "shigure",
+          "text": "That'll work. We should be there in ten minutes.",
+          "ja": "それなら行ける。10分で着くはずだ。",
+          "notes": [
+            {
+              "phrase": "should be there",
+              "ja": "着くはずだ",
+              "note": "should はここでは予測を表す。"
+            }
+          ]
+        },
+        {
+          "who": "pink",
+          "text": "Wait, I just got a message. Today's class is online!",
+          "ja": "待って、今メッセージが来た。今日の授業はオンラインだって！",
+          "notes": [
+            {
+              "phrase": "just got a message",
+              "ja": "たった今メッセージが届いた",
+              "note": "just は直前の出来事を表す。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "motion": "damage",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "shigure",
+          "text": "Well, that's the shortest route of all. Back home we go.",
+          "ja": "そりゃ一番の近道だな。家に戻るぞ。",
+          "notes": [
+            {
+              "phrase": "Back home we go.",
+              "ja": "さあ家に戻ろう",
+              "note": "行き先を先頭に出した軽快な言い方。"
+            }
+          ],
+          "camera": {
+            "at": "start",
+            "zoom": 1.4,
+            "focus": "shigure"
+          },
+          "after": 1.2
+        }
+      ]
+    }
+  ]
+}
