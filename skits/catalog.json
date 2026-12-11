@@ -77,6 +77,13 @@
       "title": "The Shortcut",
       "level": "intermediate",
       "path": "skits/2026-12-11-the-shortcut.json"
+    },
+    {
+      "id": "2026-12-12-a-card-for-cat",
+      "date": "2026-12-12",
+      "title": "A Card for Cat",
+      "level": "intermediate",
+      "path": "skits/2026-12-12-a-card-for-cat.json"
     }
   ]
 }
