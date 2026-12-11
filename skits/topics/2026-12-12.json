@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-12",
+  "note": "寸劇のネタ帳。使うのは話題だけで、記事の文章は台本に使わない。1つ選んで台本の source に title・link・site を書く",
+  "items": [
+    {
+      "title": "Jensen Huang was unsure if he had security clearance. How is that possible?",
+      "summary": "The Nvidia boss's testimony to US lawmakers has raised more questions over his approach to national security issues.",
+      "link": "https://www.bbc.co.uk/news/articles/c3qj51gwwv2eo?at_medium=RSS&at_campaign=rss",
+      "published": "Fri, 11 Dec 2026 21:49:15 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "Will there be clear skies for the peak of the Geminid meteor shower?",
+      "summary": "The Geminids are set to peak soon, so what are your chances of catching a glimpse?",
+      "link": "https://www.bbc.co.uk/weather/articles/c6ge3pj23qe1o?at_medium=RSS&at_campaign=rss",
+      "published": "Fri, 11 Dec 2026 17:06:23 GMT",
+      "source": "BBC Science & Environment"
+    },
+    {
+      "title": "Lawmakers call Nvidia scandal 'a counterintelligence catastrophe' after hearing",
+      "summary": "House Intelligence Committee members said CEO Jensen Huang's latest testimony left them with more questions than answers about his company's security and compliance practices.",
+      "link": "https://www.npr.org/2026/12/10/nx-s1-6070743/nvidia-jensen-huang-house-intelligence-hearing",
+      "published": "Thu, 10 Dec 2026 15:19:00 -0500",
+      "source": "NPR Technology"
+    },
+    {
+      "title": "A dish with a story, Thanksgiving with culinary historian Michael Twitty",
+      "summary": "NPR's Leila Fadel welcomes culinary historian Michael Twitty into her kitchen for a Thanksgiving cooking session on making Kush, the forerunner to Southern cornbread dressing.",
+      "link": "https://www.npr.org/2026/11/26/nx-s1-6044602/michael-twitty-thanksgiving-food-culinary-history",
+      "published": "Thu, 26 Nov 2026 04:44:29 -0500",
+      "source": "NPR Food"
+    },
+    {
+      "title": "I tried eight unique holiday cards to send this season (and now my hand is very sore)",
+      "summary": "Move over, Hallmark – these stationery options add a touch of flair to your heartfelt messages, without being too cheesy The nine best personalized gifts The best gifts for minimalists You could send them a few Santa…",
+      "link": "https://www.theguardian.com/thefilter-us/2026/dec/11/best-christmas-holiday-cards",
+      "published": "Fri, 11 Dec 2026 19:48:36 GMT",
+      "source": "The Guardian Lifestyle"
+    },
+    {
+      "title": "AI is about to bestow income inequality we’ve never seen before",
+      "summary": "It’s becoming apparent that the distribution of income in the AI era will be shaped in a battle of workers v machines Are Americans ready for the wave of inequality that is about to overcome them? The burst in income…",
+      "link": "https://www.theguardian.com/technology/2026/dec/11/ai-income-inequality-economy",
+      "published": "Fri, 11 Dec 2026 11:00:04 GMT",
+      "source": "The Guardian Technology"
+    },
+    {
+      "title": "Ryanair reports data breach, affecting half a million passengers",
+      "summary": "UK sales platform Gumtree also reported a \"cyber-security incident\" affecting private customer information.",
+      "link": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o?at_medium=RSS&at_campaign=rss",
+      "published": "Fri, 11 Dec 2026 21:22:27 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "Why Met office scientists 'truly shocked' by record 2027 heat forecast",
+      "summary": "El Niño stacked on top of human-induced climate change is forecast to raise global temperatures to new levels.",
+      "link": "https://www.bbc.co.uk/news/articles/cmp3v6yr055no?at_medium=RSS&at_campaign=rss",
+      "published": "Thu, 10 Dec 2026 11:22:42 GMT",
+      "source": "BBC Science & Environment"
+    }
+  ],
+  "failures": []
+}
