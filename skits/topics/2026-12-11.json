@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-11",
+  "note": "寸劇のネタ帳。使うのは話題だけで、記事の文章は台本に使わない。1つ選んで台本の source に title・link・site を書く",
+  "items": [
+    {
+      "title": "Harry, Meghan and ex-PMs' passports appear to have been exposed in breach",
+      "summary": "The security researcher at the centre of the breach says he exposed flaws in six countries' immigration systems allowing him to access millions of passports and visas.",
+      "link": "https://www.bbc.co.uk/news/articles/c3n0lvylpgevo?at_medium=RSS&at_campaign=rss",
+      "published": "Fri, 11 Dec 2026 09:38:04 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "Scientists try to solve mystery of skeletons unearthed at Tower of London",
+      "summary": "The remains span 600 years, from when the Tower was built in the 11th Century to the 17th Century.",
+      "link": "https://www.bbc.co.uk/news/articles/cm752x02zy57o?at_medium=RSS&at_campaign=rss",
+      "published": "Fri, 11 Dec 2026 06:02:24 GMT",
+      "source": "BBC Science & Environment"
+    },
+    {
+      "title": "Australia's social media ban shows modest effects",
+      "summary": "Australia banned social media for all kids under age 16 a year ago. Data released from the government shows moderate impact.",
+      "link": "https://www.npr.org/2026/12/11/nx-s1-6068028/australias-social-media-ban-shows-modest-effects",
+      "published": "Fri, 11 Dec 2026 04:39:15 -0500",
+      "source": "NPR Technology"
+    },
+    {
+      "title": "10 creative cookbooks of 2026 — and a book of cocktails, too",
+      "summary": "Beyond recipes that work, the year's best cookbooks display astonishing culinary creativity; they're border-crossing, genre-smashing and ingenious with technique.",
+      "link": "https://www.npr.org/2026/12/10/nx-s1-6044788/best-cookbooks-2026",
+      "published": "Thu, 10 Dec 2026 05:00:00 -0500",
+      "source": "NPR Food"
+    },
+    {
+      "title": "Tell us your favourite lesser-known Christmas songs",
+      "summary": "We would like to hear about your favourite unusual festive music choices to help those seeking an alternative to Mariah and Slade It’s December, which can only mean one thing: Mariah Carey’s All I Want for Christmas…",
+      "link": "https://www.theguardian.com/lifeandstyle/2026/dec/11/tell-us-your-favourite-lesser-known-christmas-songs",
+      "published": "Fri, 11 Dec 2026 09:00:09 GMT",
+      "source": "The Guardian Lifestyle"
+    },
+    {
+      "title": "Amazon trials step-climbing robot delivery dog in Texas",
+      "summary": "Company says the new system is ‘collaborative’ as it joins fleet of unmanned warehouse robots and aerial drones It has unnerving red eyes, feet that work as wheels and it won’t let kerbs or tree roots get in the way…",
+      "link": "https://www.theguardian.com/technology/2026/dec/09/amazon-trials-step-climbing-robot-delivery-dog-in-texas",
+      "published": "Wed, 09 Dec 2026 22:39:12 GMT",
+      "source": "The Guardian Technology"
+    },
+    {
+      "title": "Who is Time Person of The Year Dario Amodei?",
+      "summary": "It comes as advances made by AI are triggering increased concerns about the technology.",
+      "link": "https://www.bbc.co.uk/news/articles/c6d71w0v1030o?at_medium=RSS&at_campaign=rss",
+      "published": "Fri, 11 Dec 2026 04:44:15 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "Second terminal to reopen at Holyhead Port in the new year",
+      "summary": "The UK's second largest port has faced disruption for more than two years, partly due to weather damage.",
+      "link": "https://www.bbc.co.uk/news/articles/cm1j6yxxwx49o?at_medium=RSS&at_campaign=rss",
+      "published": "Thu, 10 Dec 2026 12:09:06 GMT",
+      "source": "BBC Science & Environment"
+    }
+  ],
+  "failures": []
+}
