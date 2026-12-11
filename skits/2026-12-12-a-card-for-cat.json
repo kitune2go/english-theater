@@ -1,0 +1,200 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-12-a-card-for-cat",
+  "date": "2026-12-12",
+  "title": "A Card for Cat",
+  "level": "intermediate",
+  "theme": "クリスマスカードと手書きのメッセージ",
+  "source": {
+    "title": "I tried eight unique holiday cards to send this season (and now my hand is very sore)",
+    "link": "https://www.theguardian.com/thefilter-us/2026/dec/11/best-christmas-holiday-cards",
+    "site": "The Guardian Lifestyle"
+  },
+  "cast": {
+    "pink": {
+      "type": "character",
+      "character": "char.pink-girl",
+      "name": "Pink",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.15,
+        "kokoro": "af_heart"
+      }
+    },
+    "cat": {
+      "type": "character",
+      "character": "char.black-cat",
+      "name": "Cat",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 0.85,
+        "kokoro": "am_puck"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "room",
+      "background": "room",
+      "actors": {
+        "pink": {
+          "x": 320,
+          "motion": "idle"
+        },
+        "cat": {
+          "x": 780,
+          "motion": "idle"
+        }
+      },
+      "lines": [
+        {
+          "who": "pink",
+          "text": "Oh my gosh! Look at all these holiday cards.",
+          "ja": "わあ！ こんなにクリスマスカードがあるよ。",
+          "notes": [
+            {
+              "phrase": "Look at",
+              "ja": "〜を見て",
+              "note": "相手の注意を対象に向ける表現。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "!",
+              "at": "start"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.4,
+            "focus": "pink"
+          }
+        },
+        {
+          "who": "cat",
+          "text": "How many are you planning to send?",
+          "ja": "何枚送るつもり？",
+          "notes": [
+            {
+              "phrase": "planning to",
+              "ja": "〜するつもり",
+              "note": "plan to の進行形で、現在考えている予定を尋ねる。"
+            }
+          ],
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Twenty. I want to write a little note in each one.",
+          "ja": "20枚。どれにも一言添えたいんだ。",
+          "notes": [
+            {
+              "phrase": "each one",
+              "ja": "一つ一つに",
+              "note": "ここではカードを一枚ずつ指す。"
+            }
+          ]
+        },
+        {
+          "who": "cat",
+          "text": "You'd better get started, then.",
+          "ja": "じゃあ早く取りかかったほうがいいね。",
+          "notes": [
+            {
+              "phrase": "You'd better",
+              "ja": "〜したほうがいい",
+              "note": "You had better の短縮形。遅れるなどの不都合を避けるための助言。"
+            }
+          ],
+          "act": {
+            "cat": {
+              "move": {
+                "to": 650,
+                "time": 0.8
+              },
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "pink",
+          "text": "I've only done three, and my hand's already sore.",
+          "ja": "まだ3枚しか書いてないのに、もう手が痛いよ。",
+          "notes": [
+            {
+              "phrase": "I've only done three",
+              "ja": "まだ3枚しか済ませていない",
+              "note": "現在完了で今までの進捗を表す。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "motion": "damage",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Keep it short. It's a card, not a novel.",
+          "ja": "短く書けば。カードだよ、小説じゃないんだから。",
+          "notes": [
+            {
+              "phrase": "Keep it short",
+              "ja": "短くまとめて",
+              "note": "keep + 目的語 + 形容詞で状態を保つことを表す。"
+            }
+          ]
+        },
+        {
+          "who": "pink",
+          "text": "Okay. This one's for you. I wrote just two words.",
+          "ja": "わかった。これはあなたに。たった2語にしたよ。",
+          "notes": [
+            {
+              "phrase": "This one's for you",
+              "ja": "これはあなたに",
+              "note": "one は card の代わり。贈り物を渡す際の自然な表現。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "move": {
+                "to": 460,
+                "time": 0.8
+              },
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "cat",
+          "text": "'Feed me'? That's your message to me?",
+          "ja": "『ご飯ちょうだい』？ 僕へのメッセージがそれ？",
+          "notes": [
+            {
+              "phrase": "Feed me",
+              "ja": "ご飯をちょうだい",
+              "note": "feed は食べ物を与えるという動詞。命令形で冗談めかして要求している。"
+            }
+          ],
+          "act": {
+            "cat": {
+              "emote": "?",
+              "at": "start"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.5,
+            "focus": "cat"
+          }
+        }
+      ]
+    }
+  ]
+}
