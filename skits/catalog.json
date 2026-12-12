@@ -84,6 +84,13 @@
       "title": "A Card for Cat",
       "level": "intermediate",
       "path": "skits/2026-12-12-a-card-for-cat.json"
+    },
+    {
+      "id": "2026-12-13-room-for-bats",
+      "date": "2026-12-13",
+      "title": "Room for Bats",
+      "level": "intermediate",
+      "path": "skits/2026-12-13-room-for-bats.json"
     }
   ]
 }
