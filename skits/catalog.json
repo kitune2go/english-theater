@@ -91,6 +91,13 @@
       "title": "Room for Bats",
       "level": "intermediate",
       "path": "skits/2026-12-13-room-for-bats.json"
+    },
+    {
+      "id": "2026-12-14-the-empty-box",
+      "date": "2026-12-14",
+      "title": "The Empty Box",
+      "level": "intermediate",
+      "path": "skits/2026-12-14-the-empty-box.json"
     }
   ]
 }
