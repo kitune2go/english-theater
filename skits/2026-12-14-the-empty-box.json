@@ -1,0 +1,217 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-14-the-empty-box",
+  "date": "2026-12-14",
+  "title": "The Empty Box",
+  "level": "intermediate",
+  "theme": "おしゃれな包装と片付け",
+  "source": {
+    "title": "Why packaging is becoming collectable",
+    "link": "https://www.bbc.co.uk/news/articles/cv4g171z0e99o?at_medium=RSS&at_campaign=rss",
+    "site": "BBC Technology"
+  },
+  "cast": {
+    "pink": {
+      "type": "character",
+      "character": "char.pink-girl",
+      "name": "Pink",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.15,
+        "kokoro": "af_heart"
+      }
+    },
+    "cat": {
+      "type": "character",
+      "character": "char.black-cat",
+      "name": "Cat",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 0.85,
+        "kokoro": "am_puck"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "living-room",
+      "background": "room",
+      "actors": {
+        "pink": {
+          "x": 330,
+          "motion": "idle"
+        },
+        "cat": {
+          "x": 760,
+          "motion": "idle"
+        }
+      },
+      "lines": [
+        {
+          "who": "pink",
+          "text": "Look at this box! It's way too pretty to throw away.",
+          "ja": "この箱見て！ 捨てるにはもったいないくらいかわいいよ。",
+          "notes": [
+            {
+              "phrase": "way too pretty to throw away",
+              "ja": "捨てるにはあまりにもかわいい",
+              "note": "way は too を強調する口語。too + 形容詞 + to 不定詞で「〜するには…すぎる」。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "motion": "jump",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "zoom": 1.4,
+            "focus": "pink",
+            "at": "start"
+          }
+        },
+        {
+          "who": "cat",
+          "text": "What's in it?",
+          "ja": "中身は何？",
+          "notes": [
+            {
+              "phrase": "What's in it?",
+              "ja": "中に何が入っているの？",
+              "note": "What is in it? の短縮形。it は目の前の箱を指す。"
+            }
+          ],
+          "act": {
+            "cat": {
+              "emote": "?",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "zoom": 1,
+            "focus": "center",
+            "at": "start"
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Nothing. I read that people are collecting fancy packaging now.",
+          "ja": "何も入ってないよ。最近はおしゃれなパッケージを集める人がいるんだって。",
+          "notes": [
+            {
+              "phrase": "fancy packaging",
+              "ja": "凝ったパッケージ",
+              "note": "fancy はここでは装飾やデザインが凝っていること。"
+            }
+          ]
+        },
+        {
+          "who": "cat",
+          "text": "That explains the pile by the door.",
+          "ja": "だから玄関に箱が山積みなのか。",
+          "notes": [
+            {
+              "phrase": "That explains",
+              "ja": "それで〜の理由が分かった",
+              "note": "新しく聞いた情報で、以前から疑問だったことが納得できたときの表現。"
+            }
+          ],
+          "act": {
+            "cat": {
+              "move": {
+                "to": 620,
+                "time": 0.8
+              },
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "pink",
+          "text": "I was going to use them to keep things tidy.",
+          "ja": "物をすっきり片付けるのに使うつもりだったの。",
+          "notes": [
+            {
+              "phrase": "was going to",
+              "ja": "〜するつもりだった",
+              "note": "過去の予定を表し、ここではまだ実行していないことを示唆する。"
+            },
+            {
+              "phrase": "keep things tidy",
+              "ja": "物を整頓しておく",
+              "note": "keep + 目的語 + 形容詞で状態を保つ。"
+            }
+          ]
+        },
+        {
+          "who": "cat",
+          "text": "Then what are you keeping in them?",
+          "ja": "じゃあ、その箱に何をしまってるの？",
+          "notes": [
+            {
+              "phrase": "keeping in them",
+              "ja": "その中にしまっている",
+              "note": "them は複数の箱を指す。keep はここでは保管すること。"
+            }
+          ],
+          "act": {
+            "cat": {
+              "emote": "…",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Um... smaller boxes. I'm running out of room.",
+          "ja": "えーっと……もっと小さい箱。もう置く場所がなくなってきた。",
+          "notes": [
+            {
+              "phrase": "running out of room",
+              "ja": "置く場所がなくなってきた",
+              "note": "run out of は使えるものが尽きること。room は部屋ではなく空きスペース。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "motion": "damage",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "zoom": 1.4,
+            "focus": "pink",
+            "at": "start"
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Great. Now we need a box for the boxes.",
+          "ja": "すばらしい。今度は箱を入れる箱が必要だね。",
+          "notes": [
+            {
+              "phrase": "a box for the boxes",
+              "ja": "箱を入れるための箱",
+              "note": "for は用途を表す。Great はここでは皮肉。"
+            }
+          ],
+          "camera": {
+            "zoom": 1,
+            "focus": "center",
+            "at": "start"
+          },
+          "act": {
+            "cat": {
+              "move": {
+                "to": 1380,
+                "time": 2
+              },
+              "at": "end"
+            }
+          },
+          "after": 2
+        }
+      ]
+    }
+  ]
+}
