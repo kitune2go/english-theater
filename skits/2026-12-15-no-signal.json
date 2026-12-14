@@ -1,0 +1,212 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-15-no-signal",
+  "date": "2026-12-15",
+  "title": "No Signal",
+  "level": "intermediate",
+  "theme": "通信障害と車での送迎",
+  "source": {
+    "title": "Meta resolves outage after Instagram, Facebook and WhatsApp go down",
+    "link": "https://www.bbc.co.uk/news/articles/ckedq7xpxql7o?at_medium=RSS&at_campaign=rss",
+    "site": "BBC Technology"
+  },
+  "cast": {
+    "penguin": {
+      "type": "character",
+      "character": "char.penguin-3d",
+      "name": "Penguin",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.05,
+        "kokoro": "am_michael"
+      }
+    },
+    "shigure": {
+      "type": "character",
+      "character": "char.dekotora-shigure",
+      "name": "Shigure",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 0.8,
+        "kokoro": "bm_george"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "street",
+      "background": "street",
+      "actors": {
+        "penguin": {
+          "x": 330,
+          "motion": "idle"
+        },
+        "shigure": {
+          "x": 760,
+          "motion": "idle"
+        }
+      },
+      "lines": [
+        {
+          "who": "penguin",
+          "text": "Did you get my message? I sent it ages ago.",
+          "ja": "メッセージ届いた？ ずいぶん前に送ったんだけど。",
+          "notes": [
+            {
+              "phrase": "ages ago",
+              "ja": "ずいぶん前に",
+              "note": "ages は口語で長い時間を大げさに表す。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "emote": "?",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "zoom": 1.4,
+            "focus": "penguin",
+            "at": "start"
+          }
+        },
+        {
+          "who": "shigure",
+          "text": "Nope. I heard WhatsApp went down yesterday.",
+          "ja": "いや。昨日WhatsAppが使えなくなったって聞いたぞ。",
+          "notes": [
+            {
+              "phrase": "went down",
+              "ja": "サービスが停止した",
+              "note": "go down は通信サービスなどが利用不能になること。"
+            }
+          ]
+        },
+        {
+          "who": "penguin",
+          "text": "Oh, that explains it. I needed a ride to the station.",
+          "ja": "ああ、そういうことか。駅まで乗せてほしかったんだ。",
+          "notes": [
+            {
+              "phrase": "a ride",
+              "ja": "車で送ってもらうこと",
+              "note": "need a ride to 場所で、そこまで車で送ってほしいという意味。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "flap",
+              "at": "start"
+            }
+          }
+        },
+        {
+          "who": "shigure",
+          "text": "Hop in! I'll drop you off on my way.",
+          "ja": "乗りな！ 途中で降ろしてやるよ。",
+          "notes": [
+            {
+              "phrase": "drop you off",
+              "ja": "車で送り届ける",
+              "note": "drop 人 off は目的地で人を降ろすこと。"
+            }
+          ],
+          "act": {
+            "shigure": {
+              "motion": "idle-45",
+              "at": "start"
+            }
+          },
+          "camera": {
+            "zoom": 1.4,
+            "focus": "shigure",
+            "at": "start"
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "Great! Hang on, where's my phone?",
+          "ja": "やった！ ちょっと待って、携帯どこだ？",
+          "notes": [
+            {
+              "phrase": "Hang on",
+              "ja": "ちょっと待って",
+              "note": "相手を短時間待たせる口語表現。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "damage",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "shigure",
+          "text": "Didn't you just put it in your bag?",
+          "ja": "さっきかばんに入れなかったか？",
+          "notes": [
+            {
+              "phrase": "Didn't you just",
+              "ja": "さっき〜しなかった？",
+              "note": "否定疑問文で相手の記憶を確かめる。"
+            }
+          ]
+        },
+        {
+          "who": "penguin",
+          "text": "Oh, right. I guess I can manage without it for five minutes.",
+          "ja": "あ、そうだった。まあ5分くらい携帯なしでも平気かな。",
+          "notes": [
+            {
+              "phrase": "manage without it",
+              "ja": "それなしで何とかする",
+              "note": "manage without は必要と思っていたものなしでやっていくこと。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "idle-front",
+              "at": "start"
+            }
+          }
+        },
+        {
+          "who": "shigure",
+          "text": "That's the spirit. Let's roll!",
+          "ja": "その意気だ。出発するぞ！",
+          "notes": [
+            {
+              "phrase": "That's the spirit",
+              "ja": "その意気だ",
+              "note": "前向きな態度を励ます決まり文句。"
+            }
+          ],
+          "act": {
+            "shigure": {
+              "move": {
+                "to": 1380,
+                "time": 2
+              },
+              "motion": "drive",
+              "at": "end"
+            },
+            "penguin": {
+              "move": {
+                "to": 1380,
+                "time": 2
+              },
+              "at": "end"
+            }
+          },
+          "camera": {
+            "zoom": 1,
+            "focus": "center",
+            "at": "start"
+          },
+          "after": 2.2
+        }
+      ]
+    }
+  ]
+}
