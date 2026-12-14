@@ -98,6 +98,13 @@
       "title": "The Empty Box",
       "level": "intermediate",
       "path": "skits/2026-12-14-the-empty-box.json"
+    },
+    {
+      "id": "2026-12-15-no-signal",
+      "date": "2026-12-15",
+      "title": "No Signal",
+      "level": "intermediate",
+      "path": "skits/2026-12-15-no-signal.json"
     }
   ]
 }
