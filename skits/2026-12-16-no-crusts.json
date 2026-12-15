@@ -1,0 +1,191 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-16-no-crusts",
+  "date": "2026-12-16",
+  "title": "No Crusts",
+  "level": "intermediate",
+  "theme": "品薄のおやつと手作りサンドイッチ",
+  "source": {
+    "title": "Uncrustables fans facing potential shortage of favorite snack",
+    "link": "https://www.npr.org/2026/12/15/nx-s1-6078272/uncrustables-fans-facing-potential-shortage-of-favorite-snack",
+    "site": "NPR Food"
+  },
+  "cast": {
+    "pink": {
+      "type": "character",
+      "character": "char.pink-girl",
+      "name": "Pink",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.15,
+        "kokoro": "af_heart"
+      }
+    },
+    "cogito": {
+      "type": "character",
+      "character": "char.cogito-oneesan",
+      "name": "Cogito",
+      "voice": {
+        "lang": "en-GB",
+        "pitch": 1,
+        "kokoro": "bf_emma"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "kitchen",
+      "background": "room",
+      "actors": {
+        "pink": {
+          "x": 310,
+          "motion": "idle"
+        },
+        "cogito": {
+          "x": 760,
+          "motion": "idle"
+        }
+      },
+      "lines": [
+        {
+          "who": "pink",
+          "text": "I heard those crustless sandwiches might be in short supply.",
+          "ja": "耳のないサンドイッチが品薄になるかもしれないんだって。",
+          "notes": [
+            {
+              "phrase": "in short supply",
+              "ja": "品薄で",
+              "note": "需要に対して供給が少ない状態。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "!",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Why not make your own?",
+          "ja": "自分で作ってみたら？",
+          "notes": [
+            {
+              "phrase": "Why not",
+              "ja": "〜してみたら？",
+              "note": "提案を表す疑問形。"
+            }
+          ]
+        },
+        {
+          "who": "pink",
+          "text": "I've got bread and jam. How hard can it be?",
+          "ja": "パンもジャムもあるよ。簡単でしょ？",
+          "notes": [
+            {
+              "phrase": "How hard can it be?",
+              "ja": "そんなに難しくないでしょ？",
+              "note": "簡単だろうという自信を示す反語。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "move": {
+                "to": 430,
+                "time": 1
+              },
+              "at": "start"
+            }
+          },
+          "camera": {
+            "zoom": 1.4,
+            "focus": "pink",
+            "at": "start"
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Just make sure you don't put too much jam in.",
+          "ja": "ジャムを入れすぎないようにね。",
+          "notes": [
+            {
+              "phrase": "make sure",
+              "ja": "必ず〜するようにする",
+              "note": "後続の節で注意すべき内容を示す。"
+            }
+          ]
+        },
+        {
+          "who": "pink",
+          "text": "Oops! It's leaking out of the sides.",
+          "ja": "あっ！ 横からはみ出してる。",
+          "notes": [
+            {
+              "phrase": "leaking out",
+              "ja": "漏れ出している",
+              "note": "中身が外へ出てしまうこと。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "motion": "damage",
+              "at": "start"
+            }
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "You could always eat it with a fork.",
+          "ja": "フォークで食べる手もあるわよ。",
+          "notes": [
+            {
+              "phrase": "could always",
+              "ja": "〜する手もある",
+              "note": "別の選択肢を気軽に提案する表現。"
+            }
+          ],
+          "camera": {
+            "zoom": 1,
+            "focus": "center",
+            "at": "start"
+          }
+        },
+        {
+          "who": "pink",
+          "text": "But what am I supposed to do with all these crusts?",
+          "ja": "でも、このパンの耳はどうすればいいの？",
+          "notes": [
+            {
+              "phrase": "supposed to",
+              "ja": "〜することになっている",
+              "note": "ここではどうするのがよいか尋ねる。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "?",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Toast them. You've just made two snacks instead of one.",
+          "ja": "焼けばいいわ。おやつが一つじゃなくて二つできたわね。",
+          "notes": [
+            {
+              "phrase": "instead of",
+              "ja": "〜の代わりに",
+              "note": "二つの選択肢を対比する。"
+            }
+          ],
+          "camera": {
+            "zoom": 1.4,
+            "focus": "cogito",
+            "at": "start"
+          }
+        }
+      ]
+    }
+  ]
+}
