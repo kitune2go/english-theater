@@ -105,6 +105,13 @@
       "title": "No Signal",
       "level": "intermediate",
       "path": "skits/2026-12-15-no-signal.json"
+    },
+    {
+      "id": "2026-12-16-no-crusts",
+      "date": "2026-12-16",
+      "title": "No Crusts",
+      "level": "intermediate",
+      "path": "skits/2026-12-16-no-crusts.json"
     }
   ]
 }
