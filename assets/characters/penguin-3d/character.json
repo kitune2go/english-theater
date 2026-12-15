@@ -106,6 +106,33 @@
      "frames-384/idle/idle_028.webp",
      "frames-384/idle/idle_029.webp"
     ]
+   },
+   "sheets": {
+    "192": {
+     "cell": [
+      192,
+      192
+     ],
+     "cols": 8,
+     "per": 32,
+     "count": 29,
+     "files": [
+      "sheets-192/idle-01.webp"
+     ]
+    },
+    "384": {
+     "cell": [
+      384,
+      384
+     ],
+     "cols": 4,
+     "per": 16,
+     "count": 29,
+     "files": [
+      "sheets-384/idle-01.webp",
+      "sheets-384/idle-02.webp"
+     ]
+    }
    }
   },
   "walk": {
@@ -184,6 +211,33 @@
      "frames-384/walk/walk_020.webp",
      "frames-384/walk/walk_021.webp"
     ]
+   },
+   "sheets": {
+    "192": {
+     "cell": [
+      192,
+      192
+     ],
+     "cols": 8,
+     "per": 32,
+     "count": 21,
+     "files": [
+      "sheets-192/walk-01.webp"
+     ]
+    },
+    "384": {
+     "cell": [
+      384,
+      384
+     ],
+     "cols": 4,
+     "per": 16,
+     "count": 21,
+     "files": [
+      "sheets-384/walk-01.webp",
+      "sheets-384/walk-02.webp"
+     ]
+    }
    }
   },
   "jump": {
@@ -253,6 +307,33 @@
      "frames-384/jump/jump_017.webp",
      "frames-384/jump/jump_018.webp"
     ]
+   },
+   "sheets": {
+    "192": {
+     "cell": [
+      192,
+      192
+     ],
+     "cols": 8,
+     "per": 32,
+     "count": 18,
+     "files": [
+      "sheets-192/jump-01.webp"
+     ]
+    },
+    "384": {
+     "cell": [
+      384,
+      384
+     ],
+     "cols": 4,
+     "per": 16,
+     "count": 18,
+     "files": [
+      "sheets-384/jump-01.webp",
+      "sheets-384/jump-02.webp"
+     ]
+    }
    }
   },
   "damage": {
@@ -322,6 +403,33 @@
      "frames-384/damage/damage_017.webp",
      "frames-384/damage/damage_018.webp"
     ]
+   },
+   "sheets": {
+    "192": {
+     "cell": [
+      192,
+      192
+     ],
+     "cols": 8,
+     "per": 32,
+     "count": 18,
+     "files": [
+      "sheets-192/damage-01.webp"
+     ]
+    },
+    "384": {
+     "cell": [
+      384,
+      384
+     ],
+     "cols": 4,
+     "per": 16,
+     "count": 18,
+     "files": [
+      "sheets-384/damage-01.webp",
+      "sheets-384/damage-02.webp"
+     ]
+    }
    }
   },
   "flap": {
@@ -391,6 +499,33 @@
      "frames-384/flap/flap_017.webp",
      "frames-384/flap/flap_018.webp"
     ]
+   },
+   "sheets": {
+    "192": {
+     "cell": [
+      192,
+      192
+     ],
+     "cols": 8,
+     "per": 32,
+     "count": 18,
+     "files": [
+      "sheets-192/flap-01.webp"
+     ]
+    },
+    "384": {
+     "cell": [
+      384,
+      384
+     ],
+     "cols": 4,
+     "per": 16,
+     "count": 18,
+     "files": [
+      "sheets-384/flap-01.webp",
+      "sheets-384/flap-02.webp"
+     ]
+    }
    }
   },
   "idle-45": {
@@ -493,6 +628,33 @@
      "frames-384/idle-45/idle-45_028.webp",
      "frames-384/idle-45/idle-45_029.webp"
     ]
+   },
+   "sheets": {
+    "192": {
+     "cell": [
+      192,
+      192
+     ],
+     "cols": 8,
+     "per": 32,
+     "count": 29,
+     "files": [
+      "sheets-192/idle-45-01.webp"
+     ]
+    },
+    "384": {
+     "cell": [
+      384,
+      384
+     ],
+     "cols": 4,
+     "per": 16,
+     "count": 29,
+     "files": [
+      "sheets-384/idle-45-01.webp",
+      "sheets-384/idle-45-02.webp"
+     ]
+    }
    }
   },
   "idle-front": {
@@ -595,6 +757,33 @@
      "frames-384/idle-front/idle-front_028.webp",
      "frames-384/idle-front/idle-front_029.webp"
     ]
+   },
+   "sheets": {
+    "192": {
+     "cell": [
+      192,
+      192
+     ],
+     "cols": 8,
+     "per": 32,
+     "count": 29,
+     "files": [
+      "sheets-192/idle-front-01.webp"
+     ]
+    },
+    "384": {
+     "cell": [
+      384,
+      384
+     ],
+     "cols": 4,
+     "per": 16,
+     "count": 29,
+     "files": [
+      "sheets-384/idle-front-01.webp",
+      "sheets-384/idle-front-02.webp"
+     ]
+    }
    }
   },
   "flap-front": {
@@ -664,6 +853,33 @@
      "frames-384/flap-front/flap-front_017.webp",
      "frames-384/flap-front/flap-front_018.webp"
     ]
+   },
+   "sheets": {
+    "192": {
+     "cell": [
+      192,
+      192
+     ],
+     "cols": 8,
+     "per": 32,
+     "count": 18,
+     "files": [
+      "sheets-192/flap-front-01.webp"
+     ]
+    },
+    "384": {
+     "cell": [
+      384,
+      384
+     ],
+     "cols": 4,
+     "per": 16,
+     "count": 18,
+     "files": [
+      "sheets-384/flap-front-01.webp",
+      "sheets-384/flap-front-02.webp"
+     ]
+    }
    }
   }
  },

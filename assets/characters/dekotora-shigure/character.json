@@ -91,6 +91,33 @@
      "frames-384/drive/drive_023.webp",
      "frames-384/drive/drive_024.webp"
     ]
+   },
+   "sheets": {
+    "192": {
+     "cell": [
+      192,
+      192
+     ],
+     "cols": 8,
+     "per": 32,
+     "count": 24,
+     "files": [
+      "sheets-192/drive-01.webp"
+     ]
+    },
+    "384": {
+     "cell": [
+      384,
+      384
+     ],
+     "cols": 4,
+     "per": 16,
+     "count": 24,
+     "files": [
+      "sheets-384/drive-01.webp",
+      "sheets-384/drive-02.webp"
+     ]
+    }
    }
   },
   "idle": {
@@ -142,6 +169,32 @@
      "frames-384/idle/idle_011.webp",
      "frames-384/idle/idle_012.webp"
     ]
+   },
+   "sheets": {
+    "192": {
+     "cell": [
+      192,
+      192
+     ],
+     "cols": 8,
+     "per": 32,
+     "count": 12,
+     "files": [
+      "sheets-192/idle-01.webp"
+     ]
+    },
+    "384": {
+     "cell": [
+      384,
+      384
+     ],
+     "cols": 4,
+     "per": 16,
+     "count": 12,
+     "files": [
+      "sheets-384/idle-01.webp"
+     ]
+    }
    }
   },
   "drive-left": {
@@ -229,6 +282,33 @@
      "frames-384/drive-left/drive-left_023.webp",
      "frames-384/drive-left/drive-left_024.webp"
     ]
+   },
+   "sheets": {
+    "192": {
+     "cell": [
+      192,
+      192
+     ],
+     "cols": 8,
+     "per": 32,
+     "count": 24,
+     "files": [
+      "sheets-192/drive-left-01.webp"
+     ]
+    },
+    "384": {
+     "cell": [
+      384,
+      384
+     ],
+     "cols": 4,
+     "per": 16,
+     "count": 24,
+     "files": [
+      "sheets-384/drive-left-01.webp",
+      "sheets-384/drive-left-02.webp"
+     ]
+    }
    }
   },
   "idle-left": {
@@ -280,6 +360,32 @@
      "frames-384/idle-left/idle-left_011.webp",
      "frames-384/idle-left/idle-left_012.webp"
     ]
+   },
+   "sheets": {
+    "192": {
+     "cell": [
+      192,
+      192
+     ],
+     "cols": 8,
+     "per": 32,
+     "count": 12,
+     "files": [
+      "sheets-192/idle-left-01.webp"
+     ]
+    },
+    "384": {
+     "cell": [
+      384,
+      384
+     ],
+     "cols": 4,
+     "per": 16,
+     "count": 12,
+     "files": [
+      "sheets-384/idle-left-01.webp"
+     ]
+    }
    }
   },
   "idle-45": {
@@ -331,6 +437,32 @@
      "frames-384/idle-45/idle-45_011.webp",
      "frames-384/idle-45/idle-45_012.webp"
     ]
+   },
+   "sheets": {
+    "192": {
+     "cell": [
+      192,
+      192
+     ],
+     "cols": 8,
+     "per": 32,
+     "count": 12,
+     "files": [
+      "sheets-192/idle-45-01.webp"
+     ]
+    },
+    "384": {
+     "cell": [
+      384,
+      384
+     ],
+     "cols": 4,
+     "per": 16,
+     "count": 12,
+     "files": [
+      "sheets-384/idle-45-01.webp"
+     ]
+    }
    }
   }
  },

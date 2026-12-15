@@ -52,6 +52,7 @@ body.render{margin:0;background:#101827;width:720px;height:1280px;overflow:hidde
 .actor.active{opacity:1}
 .actor.active .name{background:#a0ebce;color:#102a25;font-weight:bold}
 .actor img{display:block;width:100%;height:auto;image-rendering:auto}
+.actor .sprite{width:100%;aspect-ratio:1;background-repeat:no-repeat}
 .actor .name{position:absolute;bottom:-2px;background:#101827cc;padding:2px 10px;border-radius:20px;font-size:13px;white-space:nowrap}
 .actor .ball{width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#f0a83c);margin-bottom:22px}
 .actor .emote{position:absolute;top:2%;left:50%;transform:translate(-50%,0) scale(0);background:#fff;color:#102a25;border-radius:14px;padding:2px 10px;font-weight:bold;font-size:22px;transition:transform .15s}
@@ -130,6 +131,7 @@ select{max-width:100%}
     </details>
   </section>
 </main>
-<script type="module" src="js/app.js?v=20261206i"></script>
+<link rel="modulepreload" href="js/theater.js?v=20261216a">
+<script type="module" src="js/app.js?v=20261216a"></script>
 </body>
 </html>
