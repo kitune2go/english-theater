@@ -112,6 +112,13 @@
       "title": "No Crusts",
       "level": "intermediate",
       "path": "skits/2026-12-16-no-crusts.json"
+    },
+    {
+      "id": "2026-12-17-birdwatching",
+      "date": "2026-12-17",
+      "title": "Birdwatching",
+      "level": "intermediate",
+      "path": "skits/2026-12-17-birdwatching.json"
     }
   ]
 }
