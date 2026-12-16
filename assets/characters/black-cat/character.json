@@ -344,41 +344,6 @@
      "frames-384/idle/idle_107.webp",
      "frames-384/idle/idle_108.webp"
     ]
-   },
-   "sheets": {
-    "192": {
-     "cell": [
-      192,
-      192
-     ],
-     "cols": 8,
-     "per": 32,
-     "count": 108,
-     "files": [
-      "sheets-192/idle-01.webp",
-      "sheets-192/idle-02.webp",
-      "sheets-192/idle-03.webp",
-      "sheets-192/idle-04.webp"
-     ]
-    },
-    "384": {
-     "cell": [
-      384,
-      384
-     ],
-     "cols": 4,
-     "per": 16,
-     "count": 108,
-     "files": [
-      "sheets-384/idle-01.webp",
-      "sheets-384/idle-02.webp",
-      "sheets-384/idle-03.webp",
-      "sheets-384/idle-04.webp",
-      "sheets-384/idle-05.webp",
-      "sheets-384/idle-06.webp",
-      "sheets-384/idle-07.webp"
-     ]
-    }
    }
   },
   "walk": {
@@ -436,32 +401,6 @@
      "frames-384/walk/walk_013.webp",
      "frames-384/walk/walk_014.webp"
     ]
-   },
-   "sheets": {
-    "192": {
-     "cell": [
-      192,
-      192
-     ],
-     "cols": 8,
-     "per": 32,
-     "count": 14,
-     "files": [
-      "sheets-192/walk-01.webp"
-     ]
-    },
-    "384": {
-     "cell": [
-      384,
-      384
-     ],
-     "cols": 4,
-     "per": 16,
-     "count": 14,
-     "files": [
-      "sheets-384/walk-01.webp"
-     ]
-    }
    }
   }
  },

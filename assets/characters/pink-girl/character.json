@@ -90,33 +90,6 @@
      "frames-384/idle/idle_023.webp",
      "frames-384/idle/idle_024.webp"
     ]
-   },
-   "sheets": {
-    "192": {
-     "cell": [
-      192,
-      192
-     ],
-     "cols": 8,
-     "per": 32,
-     "count": 24,
-     "files": [
-      "sheets-192/idle-01.webp"
-     ]
-    },
-    "384": {
-     "cell": [
-      384,
-      384
-     ],
-     "cols": 4,
-     "per": 16,
-     "count": 24,
-     "files": [
-      "sheets-384/idle-01.webp",
-      "sheets-384/idle-02.webp"
-     ]
-    }
    }
   },
   "walk": {
@@ -177,32 +150,6 @@
      "frames-384/walk/walk_014.webp",
      "frames-384/walk/walk_015.webp"
     ]
-   },
-   "sheets": {
-    "192": {
-     "cell": [
-      192,
-      192
-     ],
-     "cols": 8,
-     "per": 32,
-     "count": 15,
-     "files": [
-      "sheets-192/walk-01.webp"
-     ]
-    },
-    "384": {
-     "cell": [
-      384,
-      384
-     ],
-     "cols": 4,
-     "per": 16,
-     "count": 15,
-     "files": [
-      "sheets-384/walk-01.webp"
-     ]
-    }
    }
   },
   "run": {
@@ -446,38 +393,6 @@
      "frames-384/run/run_075.webp",
      "frames-384/run/run_076.webp"
     ]
-   },
-   "sheets": {
-    "192": {
-     "cell": [
-      192,
-      192
-     ],
-     "cols": 8,
-     "per": 32,
-     "count": 76,
-     "files": [
-      "sheets-192/run-01.webp",
-      "sheets-192/run-02.webp",
-      "sheets-192/run-03.webp"
-     ]
-    },
-    "384": {
-     "cell": [
-      384,
-      384
-     ],
-     "cols": 4,
-     "per": 16,
-     "count": 76,
-     "files": [
-      "sheets-384/run-01.webp",
-      "sheets-384/run-02.webp",
-      "sheets-384/run-03.webp",
-      "sheets-384/run-04.webp",
-      "sheets-384/run-05.webp"
-     ]
-    }
    }
   },
   "jump": {
@@ -787,41 +702,6 @@
      "frames-384/jump/jump_096.webp",
      "frames-384/jump/jump_097.webp"
     ]
-   },
-   "sheets": {
-    "192": {
-     "cell": [
-      192,
-      192
-     ],
-     "cols": 8,
-     "per": 32,
-     "count": 97,
-     "files": [
-      "sheets-192/jump-01.webp",
-      "sheets-192/jump-02.webp",
-      "sheets-192/jump-03.webp",
-      "sheets-192/jump-04.webp"
-     ]
-    },
-    "384": {
-     "cell": [
-      384,
-      384
-     ],
-     "cols": 4,
-     "per": 16,
-     "count": 97,
-     "files": [
-      "sheets-384/jump-01.webp",
-      "sheets-384/jump-02.webp",
-      "sheets-384/jump-03.webp",
-      "sheets-384/jump-04.webp",
-      "sheets-384/jump-05.webp",
-      "sheets-384/jump-06.webp",
-      "sheets-384/jump-07.webp"
-     ]
-    }
    }
   },
   "damage": {
@@ -911,33 +791,6 @@
      "frames-384/damage/damage_023.webp",
      "frames-384/damage/damage_024.webp"
     ]
-   },
-   "sheets": {
-    "192": {
-     "cell": [
-      192,
-      192
-     ],
-     "cols": 8,
-     "per": 32,
-     "count": 24,
-     "files": [
-      "sheets-192/damage-01.webp"
-     ]
-    },
-    "384": {
-     "cell": [
-      384,
-      384
-     ],
-     "cols": 4,
-     "per": 16,
-     "count": 24,
-     "files": [
-      "sheets-384/damage-01.webp",
-      "sheets-384/damage-02.webp"
-     ]
-    }
    }
   },
   "idle-45": {
@@ -1389,45 +1242,6 @@
      "frames-384/idle-45/idle-45_144.webp",
      "frames-384/idle-45/idle-45_145.webp"
     ]
-   },
-   "sheets": {
-    "192": {
-     "cell": [
-      192,
-      192
-     ],
-     "cols": 8,
-     "per": 32,
-     "count": 145,
-     "files": [
-      "sheets-192/idle-45-01.webp",
-      "sheets-192/idle-45-02.webp",
-      "sheets-192/idle-45-03.webp",
-      "sheets-192/idle-45-04.webp",
-      "sheets-192/idle-45-05.webp"
-     ]
-    },
-    "384": {
-     "cell": [
-      384,
-      384
-     ],
-     "cols": 4,
-     "per": 16,
-     "count": 145,
-     "files": [
-      "sheets-384/idle-45-01.webp",
-      "sheets-384/idle-45-02.webp",
-      "sheets-384/idle-45-03.webp",
-      "sheets-384/idle-45-04.webp",
-      "sheets-384/idle-45-05.webp",
-      "sheets-384/idle-45-06.webp",
-      "sheets-384/idle-45-07.webp",
-      "sheets-384/idle-45-08.webp",
-      "sheets-384/idle-45-09.webp",
-      "sheets-384/idle-45-10.webp"
-     ]
-    }
    }
   },
   "idle-45-step": {
@@ -1879,45 +1693,6 @@
      "frames-384/idle-45-step/idle-45-step_144.webp",
      "frames-384/idle-45-step/idle-45-step_145.webp"
     ]
-   },
-   "sheets": {
-    "192": {
-     "cell": [
-      192,
-      192
-     ],
-     "cols": 8,
-     "per": 32,
-     "count": 145,
-     "files": [
-      "sheets-192/idle-45-step-01.webp",
-      "sheets-192/idle-45-step-02.webp",
-      "sheets-192/idle-45-step-03.webp",
-      "sheets-192/idle-45-step-04.webp",
-      "sheets-192/idle-45-step-05.webp"
-     ]
-    },
-    "384": {
-     "cell": [
-      384,
-      384
-     ],
-     "cols": 4,
-     "per": 16,
-     "count": 145,
-     "files": [
-      "sheets-384/idle-45-step-01.webp",
-      "sheets-384/idle-45-step-02.webp",
-      "sheets-384/idle-45-step-03.webp",
-      "sheets-384/idle-45-step-04.webp",
-      "sheets-384/idle-45-step-05.webp",
-      "sheets-384/idle-45-step-06.webp",
-      "sheets-384/idle-45-step-07.webp",
-      "sheets-384/idle-45-step-08.webp",
-      "sheets-384/idle-45-step-09.webp",
-      "sheets-384/idle-45-step-10.webp"
-     ]
-    }
    }
   },
   "sleepy": {
@@ -2369,45 +2144,6 @@
      "frames-384/sleepy/sleepy_144.webp",
      "frames-384/sleepy/sleepy_145.webp"
     ]
-   },
-   "sheets": {
-    "192": {
-     "cell": [
-      192,
-      192
-     ],
-     "cols": 8,
-     "per": 32,
-     "count": 145,
-     "files": [
-      "sheets-192/sleepy-01.webp",
-      "sheets-192/sleepy-02.webp",
-      "sheets-192/sleepy-03.webp",
-      "sheets-192/sleepy-04.webp",
-      "sheets-192/sleepy-05.webp"
-     ]
-    },
-    "384": {
-     "cell": [
-      384,
-      384
-     ],
-     "cols": 4,
-     "per": 16,
-     "count": 145,
-     "files": [
-      "sheets-384/sleepy-01.webp",
-      "sheets-384/sleepy-02.webp",
-      "sheets-384/sleepy-03.webp",
-      "sheets-384/sleepy-04.webp",
-      "sheets-384/sleepy-05.webp",
-      "sheets-384/sleepy-06.webp",
-      "sheets-384/sleepy-07.webp",
-      "sheets-384/sleepy-08.webp",
-      "sheets-384/sleepy-09.webp",
-      "sheets-384/sleepy-10.webp"
-     ]
-    }
    }
   }
  },

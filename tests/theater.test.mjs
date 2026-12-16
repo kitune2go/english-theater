@@ -133,15 +133,3 @@ test('検査：移動・カメラ・背景', () => {
   assert.ok(r.warnings.some(w => w.includes('mars')));
   assert.ok(r.warnings.some(w => w.includes('出ていない役')));
 });
-
-test('まとめ絵の選択とマスの位置', async () => {
-  const { pickSheet, sheetCell } = await import('../js/theater.js');
-  const m = { sheets: { 192: { cell: [192, 192], cols: 8, per: 32, count: 40, files: ['a.webp', 'b.webp'] } } };
-  assert.equal(pickSheet(m, '384').files[0], 'a.webp'); // 384 が無ければ 192
-  assert.equal(pickSheet({ frames: ['x'] }, '192'), null);
-  const sh = m.sheets[192];
-  assert.deepEqual(sheetCell(sh, 0), { file: 0, cols: 8, rows: 4, x: 0, y: 0 });
-  assert.deepEqual(sheetCell(sh, 31), { file: 0, cols: 8, rows: 4, x: 100, y: 100 });
-  // 2枚目は残り8コマで1行だけ
-  assert.deepEqual(sheetCell(sh, 39), { file: 1, cols: 8, rows: 1, x: 100, y: 0 });
-});

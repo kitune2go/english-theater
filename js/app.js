@@ -1,8 +1,8 @@
 import {
   CHARACTER_FORMAT, DEFAULT_ASSET_BASE, STAGE_WIDTH, backgroundName, cameraOffset, chooseSize, cueRatio, ease,
   estimateSpeechSeconds, flattenLines, frameAt, lineCameras, lineCues, moveSeconds, normalizeCamera, pickFrames,
-  pickSheet, renderTimeline, resolveMotion, sceneBaseMotion, sheetCell, sortCatalog, stagePlacement, validateSkit,
-} from './theater.js?v=20261216a';
+  renderTimeline, resolveMotion, sceneBaseMotion, sortCatalog, stagePlacement, validateSkit,
+} from './theater.js?v=20261216r';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -22,8 +22,7 @@ let cast = {};                 // 役 → {c, ch, url, error}
 const actors = new Map();      // 役 → 舞台上の役者
 const catalogCache = new Map(); // 配信元 → Promise<catalog>
 const charCache = new Map();    // character.json の URL → Promise<character>
-const preloaded = new Map();   // 絵の URL → Promise（読み終わり）
-const loadedUrls = new Set();   // 読み終わった絵
+const preloaded = new Set();
 
 const sayStatus = s => { $('status').textContent = s; log('状態: ' + s); };
 // ?debug=1 で画面に記録を出す（スマホでの不具合の切り分け用）
@@ -127,33 +126,21 @@ function renderMotionList() {
   }
 }
 
-function loadImage(u) {
-  if (!preloaded.has(u)) {
+function preload(urls) {
+  for (const u of urls) {
+    if (preloaded.has(u)) continue;
+    preloaded.add(u);
     const im = new Image();
     im.decoding = 'async';
-    preloaded.set(u, new Promise(r => {
-      im.onload = () => { loadedUrls.add(u); (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(r); };
-      im.onerror = () => { preloaded.delete(u); r(); };
-    }));
     im.src = u;
   }
-  return preloaded.get(u);
 }
-function preload(urls) { for (const u of urls) loadImage(u); }
-// モーションで使う絵の URL：まとめ絵があればそれ（数枚）、無ければ1コマずつ
-function motionAssetUrls(info, m) {
-  const sh = pickSheet(m, size);
-  return (sh ? sh.files : pickFrames(m, size)).map(f => new URL(f, info.url).href);
-}
-// 先読みは各モーションの最初の2枚まで（続きは再生中に drawSheet が読む）
-function motionUrls(role, name, all = false) {
+function motionUrls(role, name) {
   const info = cast[role];
   const motions = info?.ch?.motions;
   if (!motions) return [];
   const res = resolveMotion(motions, name, [actors.get(role)?.base]);
-  if (!res) return [];
-  const urls = motionAssetUrls(info, motions[res]);
-  return all ? urls : urls.slice(0, 2);
+  return res ? pickFrames(motions[res], size).map(f => new URL(f, info.url).href) : [];
 }
 // 今の台詞と次の台詞で使う絵だけ先読みする（全モーションの一括読み込みはしない）
 function preloadAround(i) {
@@ -202,21 +189,17 @@ function buildStage(si) {
     const footY = info.ch?.motions?.idle?.footY ?? 0.95;
     img.style.marginBottom = -Math.round((1 - footY) * w) + 'px';
     img.onerror = () => { img.hidden = true; };
-    const spr = document.createElement('div');
-    spr.className = 'sprite';
-    spr.hidden = true;
-    spr.style.marginBottom = img.style.marginBottom;
     const emote = document.createElement('div');
     emote.className = 'emote';
     const name = document.createElement('span');
     name.className = 'name';
     name.textContent = info.c.name || role;
     if (info.c.type === 'ball') { const b = document.createElement('div'); b.className = 'ball'; el.append(b); }
-    el.append(img, spr, emote, name);
+    el.append(img, emote, name);
     layer.append(el);
     const a = scene.actors?.[role] || {};
     const actor = {
-      role, el, img, spr, emote, info, base: sceneBaseMotion(scene, role), cur: null, cueActive: false, keep: false,
+      role, el, img, emote, info, base: sceneBaseMotion(scene, role), cur: null, cueActive: false, keep: false,
       x: place[role].x * (STAGE_WIDTH / width), flip: place[role].flip, faceFixed: typeof a.flip === 'boolean',
       move: null, emoteUntil: 0, shownFlip: null,
     };
@@ -246,12 +229,11 @@ function setMotion(actor, name, { loop, then, restart = false } = {}) {
   const m = motions[res];
   const isLoop = typeof loop === 'boolean' ? loop : m.loop !== false;
   if (!restart && actor.cur?.name === res && actor.cur.loop && isLoop) return;
-  const sh = pickSheet(m, size);
-  const urls = motionAssetUrls(info, m);
-  if (!urls.length) return;
-  preload(sh ? urls.slice(0, 1) : urls);
+  const frames = pickFrames(m, size).map(f => new URL(f, info.url).href);
+  if (!frames.length) return;
+  preload(frames);
   actor.cur = {
-    name: res, frames: sh ? null : urls, sheet: sh ? { ...sh, urls } : null, count: sh ? sh.count : urls.length, fps: m.fps || 12, loop: isLoop, pingpong: !!m.pingpong, start: now(),
+    name: res, frames, fps: m.fps || 12, loop: isLoop, pingpong: !!m.pingpong, start: now(),
     then: then ?? (isLoop ? null : actor.base), lastSrc: null,
   };
   if (name && res !== name) console.info(`[English Theater] ${info.c.character} に ${name} が無いため ${res} で代用`);
@@ -369,16 +351,13 @@ function step(t) {
     }
     a.el.style.left = (a.x / STAGE_WIDTH) * 100 + '%';
     const mirror = a.flip !== (a.info.ch?.facing === 'left');
-    if (mirror !== a.shownFlip) { a.img.style.transform = a.spr.style.transform = mirror ? 'scaleX(-1)' : ''; a.shownFlip = mirror; }
+    if (mirror !== a.shownFlip) { a.img.style.transform = mirror ? 'scaleX(-1)' : ''; a.shownFlip = mirror; }
     if (a.emoteUntil && t > a.emoteUntil) { a.emote.classList.remove('on'); a.emoteUntil = 0; }
     const cur = a.cur;
     if (!cur) continue;
-    const { index, done } = frameAt(cur.count, cur.fps, (t - cur.start) / 1000, cur);
-    if (cur.sheet) drawSheet(a, cur.sheet, index);
-    else {
-      const src = cur.frames[index];
-      if (src && src !== cur.lastSrc) { a.img.src = src; a.img.hidden = false; a.spr.hidden = true; cur.lastSrc = src; }
-    }
+    const { index, done } = frameAt(cur.frames.length, cur.fps, (t - cur.start) / 1000, cur);
+    const src = cur.frames[index];
+    if (src && src !== cur.lastSrc) { a.img.src = src; a.img.hidden = false; cur.lastSrc = src; }
     if (done && cur.then) {
       if (cur.then === 'hold') cur.then = null;
       else setMotion(a, cur.then, { restart: true });
@@ -393,21 +372,6 @@ function step(t) {
     sx = Math.sin(t / 23) * 9 * k; sy = Math.cos(t / 31) * 6 * k;
   }
   $('world').style.transform = `translate(${off.x + sx}px, ${off.y + sy}px) scale(${cs.zoom})`;
-}
-
-// まとめ絵の1マスを映す。まだ届いていない絵には切り替えず、前のコマを出したままにする（ちらつき防止）
-function drawSheet(a, sheet, index) {
-  const c = sheetCell(sheet, index);
-  const url = sheet.urls[c.file];
-  if (!url) return;
-  if (!loadedUrls.has(url)) { loadImage(url); return; }
-  if (sheet.urls[c.file + 1]) loadImage(sheet.urls[c.file + 1]); // 次の1枚を先に読んでおく
-  const st = a.spr.style;
-  if (a.sprUrl !== url) { st.backgroundImage = `url("${url}")`; st.aspectRatio = `${sheet.cell[0]} / ${sheet.cell[1]}`; a.sprUrl = url; }
-  const bs = `${c.cols * 100}% ${c.rows * 100}%`, bp = `${c.x}% ${c.y}%`;
-  if (a.sprSize !== bs) { st.backgroundSize = bs; a.sprSize = bs; }
-  if (a.sprPos !== bp) { st.backgroundPosition = bp; a.sprPos = bp; }
-  if (a.spr.hidden) { a.spr.hidden = false; a.img.hidden = true; }
 }
 
 function animate() {
@@ -738,7 +702,7 @@ window.theater = {
       for (const role of Object.keys(scene.actors || skit.cast)) motionUrlsAll(role, sceneBaseMotion(scene, role)).forEach(u => urls.add(u));
       for (const c of lineCues(l)) { if (c.motion) motionUrlsAll(c.role, c.motion).forEach(u => urls.add(u)); if (c.move) motionUrlsAll(c.role, 'walk').forEach(u => urls.add(u)); }
     });
-    await Promise.all([...urls].map(loadImage));
+    await Promise.all([...urls].map(u => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = u; })));
     document.querySelector('#video .vtitle').textContent = skit.title || '';
     return { lines: lines.length, images: urls.size };
   },
@@ -777,8 +741,6 @@ window.theater = {
     await Promise.all([...document.querySelectorAll('#video img:not([hidden])')].map(im => (im.complete ? null : im.decode().catch(() => {}))));
   },
 };
-function motionUrlsAll(role, name) { return motionUrls(role, name, true); }
+function motionUrlsAll(role, name) { return motionUrls(role, name); }
 
-// 素材目録は台本と関係なく要るので、寸劇一覧と同時に取りに行く（待ち時間を1往復減らす）
-try { const b = new URL(assetBase); if (!b.pathname.endsWith('/')) b.pathname += '/'; if (/^https?:$/.test(b.protocol)) getCatalog(b.href).catch(() => {}); } catch { /* 不正な URL は loadCast で知らせる */ }
 loadEpisodes();
