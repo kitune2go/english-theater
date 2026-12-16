@@ -84,10 +84,4 @@ try {
 } catch (e) {
   console.warn('縁の整えを省略（python3 と numpy・Pillow が必要）: ' + e.message);
 }
-// コマ絵を数十枚ずつまとめ絵にする（通信回数を減らして読み込みを速くする。アプリは sheets があればそれを使う）
-try {
-  execFileSync('python3', [path.join(root, 'scripts/build-sheets.py'), ...dirs], { stdio: 'inherit' });
-} catch (e) {
-  console.warn('まとめ絵を作れませんでした（python3 と Pillow が必要）。1コマずつ読む形で動きます: ' + e.message);
-}
 execFileSync(process.execPath, [path.join(root, 'scripts/sync-assets-index.mjs')], { stdio: 'inherit' });

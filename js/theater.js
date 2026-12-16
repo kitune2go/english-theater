@@ -230,32 +230,6 @@ export function pickFrames(motion, size) {
   return [];
 }
 
-// 画質に合うまとめ絵（scripts/build-sheets.py が作る）。無ければ null（1コマずつ読む）。
-export function pickSheet(motion, size) {
-  const sh = isObj(motion) ? motion.sheets : null;
-  if (!isObj(sh)) return null;
-  const order = size === '192' ? ['192', '384'] : ['384', '192'];
-  for (const s of order) {
-    const v = sh[s];
-    if (isObj(v) && Array.isArray(v.files) && v.files.length && v.count > 0 && v.cols > 0 && v.per > 0) return v;
-  }
-  return null;
-}
-
-// まとめ絵の何枚目・どのマスにそのコマがあるか。pos は CSS の background-position（%）。
-export function sheetCell(sheet, index) {
-  const file = Math.floor(index / sheet.per);
-  const k = index % sheet.per;
-  const inSheet = Math.min(sheet.per, sheet.count - file * sheet.per);
-  const rows = Math.ceil(inSheet / sheet.cols);
-  const col = k % sheet.cols, row = Math.floor(k / sheet.cols);
-  return {
-    file, cols: sheet.cols, rows,
-    x: sheet.cols > 1 ? (col / (sheet.cols - 1)) * 100 : 0,
-    y: rows > 1 ? (row / (rows - 1)) * 100 : 0,
-  };
-}
-
 // 画質の自動選択。スマホ・省データは 192、それ以外は描く大きさ×画素密度で決める。
 export function chooseSize({ pref = 'auto', viewportWidth = 1024, renderPx = 300, dpr = 1, saveData = false } = {}) {
   if (SIZES.includes(pref)) return pref;
