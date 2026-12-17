@@ -119,6 +119,13 @@
       "title": "Birdwatching",
       "level": "intermediate",
       "path": "skits/2026-12-17-birdwatching.json"
+    },
+    {
+      "id": "2026-12-18-one-piece-missing",
+      "date": "2026-12-18",
+      "title": "One Piece Missing",
+      "level": "intermediate",
+      "path": "skits/2026-12-18-one-piece-missing.json"
     }
   ]
 }
