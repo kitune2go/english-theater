@@ -126,6 +126,13 @@
       "title": "One Piece Missing",
       "level": "intermediate",
       "path": "skits/2026-12-18-one-piece-missing.json"
+    },
+    {
+      "id": "2026-12-19-tea-for-two",
+      "date": "2026-12-19",
+      "title": "Tea for Two",
+      "level": "intermediate",
+      "path": "skits/2026-12-19-tea-for-two.json"
     }
   ]
 }
