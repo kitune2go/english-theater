@@ -1,0 +1,210 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-19-tea-for-two",
+  "date": "2026-12-19",
+  "title": "Tea for Two",
+  "level": "intermediate",
+  "theme": "紅茶と取り違え",
+  "source": {
+    "title": "A well-steeped gift guide: 19 things to delight anyone who drinks tea",
+    "link": "https://www.theguardian.com/thefilter-us/2026/dec/18/best-tea-lovers-gift-guide",
+    "site": "The Guardian Lifestyle"
+  },
+  "cast": {
+    "penguin": {
+      "type": "character",
+      "character": "char.penguin-3d",
+      "name": "Penguin",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.05,
+        "kokoro": "am_michael"
+      }
+    },
+    "cogito": {
+      "type": "character",
+      "character": "char.cogito-oneesan",
+      "name": "Cogito",
+      "voice": {
+        "lang": "en-GB",
+        "pitch": 1,
+        "kokoro": "bf_emma"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "tea",
+      "background": "room",
+      "actors": {
+        "penguin": {
+          "x": 300,
+          "motion": "idle"
+        },
+        "cogito": {
+          "x": 760,
+          "motion": "idle"
+        }
+      },
+      "lines": [
+        {
+          "who": "penguin",
+          "text": "I saw a gift guide for tea lovers. Fancy a cup?",
+          "ja": "紅茶好き向けのギフト特集を見たんだ。一杯どう？",
+          "notes": [
+            {
+              "phrase": "Fancy a cup?",
+              "ja": "一杯どう？",
+              "note": "飲み物を気軽に勧める表現。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "emote": "♪"
+            }
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Lovely. What have you got?",
+          "ja": "いいわね。何があるの？",
+          "notes": [
+            {
+              "phrase": "What have you got?",
+              "ja": "何があるの？",
+              "note": "手元にあるものを尋ねる口語。"
+            }
+          ],
+          "act": {}
+        },
+        {
+          "who": "penguin",
+          "text": "I'm pretty sure this one's mint. I threw the box away.",
+          "ja": "たぶんこれはミントだよ。箱は捨てちゃったけど。",
+          "notes": [
+            {
+              "phrase": "pretty sure",
+              "ja": "たぶん間違いない",
+              "note": "確信はあるが断定しない言い方。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "move": {
+                "to": 420,
+                "time": 1
+              }
+            }
+          },
+          "camera": {
+            "zoom": 1.4,
+            "focus": "penguin",
+            "at": "start"
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Let it steep for a few minutes before we try it.",
+          "ja": "飲む前に数分蒸らしましょう。",
+          "notes": [
+            {
+              "phrase": "let it steep",
+              "ja": "蒸らす",
+              "note": "茶葉を湯に浸して味を出すこと。"
+            }
+          ],
+          "act": {
+            "cogito": {
+              "motion": "idle-45"
+            }
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "Hang on. It smells like soup!",
+          "ja": "ちょっと待って。スープみたいな匂いだ！",
+          "notes": [
+            {
+              "phrase": "Hang on",
+              "ja": "ちょっと待って",
+              "note": "気づいたことを伝える前の呼びかけ。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "damage",
+              "at": "end",
+              "emote": "!"
+            }
+          },
+          "camera": {
+            "zoom": 1,
+            "focus": "center",
+            "at": "start"
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "You've put a stock cube in the teapot.",
+          "ja": "ティーポットに固形ブイヨンを入れたのね。",
+          "notes": [
+            {
+              "phrase": "stock cube",
+              "ja": "固形ブイヨン",
+              "note": "スープのだしを固めたもの。"
+            }
+          ],
+          "act": {
+            "cogito": {
+              "emote": "…"
+            }
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "Well, I guess we've got lunch sorted.",
+          "ja": "まあ、これでお昼は決まりかな。",
+          "notes": [
+            {
+              "phrase": "I guess",
+              "ja": "まあ〜かな",
+              "note": "控えめな推測や苦しい言い訳にも使う。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "idle-front",
+              "emote": "💦"
+            }
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Next time, keep the packaging.",
+          "ja": "次はパッケージを取っておきましょうね。",
+          "notes": [
+            {
+              "phrase": "Next time",
+              "ja": "次回は",
+              "note": "次の機会について助言する表現。"
+            }
+          ],
+          "act": {
+            "cogito": {
+              "move": {
+                "to": 950,
+                "time": 1.2
+              },
+              "at": "end"
+            }
+          },
+          "camera": {
+            "zoom": 1.4,
+            "focus": "cogito",
+            "at": "start"
+          }
+        }
+      ]
+    }
+  ]
+}
