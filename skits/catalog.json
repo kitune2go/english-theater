@@ -133,6 +133,13 @@
       "title": "Tea for Two",
       "level": "intermediate",
       "path": "skits/2026-12-19-tea-for-two.json"
+    },
+    {
+      "id": "2026-12-20-table-for-two",
+      "date": "2026-12-20",
+      "title": "Table for Two",
+      "level": "intermediate",
+      "path": "skits/2026-12-20-table-for-two.json"
     }
   ]
 }
