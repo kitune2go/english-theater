@@ -1,0 +1,204 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-20-table-for-two",
+  "date": "2026-12-20",
+  "title": "Table for Two",
+  "level": "intermediate",
+  "theme": "外食と予約",
+  "source": {
+    "title": "New York Times writer Kim Severson on how dining out has permanently changed",
+    "link": "https://www.npr.org/2026/12/19/nx-s1-6082791/new-york-times-writer-kim-severson-on-how-dining-out-has-permanently-changed",
+    "site": "NPR Food"
+  },
+  "cast": {
+    "pink": {
+      "type": "character",
+      "character": "char.pink-girl",
+      "name": "Pink",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.15,
+        "kokoro": "af_heart"
+      }
+    },
+    "cat": {
+      "type": "character",
+      "character": "char.black-cat",
+      "name": "Cat",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 0.85,
+        "kokoro": "am_puck"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "booking",
+      "background": "room",
+      "actors": {
+        "pink": {
+          "x": 300,
+          "motion": "idle"
+        },
+        "cat": {
+          "x": 760,
+          "motion": "idle"
+        }
+      },
+      "lines": [
+        {
+          "who": "pink",
+          "text": "I read that eating out has changed a lot. Shall we book a table?",
+          "ja": "外食ってずいぶん変わったらしいよ。席を予約しない？",
+          "notes": [
+            {
+              "phrase": "book a table",
+              "ja": "席を予約する",
+              "note": "飲食店の席を事前に確保する表現。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "♪"
+            }
+          }
+        },
+        {
+          "who": "cat",
+          "text": "For tonight? It's a bit last-minute.",
+          "ja": "今夜？ ちょっと直前すぎるね。",
+          "notes": [
+            {
+              "phrase": "last-minute",
+              "ja": "直前の",
+              "note": "予定の間際になって行うこと。"
+            }
+          ],
+          "act": {
+            "cat": {
+              "emote": "?"
+            }
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Look! They've got a table for two at six.",
+          "ja": "見て！ 6時に2人席が空いてるよ。",
+          "notes": [
+            {
+              "phrase": "a table for two",
+              "ja": "2人席",
+              "note": "人数を指定して席を頼むときにも使える。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "move": {
+                "to": 420,
+                "time": 1
+              }
+            }
+          },
+          "camera": {
+            "zoom": 1.4,
+            "focus": "pink",
+            "at": "start"
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Go ahead. Just check the date.",
+          "ja": "予約していいよ。日付だけ確認して。",
+          "notes": [
+            {
+              "phrase": "Go ahead",
+              "ja": "どうぞ、やっていいよ",
+              "note": "相手の行動を促す短い表現。"
+            }
+          ],
+          "act": {}
+        },
+        {
+          "who": "pink",
+          "text": "Oh my gosh! It's for next Sunday.",
+          "ja": "うわっ！ 来週の日曜日だ！",
+          "notes": [
+            {
+              "phrase": "It's for",
+              "ja": "〜のための／〜の予定だ",
+              "note": "予約がいつのものか示す。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "motion": "damage",
+              "emote": "!"
+            }
+          },
+          "camera": {
+            "zoom": 1,
+            "focus": "center",
+            "at": "start"
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Can we get something to go instead?",
+          "ja": "代わりに何か持ち帰りにしない？",
+          "notes": [
+            {
+              "phrase": "to go",
+              "ja": "持ち帰りで",
+              "note": "米国の飲食店で店外で食べる注文を指す。"
+            }
+          ],
+          "act": {}
+        },
+        {
+          "who": "pink",
+          "text": "Sure. How about pizza on the sofa?",
+          "ja": "いいね。ソファでピザなんてどう？",
+          "notes": [
+            {
+              "phrase": "How about",
+              "ja": "〜はどう？",
+              "note": "具体的な代案を気軽に提案する。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "♪"
+            }
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Perfect. No reservation needed.",
+          "ja": "最高。予約もいらないし。",
+          "notes": [
+            {
+              "phrase": "No reservation needed",
+              "ja": "予約不要",
+              "note": "is を省略した簡潔な口語表現。"
+            }
+          ],
+          "act": {
+            "cat": {
+              "move": {
+                "to": 950,
+                "time": 1.2
+              },
+              "at": "end"
+            }
+          },
+          "camera": {
+            "zoom": 1.4,
+            "focus": "cat",
+            "at": "start"
+          }
+        }
+      ]
+    }
+  ]
+}
