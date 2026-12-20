@@ -140,6 +140,13 @@
       "title": "Table for Two",
       "level": "intermediate",
       "path": "skits/2026-12-20-table-for-two.json"
+    },
+    {
+      "id": "2026-12-21-paper-chains",
+      "date": "2026-12-21",
+      "title": "Paper Chains",
+      "level": "intermediate",
+      "path": "skits/2026-12-21-paper-chains.json"
     }
   ]
 }
