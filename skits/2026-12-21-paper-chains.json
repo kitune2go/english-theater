@@ -1,0 +1,207 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-21-paper-chains",
+  "date": "2026-12-21",
+  "title": "Paper Chains",
+  "level": "intermediate",
+  "theme": "クリスマスの手作り飾り",
+  "source": {
+    "title": "The last-minute Christmas house: five fast, easy ways to decorate – from paperchains to cinnamon sticks",
+    "link": "https://www.theguardian.com/lifeandstyle/2026/dec/20/last-minute-christmas-decorating-tips-how-to",
+    "site": "The Guardian Lifestyle"
+  },
+  "cast": {
+    "penguin": {
+      "type": "character",
+      "character": "char.penguin-3d",
+      "name": "Penguin",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.05,
+        "kokoro": "am_michael"
+      }
+    },
+    "cogito": {
+      "type": "character",
+      "character": "char.cogito-oneesan",
+      "name": "Cogito",
+      "voice": {
+        "lang": "en-GB",
+        "pitch": 1,
+        "kokoro": "bf_emma"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "decorating",
+      "background": "room",
+      "actors": {
+        "penguin": {
+          "x": 320,
+          "motion": "idle"
+        },
+        "cogito": {
+          "x": 780,
+          "motion": "idle"
+        }
+      },
+      "lines": [
+        {
+          "who": "penguin",
+          "text": "I read that we can make Christmas decorations out of scrap paper.",
+          "ja": "余った紙でクリスマスの飾りが作れるんだって。",
+          "notes": [
+            {
+              "phrase": "out of",
+              "ja": "〜を材料にして",
+              "note": "make A out of B でBを材料にAを作る。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "flap",
+              "emote": "♪"
+            }
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Lovely. Shall we make a paper chain?",
+          "ja": "いいですね。紙の輪をつないで飾りを作りましょうか。",
+          "notes": [
+            {
+              "phrase": "Shall we",
+              "ja": "〜しましょうか",
+              "note": "一緒にすることを提案する英国英語でも一般的な表現。"
+            }
+          ],
+          "act": {}
+        },
+        {
+          "who": "penguin",
+          "text": "Piece of cake! I'll make one long enough to go around the room.",
+          "ja": "楽勝！ 部屋を一周できる長さにするよ。",
+          "notes": [
+            {
+              "phrase": "Piece of cake",
+              "ja": "楽勝",
+              "note": "簡単な作業だという自信を示す口語。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "jump"
+            }
+          },
+          "camera": {
+            "zoom": 1.4,
+            "focus": "penguin",
+            "at": "start"
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Mind you, we've only got a few sheets left.",
+          "ja": "ただし、紙はあと数枚しかありませんよ。",
+          "notes": [
+            {
+              "phrase": "Mind you",
+              "ja": "ただしね",
+              "note": "直前の発言に注意点を付け加える表現。"
+            }
+          ],
+          "act": {
+            "cogito": {
+              "motion": "idle-45",
+              "emote": "…"
+            }
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "Oh. I think I've cut the strips too wide.",
+          "ja": "あれ。紙を幅広く切りすぎたみたい。",
+          "notes": [
+            {
+              "phrase": "too wide",
+              "ja": "幅が広すぎる",
+              "note": "too は必要な程度を超えていることを示す。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "damage",
+              "emote": "!"
+            }
+          },
+          "camera": {
+            "zoom": 1,
+            "focus": "center",
+            "at": "start"
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Never mind. We can hang it above the door instead.",
+          "ja": "気にしないで。代わりにドアの上に飾れますよ。",
+          "notes": [
+            {
+              "phrase": "Never mind",
+              "ja": "気にしないで",
+              "note": "小さな失敗を慰める表現。"
+            }
+          ],
+          "act": {
+            "cogito": {
+              "move": {
+                "to": 650,
+                "time": 1
+              }
+            }
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "But it's only three loops long!",
+          "ja": "でも輪っかが三つしかないよ！",
+          "notes": [
+            {
+              "phrase": "three loops long",
+              "ja": "輪三つ分の長さ",
+              "note": "数量と long を組み合わせて長さを表す。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "idle-front",
+              "emote": "?"
+            }
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Then let's call it a very small Christmas.",
+          "ja": "では、とても小さなクリスマスということにしましょう。",
+          "notes": [
+            {
+              "phrase": "let's call it",
+              "ja": "〜ということにしよう",
+              "note": "物事に名前や解釈を与える提案。"
+            }
+          ],
+          "act": {
+            "cogito": {
+              "emote": "♪"
+            }
+          },
+          "camera": {
+            "zoom": 1.4,
+            "focus": "cogito",
+            "at": "start"
+          }
+        }
+      ]
+    }
+  ]
+}
