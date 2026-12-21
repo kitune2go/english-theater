@@ -1,0 +1,203 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-22-room-for-dessert",
+  "date": "2026-12-22",
+  "title": "Room for Dessert",
+  "level": "intermediate",
+  "theme": "クリスマスのデザート",
+  "source": {
+    "title": "Christmas pudding rises to the occasion as lighter options get their just deserts",
+    "link": "https://www.theguardian.com/lifeandstyle/2026/dec/21/christmas-pudding-rises-to-the-occasion-waitrose",
+    "site": "The Guardian Lifestyle"
+  },
+  "cast": {
+    "pink": {
+      "type": "character",
+      "character": "char.pink-girl",
+      "name": "Pink",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.15,
+        "kokoro": "af_heart"
+      }
+    },
+    "cogito": {
+      "type": "character",
+      "character": "char.cogito-oneesan",
+      "name": "Cogito",
+      "voice": {
+        "lang": "en-GB",
+        "pitch": 1,
+        "kokoro": "bf_emma"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "dessert",
+      "background": "room",
+      "actors": {
+        "pink": {
+          "x": 300,
+          "motion": "idle"
+        },
+        "cogito": {
+          "x": 780,
+          "motion": "idle"
+        }
+      },
+      "lines": [
+        {
+          "who": "pink",
+          "text": "I read that mini Christmas puddings are getting popular.",
+          "ja": "小さなクリスマスプディングが人気なんだって。",
+          "notes": [
+            {
+              "phrase": "getting popular",
+              "ja": "人気が出てきている",
+              "note": "get + 形容詞で状態の変化を表す。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "♪"
+            }
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Fancy trying one after dinner?",
+          "ja": "夕食のあとに一つ食べてみませんか？",
+          "notes": [
+            {
+              "phrase": "Fancy trying",
+              "ja": "試してみませんか",
+              "note": "英国英語で気軽に誘う表現。"
+            }
+          ],
+          "act": {}
+        },
+        {
+          "who": "pink",
+          "text": "Trust me! I've got room for dessert.",
+          "ja": "任せて！ デザートは別腹だよ。",
+          "notes": [
+            {
+              "phrase": "room for dessert",
+              "ja": "デザートが入る余裕",
+              "note": "room はここでは空間や余裕を指す。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "move": {
+                "to": 420,
+                "time": 0.8
+              }
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.4,
+            "focus": "pink"
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Shall we split this little one between us?",
+          "ja": "この小さいのを二人で分けましょうか。",
+          "notes": [
+            {
+              "phrase": "split ... between us",
+              "ja": "二人で分ける",
+              "note": "split は食べ物や費用を分けるときにも使う。"
+            }
+          ],
+          "act": {}
+        },
+        {
+          "who": "pink",
+          "text": "No need. I bought six of them!",
+          "ja": "その必要ないよ。六個買ってきたから！",
+          "notes": [
+            {
+              "phrase": "No need",
+              "ja": "その必要はない",
+              "note": "There is no need の省略形。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "!"
+            },
+            "cogito": {
+              "emote": "?"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "That rather defeats the point of buying small ones.",
+          "ja": "それでは小さいものを買った意味がありませんね。",
+          "notes": [
+            {
+              "phrase": "defeats the point",
+              "ja": "本来の目的を台無しにする",
+              "note": "少量にするという目的に反していることを指す。"
+            }
+          ],
+          "act": {
+            "cogito": {
+              "motion": "idle-45"
+            }
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Oh my gosh! I guess I got carried away.",
+          "ja": "うわっ！ つい買いすぎちゃったみたい。",
+          "notes": [
+            {
+              "phrase": "got carried away",
+              "ja": "調子に乗ってしまった",
+              "note": "夢中になりすぎて加減を忘れたことを表す。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "motion": "damage",
+              "emote": "💦"
+            }
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Never mind. They'll keep us going till New Year's Day.",
+          "ja": "大丈夫。元日まで楽しめそうですね。",
+          "notes": [
+            {
+              "phrase": "keep us going",
+              "ja": "しばらく持たせてくれる",
+              "note": "ここでは食べ物の蓄えが十分あるという冗談。"
+            }
+          ],
+          "act": {
+            "cogito": {
+              "emote": "♪"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.4,
+            "focus": "cogito"
+          }
+        }
+      ]
+    }
+  ]
+}
