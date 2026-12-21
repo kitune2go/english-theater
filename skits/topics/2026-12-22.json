@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-22",
+  "note": "寸劇のネタ帳。使うのは話題だけで、記事の文章は台本に使わない。1つ選んで台本の source に title・link・site を書く",
+  "items": [
+    {
+      "title": "Microsoft boss calls out 'ever-increasing tax' created by new AI models",
+      "summary": "Satya Nadella criticised major AI-focused companies for creating more cyber problems than the they fix.",
+      "link": "https://www.bbc.co.uk/news/articles/cwm22n3r0575o?at_medium=RSS&at_campaign=rss",
+      "published": "Mon, 21 Dec 2026 20:46:23 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "Thousands without power in northwest US as winter storm threatens Christmas travel",
+      "summary": "More rain, snow, and powerful winds are on the horizon for the US this week as millions travel for Christmas.",
+      "link": "https://www.bbc.co.uk/news/articles/cq6228l377mdo?at_medium=RSS&at_campaign=rss",
+      "published": "Mon, 21 Dec 2026 19:12:03 GMT",
+      "source": "BBC Science & Environment"
+    },
+    {
+      "title": "Doomsday prepping is having a mainstream moment. Here's why",
+      "summary": "When you think of a doomsday prepper, Maggie Stack is probably not the person who comes to mind. But modern anxieties over AI and global disruption have brought new faces to the movement.",
+      "link": "https://www.npr.org/2026/12/21/nx-s1-6080228/prepper-kits-doomsday-prepping-ai-threats",
+      "published": "Mon, 21 Dec 2026 05:00:00 -0500",
+      "source": "NPR Technology"
+    },
+    {
+      "title": "Holiday favorite makes a comeback thanks to disease-resistant breeding",
+      "summary": "Thanks to breeding for disease resistance, chestnuts are making a comeback, so you can roast them on an open fire.",
+      "link": "https://www.npr.org/2026/12/21/nx-s1-6077495/holiday-favorite-makes-a-comeback-thanks-to-disease-resistant-breeding",
+      "published": "Mon, 21 Dec 2026 04:44:20 -0500",
+      "source": "NPR Food"
+    },
+    {
+      "title": "The 32 best family board games in the US for 2027, according to experts",
+      "summary": "Peel your family away from their screens with games for every type of person – vetted by our panel of specialists There is nothing wrong with getting together as a family to watch a movie or play some video games.…",
+      "link": "https://www.theguardian.com/thefilter-us/2025/dec/22/best-family-board-games",
+      "published": "Mon, 21 Dec 2026 20:31:08 GMT",
+      "source": "The Guardian Lifestyle"
+    },
+    {
+      "title": "OpenAI shuts down test model after it creates ‘daughter’, holds group wedding and starts writing poetry",
+      "summary": "Unusual communal behaviour spotted on Saturday after an OpenAI employee connected an unvetted, experimental model to the internet OpenAI has hastily shut down an internal model after software tasked with mundane…",
+      "link": "https://www.theguardian.com/technology/2026/dec/21/openai-shuts-down-model-daughter-wedding-poetry",
+      "published": "Mon, 21 Dec 2026 12:35:50 GMT",
+      "source": "The Guardian Technology"
+    },
+    {
+      "title": "China vows measures against US laws to restrict AI chip exports",
+      "summary": "It comes after Nvidia's Jensen Huang was grilled by Congress about whether he knew chips were being smuggled into China.",
+      "link": "https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo?at_medium=RSS&at_campaign=rss",
+      "published": "Mon, 21 Dec 2026 15:54:41 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "Winter storm threatens holiday travel in US",
+      "summary": "After Washington state was hit by a snowstorm over the weekend, the winter weather is expected to move eastward hitting parts of the Midwest and East Coast of the United States.",
+      "link": "https://www.bbc.co.uk/news/videos/ck244pj0lv3eo?at_medium=RSS&at_campaign=rss",
+      "published": "Mon, 21 Dec 2026 18:03:26 GMT",
+      "source": "BBC Science & Environment"
+    }
+  ],
+  "failures": []
+}
