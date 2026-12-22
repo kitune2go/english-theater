@@ -154,6 +154,13 @@
       "title": "Room for Dessert",
       "level": "intermediate",
       "path": "skits/2026-12-22-room-for-dessert.json"
+    },
+    {
+      "id": "2026-12-23-one-track-at-a-time",
+      "date": "2026-12-23",
+      "title": "One Track at a Time",
+      "level": "intermediate",
+      "path": "skits/2026-12-23-one-track-at-a-time.json"
     }
   ]
 }
