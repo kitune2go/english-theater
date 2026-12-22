@@ -1,0 +1,204 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-23-one-track-at-a-time",
+  "date": "2026-12-23",
+  "title": "One Track at a Time",
+  "level": "intermediate",
+  "theme": "CDで音楽を聴く",
+  "source": {
+    "title": "I gave my 10-year-old a CD player. It made her see music in a different light",
+    "link": "https://www.theguardian.com/thefilter-us/2026/dec/22/retradisc-portable-cd-player",
+    "site": "The Guardian Lifestyle"
+  },
+  "cast": {
+    "pink": {
+      "type": "character",
+      "character": "char.pink-girl",
+      "name": "Pink",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.15,
+        "kokoro": "af_heart"
+      }
+    },
+    "cat": {
+      "type": "character",
+      "character": "char.black-cat",
+      "name": "Cat",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 0.85,
+        "kokoro": "am_puck"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "music",
+      "background": "room",
+      "actors": {
+        "pink": {
+          "x": 300,
+          "motion": "idle"
+        },
+        "cat": {
+          "x": 760,
+          "motion": "idle"
+        }
+      },
+      "lines": [
+        {
+          "who": "pink",
+          "text": "Look what I dug out of the closet! A CD player!",
+          "ja": "押し入れからこんなの見つけたよ！ CDプレーヤー！",
+          "notes": [
+            {
+              "phrase": "dug out",
+              "ja": "探し出した",
+              "note": "dig out はしまい込んだ物を探し出すこと。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "!",
+              "move": {
+                "to": 410,
+                "time": 0.8
+              }
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Does it still work?",
+          "ja": "まだ動くの？",
+          "notes": [
+            {
+              "phrase": "still work",
+              "ja": "まだ使える",
+              "note": "機械が正常に動くことを work で表す。"
+            }
+          ],
+          "act": {
+            "cat": {
+              "emote": "?"
+            }
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Yep! I read about someone getting back into CDs.",
+          "ja": "うん！ CDをまた聴き始めた人の記事を読んだんだ。",
+          "notes": [
+            {
+              "phrase": "getting back into",
+              "ja": "再び夢中になる",
+              "note": "以前の趣味を再開する表現。"
+            }
+          ],
+          "act": {}
+        },
+        {
+          "who": "cat",
+          "text": "Put a disc in, then.",
+          "ja": "じゃあ、ディスクを入れてみなよ。",
+          "notes": [
+            {
+              "phrase": "put a disc in",
+              "ja": "ディスクを入れる",
+              "note": "put ... in は機器などに物を入れる表現。"
+            }
+          ],
+          "act": {}
+        },
+        {
+          "who": "pink",
+          "text": "Wait, how do I skip to the next track?",
+          "ja": "待って、次の曲にはどうやって飛ばすの？",
+          "notes": [
+            {
+              "phrase": "skip to",
+              "ja": "〜まで飛ばす",
+              "note": "track はアルバムの収録曲を指す。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "?"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.4,
+            "focus": "pink"
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Or you could just let it play.",
+          "ja": "そのまま聴いてればいいじゃん。",
+          "notes": [
+            {
+              "phrase": "let it play",
+              "ja": "そのまま再生させる",
+              "note": "let + 目的語 + 動詞原形で、動作を妨げずに任せる。"
+            }
+          ],
+          "act": {
+            "cat": {
+              "emote": "…"
+            }
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Hey, this song is growing on me!",
+          "ja": "あれ、この曲だんだん好きになってきた！",
+          "notes": [
+            {
+              "phrase": "growing on me",
+              "ja": "だんだん好きになる",
+              "note": "最初は特に好きでなかったものに徐々に魅力を感じる表現。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "♪"
+            }
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Good. Now turn it down a little.",
+          "ja": "よかったね。じゃあ、音を少し下げて。",
+          "notes": [
+            {
+              "phrase": "turn it down",
+              "ja": "音量を下げる",
+              "note": "turn down はここでは音量を小さくする意味。"
+            }
+          ],
+          "act": {
+            "cat": {
+              "move": {
+                "to": 900,
+                "time": 0.8
+              },
+              "emote": "…"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        }
+      ]
+    }
+  ]
+}
