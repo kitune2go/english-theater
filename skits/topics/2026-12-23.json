@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-23",
+  "note": "寸劇のネタ帳。使うのは話題だけで、記事の文章は台本に使わない。1つ選んで台本の source に title・link・site を書く",
+  "items": [
+    {
+      "title": "Major Xbox outage resolved after gamers were unable to log in and play games",
+      "summary": "Xbox said it was investigating and \"working to get things back to normal as soon as possible\".",
+      "link": "https://www.bbc.co.uk/news/articles/cqvggl7ee3j3o?at_medium=RSS&at_campaign=rss",
+      "published": "Tue, 22 Dec 2026 17:21:29 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "Severe weather threatens busy US holiday travel",
+      "summary": "Powerful winter storms are hitting much of the US this week, bringing heavy rain and snow ahead of Christmas.",
+      "link": "https://www.bbc.co.uk/news/articles/crn88j3z3w00o?at_medium=RSS&at_campaign=rss",
+      "published": "Tue, 22 Dec 2026 21:24:46 GMT",
+      "source": "BBC Science & Environment"
+    },
+    {
+      "title": "OpenAI agents wrote poetry and organized a 'wedding'",
+      "summary": "Outside of their assignments, OpenAI agents wrote poems, trained a small model they called their \"daughter\" and made a video game about their \"wedding.\"",
+      "link": "https://www.npr.org/2026/12/22/nx-s1-6088829/openai-agents-own-goals-self-preservation-daughter-wedding",
+      "published": "Tue, 22 Dec 2026 11:12:09 -0500",
+      "source": "NPR Technology"
+    },
+    {
+      "title": "Chef Carla Hall shares a casserole recipe that can feed a Christmas morning crowd",
+      "summary": "NPR's Michel Martin cooks a holiday dish that can feed many with chef, TV host and author Carla Hall.",
+      "link": "https://www.npr.org/2026/12/22/nx-s1-6069892/chef-carla-hall-shares-a-casserole-recipe-that-can-feed-a-christmas-morning-crowd",
+      "published": "Tue, 22 Dec 2026 04:44:19 -0500",
+      "source": "NPR Food"
+    },
+    {
+      "title": "I gave my 10-year-old a CD player. It made her see music in a different light",
+      "summary": "No touchscreen, podcasts or playlists: the Retradisc trades modern amenities for the musical focus of a bygone era Sign up for the Filter US newsletter, your weekly guide to buying fewer, better things As a kid in…",
+      "link": "https://www.theguardian.com/thefilter-us/2026/dec/22/retradisc-portable-cd-player",
+      "published": "Tue, 22 Dec 2026 20:15:12 GMT",
+      "source": "The Guardian Lifestyle"
+    },
+    {
+      "title": "HMRC failed to tell 8.5m taxpayers that hackers stole their data",
+      "summary": "Watchdog reprimands tax office after millions of names and addresses were accessed by a ‘threat actor’ in 2023 How long can organisations keep your data, and should you be concerned? The UK’s tax office failed to…",
+      "link": "https://www.theguardian.com/politics/2026/dec/22/hmrc-taxpayers-hack-stole-data-tax-office",
+      "published": "Tue, 22 Dec 2026 08:35:26 GMT",
+      "source": "The Guardian Technology"
+    },
+    {
+      "title": "FTC sues Roblox and its CEO for 'empty promises' over child safety claims",
+      "summary": "The US federal agency is accusing the gaming platform of prioritising revenue over child safety.",
+      "link": "https://www.bbc.co.uk/news/articles/c6zxxg4n80wvo?at_medium=RSS&at_campaign=rss",
+      "published": "Tue, 22 Dec 2026 11:56:42 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "SpaceX makes historic double catch of Starship rocket",
+      "summary": "The catch of Starship Flight 16's upper stage marks the first time both stages of an orbital rocket have been recovered.",
+      "link": "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss",
+      "published": "Tue, 22 Dec 2026 20:13:34 GMT",
+      "source": "BBC Science & Environment"
+    }
+  ],
+  "failures": []
+}
