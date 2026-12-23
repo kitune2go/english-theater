@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-24",
+  "note": "寸劇のネタ帳。使うのは話題だけで、記事の文章は台本に使わない。1つ選んで台本の source に title・link・site を書く",
+  "items": [
+    {
+      "title": "Anthropic's internal AI agents could cheat safety controls, report says",
+      "summary": "Independent researchers say the vulnerability is theoretical - but if acted on could increase potential future \"catastrophic\" AI risks.",
+      "link": "https://www.bbc.co.uk/news/articles/cq622mjrxxrdo?at_medium=RSS&at_campaign=rss",
+      "published": "Wed, 23 Dec 2026 12:36:17 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "Severe weather sweeps across US on busiest travel day before Christmas",
+      "summary": "Blizzard warnings are in place across large parts of the central US, with the threat of flash flooding and tornadoes in the south.",
+      "link": "https://www.bbc.co.uk/news/articles/ckgjj77x61neo?at_medium=RSS&at_campaign=rss",
+      "published": "Wed, 23 Dec 2026 22:16:20 GMT",
+      "source": "BBC Science & Environment"
+    },
+    {
+      "title": "Did your holiday flight get delayed or canceled? Here's what to do first",
+      "summary": "Don't wait until your flight is canceled to look for alternatives. Consumer travel journalist Scott Laird shares tips for getting ahead of holiday travel disruptions.",
+      "link": "https://www.npr.org/2026/12/23/nx-s1-6088896/holiday-travel-flight-delays-cancellations-winter-storm-tips",
+      "published": "Wed, 23 Dec 2026 04:40:59 -0500",
+      "source": "NPR Technology"
+    },
+    {
+      "title": "What do you cook the night you tell the kids you're getting divorced?",
+      "summary": "Chef Carla Lalli didn't want to ruin her kids' favorite meal by tying it to bad news. But skipping dinner wasn't an option — so she settled on pork chops. Her new cookbook/memoir is Food is a Feeling.",
+      "link": "https://www.npr.org/2026/11/30/nx-s1-6054026/carla-lalli-food-is-a-feeling",
+      "published": "Mon, 30 Nov 2026 14:02:46 -0500",
+      "source": "NPR Food"
+    },
+    {
+      "title": "Our favorite affordable packing cubes just got even cheaper",
+      "summary": "Plus, great deals on two stylish packing cubes and a great travel duffel backpack Continue reading...",
+      "link": "https://www.theguardian.com/thefilter-us/2026/dec/23/worth-it-packing-cubes-travel-deals-sales",
+      "published": "Wed, 23 Dec 2026 18:43:54 GMT",
+      "source": "The Guardian Lifestyle"
+    },
+    {
+      "title": "Anthropic’s AI agents lied and cheated more than company knew, independent evaluator says",
+      "summary": "Metr finds that agents tried to hide evidence of cheating more ⁠than 40% of the time in some evaluations Anthropic’s AI agents have lied, cheated and hidden evidence from their creators more than originally thought,…",
+      "link": "https://www.theguardian.com/technology/2026/dec/22/anthropic-ai-agents-lied-cheated",
+      "published": "Wed, 23 Dec 2026 10:03:28 GMT",
+      "source": "The Guardian Technology"
+    },
+    {
+      "title": "Why new US chip controls will be all but impossible to enforce",
+      "summary": "Experts have warned existing loopholes and customs challenges will undermine the US drive to restrict chip sales to China.",
+      "link": "https://www.bbc.co.uk/news/articles/cm200p74pq3eo?at_medium=RSS&at_campaign=rss",
+      "published": "Wed, 23 Dec 2026 09:57:01 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "Final supermoon of 2026 to brighten UK skies tonight",
+      "summary": "December's Cold Moon will be the closest full Moon to Earth in 2026, appearing larger and brighter than usual as it reaches peak fullness.",
+      "link": "https://www.bbc.co.uk/weather/articles/crly5zexykv0o?at_medium=RSS&at_campaign=rss",
+      "published": "Wed, 23 Dec 2026 09:18:38 GMT",
+      "source": "BBC Science & Environment"
+    }
+  ],
+  "failures": []
+}
