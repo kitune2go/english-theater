@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-25",
+  "note": "寸劇のネタ帳。使うのは話題だけで、記事の文章は台本に使わない。1つ選んで台本の source に title・link・site を書く",
+  "items": [
+    {
+      "title": "Sale of Meta smart glasses banned in Netherlands",
+      "summary": "Meta said it would appeal, saying the decision was based on \"an incorrect assessment\" of its products and privacy protections.",
+      "link": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
+      "published": "Thu, 24 Dec 2026 16:40:54 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "I'm spending Christmas Day on Christmas Island with 100 million crabs",
+      "summary": "A Scots-based scientist is spending her Christmas Day working on Christmas Island.",
+      "link": "https://www.bbc.co.uk/news/articles/c96228krg7leo?at_medium=RSS&at_campaign=rss",
+      "published": "Thu, 24 Dec 2026 22:02:12 GMT",
+      "source": "BBC Science & Environment"
+    },
+    {
+      "title": "AI chatbots quickly abandon safe medical advice when pushed, study finds",
+      "summary": "Hundreds of millions of people turn to AI with medical questions. A study in Science finds, while chatbots initially provide sound advice, they quickly abandon safe standards when users resist.",
+      "link": "https://www.npr.org/2026/12/24/nx-s1-6089081/ai-chatbots-quickly-abandon-safe-medical-advice-when-pushed-study-finds",
+      "published": "Thu, 24 Dec 2026 17:41:50 -0500",
+      "source": "NPR Technology"
+    },
+    {
+      "title": "Chestnuts and champagne: Jacques Pepin's Christmas traditions",
+      "summary": "NPR's Scott Detrow speaks with chef and cookbook author Jacques Pepin and his daughter and TV co-host Claudine Pepin about their family's Christmas cooking memories.",
+      "link": "https://www.npr.org/2026/12/24/nx-s1-6080226/chestnuts-and-champagne-jacques-pepins-christmas-traditions",
+      "published": "Thu, 24 Dec 2026 16:45:08 -0500",
+      "source": "NPR Food"
+    },
+    {
+      "title": "Overstuffed? How to reduce that bloated feeling when you’re too full at Christmas",
+      "summary": "Washing the dishes, playing games and sipping tea can all help when your waistband feels tight, and there are plenty of ways to prevent it too Get our weekend culture and lifestyle email ’Tis the season when an extra…",
+      "link": "https://www.theguardian.com/lifeandstyle/2026/dec/25/overstuffed-how-to-reduce-that-bloating-feeling-when-youre-too-full-at-christmas",
+      "published": "Thu, 24 Dec 2026 23:00:36 GMT",
+      "source": "The Guardian Lifestyle"
+    },
+    {
+      "title": "China reportedly considering rare earth export ban after US curbs on AI chips",
+      "summary": "Beijing has shown it is willing to weaponise its dominance of critical minerals in face of Washington’s ⁠tech restrictions China is reportedly considering new rare earth export restrictions, including a possible…",
+      "link": "https://www.theguardian.com/world/2026/dec/23/china-rare-earth-exports-us-curbs-ai-chips",
+      "published": "Wed, 23 Dec 2026 17:14:53 GMT",
+      "source": "The Guardian Technology"
+    },
+    {
+      "title": "Why TV prices are beating inflation",
+      "summary": "When most things are getting more expensive, televisions have become better value. Why is that?",
+      "link": "https://www.bbc.co.uk/news/articles/cw0740mk59ydo?at_medium=RSS&at_campaign=rss",
+      "published": "Wed, 23 Dec 2026 00:01:37 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "Christmas Eve spacewalk crew encounters ‘repeated problems’ during urgent repair",
+      "summary": "The spacewalk meant to replace a faulty pump on the International Space Station (ISS) was derailed by a \"finicky\" connector, Nasa says.",
+      "link": "https://www.bbc.co.uk/news/videos/cm5yyx78dqego?at_medium=RSS&at_campaign=rss",
+      "published": "Thu, 24 Dec 2026 21:34:42 GMT",
+      "source": "BBC Science & Environment"
+    }
+  ],
+  "failures": []
+}
