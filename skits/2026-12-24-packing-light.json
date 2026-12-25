@@ -1,0 +1,221 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-24-packing-light",
+  "date": "2026-12-24",
+  "title": "Packing Light",
+  "level": "intermediate",
+  "theme": "旅行の荷造り",
+  "source": {
+    "title": "Our favorite affordable packing cubes just got even cheaper",
+    "link": "https://www.theguardian.com/thefilter-us/2026/dec/23/worth-it-packing-cubes-travel-deals-sales",
+    "site": "The Guardian Lifestyle"
+  },
+  "cast": {
+    "pink": {
+      "type": "character",
+      "character": "char.pink-girl",
+      "name": "Pink",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.15,
+        "kokoro": "af_heart"
+      }
+    },
+    "penguin": {
+      "type": "character",
+      "character": "char.penguin-3d",
+      "name": "Penguin",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.05,
+        "kokoro": "am_michael"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "main",
+      "background": "room",
+      "actors": {
+        "pink": {
+          "x": 300,
+          "motion": "idle"
+        },
+        "penguin": {
+          "x": 760,
+          "motion": "idle"
+        }
+      },
+      "lines": [
+        {
+          "who": "pink",
+          "text": "Oh my gosh, you're bringing all of that? We're only going for one night!",
+          "ja": "うそでしょ、それ全部持ってくの？ たった1泊だよ！",
+          "notes": [
+            {
+              "phrase": "all of that",
+              "ja": "それ全部",
+              "note": "量の多さにあきれたときの言い方。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "!"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "Relax. I read about these little packing bags. Everything fits. Piece of cake!",
+          "ja": "落ち着いて。荷物を小分けにする袋の記事を読んだんだ。全部入るよ。楽勝さ！",
+          "notes": [
+            {
+              "phrase": "Piece of cake",
+              "ja": "楽勝、朝飯前",
+              "note": "とても簡単だという決まり文句。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "flap"
+            }
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Okay, what's in the blue one?",
+          "ja": "じゃあ、その青いのには何が入ってるの？",
+          "notes": [
+            {
+              "phrase": "what's in",
+              "ja": "〜の中身は何",
+              "note": "What is in の短縮。中身をたずねる形。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "move": {
+                "to": 440,
+                "time": 0.8
+              },
+              "emote": "?"
+            }
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "Ice.",
+          "ja": "氷。",
+          "notes": [
+            {
+              "phrase": "Ice",
+              "ja": "氷",
+              "note": "数えられない名詞なので an も複数の s も付かない。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "…",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.5,
+            "focus": "penguin"
+          }
+        },
+        {
+          "who": "pink",
+          "text": "And the green one?",
+          "ja": "じゃあ、緑のは？",
+          "notes": [
+            {
+              "phrase": "the green one",
+              "ja": "緑のやつ",
+              "note": "one は前に出た名詞（ここでは袋）の言い換え。"
+            }
+          ],
+          "act": {},
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "Backup ice. You know, just in case.",
+          "ja": "予備の氷。ほら、念のためにね。",
+          "notes": [
+            {
+              "phrase": "just in case",
+              "ja": "念のため",
+              "note": "もしもに備えて、という意味。文の最後に添えることが多い。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "jump",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Um, why is your suitcase dripping?",
+          "ja": "ねえ、なんでスーツケースから水が垂れてるの？",
+          "notes": [
+            {
+              "phrase": "dripping",
+              "ja": "ぽたぽた垂れている",
+              "note": "drip は水滴が落ちること。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "motion": "damage",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "at": "end",
+            "shake": 0.5
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "See? It's getting lighter already. I'm pretty sure that was the plan.",
+          "ja": "ほらね？ もう軽くなってきた。たしか、そういう計画だったはず。",
+          "notes": [
+            {
+              "phrase": "I'm pretty sure",
+              "ja": "たしか〜のはず",
+              "note": "言い切るほどではないが、かなり自信がある言い方。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "idle-front",
+              "loop": true
+            },
+            "pink": {
+              "emote": "💦",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.5,
+            "focus": "penguin"
+          }
+        }
+      ]
+    }
+  ]
+}

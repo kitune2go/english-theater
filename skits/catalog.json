@@ -161,6 +161,20 @@
       "title": "One Track at a Time",
       "level": "intermediate",
       "path": "skits/2026-12-23-one-track-at-a-time.json"
+    },
+    {
+      "id": "2026-12-24-packing-light",
+      "date": "2026-12-24",
+      "title": "Packing Light",
+      "level": "intermediate",
+      "path": "skits/2026-12-24-packing-light.json"
+    },
+    {
+      "id": "2026-12-25-the-other-christmas",
+      "date": "2026-12-25",
+      "title": "The Other Christmas",
+      "level": "intermediate",
+      "path": "skits/2026-12-25-the-other-christmas.json"
     }
   ]
 }

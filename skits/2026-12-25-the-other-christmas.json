@@ -1,0 +1,247 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-25-the-other-christmas",
+  "date": "2026-12-25",
+  "title": "The Other Christmas",
+  "level": "intermediate",
+  "theme": "クリスマス島と勘違い",
+  "source": {
+    "title": "I'm spending Christmas Day on Christmas Island with 100 million crabs",
+    "link": "https://www.bbc.co.uk/news/articles/c96228krg7leo?at_medium=RSS&at_campaign=rss",
+    "site": "BBC Science & Environment"
+  },
+  "cast": {
+    "penguin": {
+      "type": "character",
+      "character": "char.penguin-3d",
+      "name": "Penguin",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.05,
+        "kokoro": "am_michael"
+      }
+    },
+    "shigure": {
+      "type": "character",
+      "character": "char.dekotora-shigure",
+      "name": "Shigure",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 0.8,
+        "kokoro": "bm_george"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "main",
+      "background": "night",
+      "actors": {
+        "penguin": {
+          "x": 300,
+          "motion": "idle"
+        },
+        "shigure": {
+          "x": 1380,
+          "motion": "idle"
+        }
+      },
+      "lines": [
+        {
+          "who": "penguin",
+          "text": "Excuse me! Can you give me a ride to Christmas Island?",
+          "ja": "すみませーん！ クリスマス島まで乗せてもらえますか？",
+          "notes": [
+            {
+              "phrase": "give me a ride",
+              "ja": "車に乗せる",
+              "note": "人を車で送ること。イギリスでは give me a lift とも言う。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "flap"
+            },
+            "shigure": {
+              "move": {
+                "to": 790,
+                "time": 1.2
+              },
+              "motion": "drive-left",
+              "at": "start"
+            }
+          }
+        },
+        {
+          "who": "shigure",
+          "text": "Hop in! Wait. Did you say island?",
+          "ja": "乗りな！ ……待てよ。今、島って言ったか？",
+          "notes": [
+            {
+              "phrase": "Hop in",
+              "ja": "乗りなよ",
+              "note": "車に気軽に誘うときの言い方。"
+            }
+          ],
+          "act": {
+            "shigure": {
+              "emote": "?",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "Yeah! I bet Santa's there. It's kind of in the name.",
+          "ja": "うん！ きっとサンタがいるよ。名前がもう、そんな感じだし。",
+          "notes": [
+            {
+              "phrase": "I bet",
+              "ja": "きっと〜だ",
+              "note": "bet は「賭ける」。賭けてもいいほどそう思う、という口語。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "jump",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "shigure",
+          "text": "Sorry, pal. No Santa. Just crabs. Millions of 'em.",
+          "ja": "悪いな、相棒。サンタはいねえ。いるのはカニだけだ。何百万匹もな。",
+          "notes": [
+            {
+              "phrase": "Millions of 'em",
+              "ja": "何百万匹も",
+              "note": "'em は them のくだけた形。「エム」と軽く発音する。"
+            }
+          ],
+          "act": {},
+          "camera": {
+            "at": "start",
+            "zoom": 1.4,
+            "focus": "shigure"
+          },
+          "read": "Sorry, pal. No Santa. Just crabs. Millions of them."
+        },
+        {
+          "who": "penguin",
+          "text": "Crabs? Do they at least bring presents?",
+          "ja": "カニ？ せめてプレゼントは持ってきてくれる？",
+          "notes": [
+            {
+              "phrase": "at least",
+              "ja": "せめて、少なくとも",
+              "note": "最低限これだけは、という気持ちを表す。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "emote": "?"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        },
+        {
+          "who": "shigure",
+          "text": "Nope. And I'm a truck. I don't do oceans.",
+          "ja": "いいや。それに俺はトラックだ。海は専門外だぜ。",
+          "notes": [
+            {
+              "phrase": "I don't do",
+              "ja": "〜はやらない、苦手だ",
+              "note": "I don't do mornings（朝は苦手）のように使う口語。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "damage",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "shigure",
+          "text": "But I know a place with hot cocoa and a big tree.",
+          "ja": "だがな、ホットココアとでっかいツリーのある店なら知ってる。",
+          "notes": [
+            {
+              "phrase": "I know a place",
+              "ja": "いい所を知ってる",
+              "note": "おすすめの店や場所に誘うときの定番の言い方。"
+            }
+          ],
+          "act": {},
+          "camera": {
+            "at": "start",
+            "zoom": 1.4,
+            "focus": "shigure"
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "Make it iced cocoa, and you've got a deal!",
+          "ja": "アイスココアにしてくれるなら、決まりだね！",
+          "notes": [
+            {
+              "phrase": "you've got a deal",
+              "ja": "それで決まり",
+              "note": "条件に納得して話がまとまったときの表現。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "jump"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        },
+        {
+          "who": "shigure",
+          "text": "Ten-four! Let's roll. Merry Christmas, kid.",
+          "ja": "了解！ 行くぜ。メリークリスマス、坊主。",
+          "notes": [
+            {
+              "phrase": "Ten-four",
+              "ja": "了解",
+              "note": "トラック無線の合図 10-4 から来たスラング。"
+            }
+          ],
+          "act": {
+            "shigure": [
+              {
+                "emote": "♪"
+              },
+              {
+                "move": {
+                  "to": 1380,
+                  "time": 2
+                },
+                "motion": "drive",
+                "at": "end"
+              }
+            ],
+            "penguin": {
+              "move": {
+                "to": 1380,
+                "time": 2
+              },
+              "at": "end"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
