@@ -175,6 +175,13 @@
       "title": "The Other Christmas",
       "level": "intermediate",
       "path": "skits/2026-12-25-the-other-christmas.json"
+    },
+    {
+      "id": "2026-12-26-book-club",
+      "date": "2026-12-26",
+      "title": "Book Club",
+      "level": "beginner",
+      "path": "skits/2026-12-26-book-club.json"
     }
   ]
 }

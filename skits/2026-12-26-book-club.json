@@ -1,0 +1,319 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-26-book-club",
+  "date": "2026-12-26",
+  "title": "Book Club",
+  "level": "beginner",
+  "theme": "読書会と読んでいない本",
+  "source": {
+    "title": "Give Infinite Jest a go at your book club | Letter",
+    "link": "https://www.theguardian.com/books/2026/dec/25/give-infinite-jest-a-go-at-your-book-club",
+    "site": "The Guardian Lifestyle"
+  },
+  "cast": {
+    "pink": {
+      "type": "character",
+      "character": "char.pink-girl",
+      "name": "Pink",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.15,
+        "kokoro": "af_heart"
+      }
+    },
+    "cat": {
+      "type": "character",
+      "character": "char.black-cat",
+      "name": "Cat",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 0.85,
+        "kokoro": "am_puck"
+      }
+    },
+    "cogito": {
+      "type": "character",
+      "character": "char.cogito-oneesan",
+      "name": "Cogito",
+      "voice": {
+        "lang": "en-GB",
+        "pitch": 1.0,
+        "kokoro": "bf_emma"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "main",
+      "background": "sunset",
+      "actors": {
+        "pink": {
+          "x": -300,
+          "motion": "idle"
+        },
+        "cat": {
+          "x": 590,
+          "motion": "idle",
+          "flip": true
+        },
+        "cogito": {
+          "x": 1400,
+          "motion": "idle"
+        }
+      },
+      "lines": [
+        {
+          "who": "pink",
+          "text": "Cat! Book club's in five minutes, and I haven't finished the book!",
+          "ja": "キャット！ 読書会まであと5分なのに、本、読み終わってないの！",
+          "notes": [
+            {
+              "phrase": "in five minutes",
+              "ja": "あと5分で",
+              "note": "in ＋時間で「今から〜後に」。within（〜以内に）とは違う。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "move": {
+                "to": 330,
+                "time": 1.6
+              },
+              "motion": "run"
+            }
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Seriously? You had a month. How far did you get?",
+          "ja": "本気か？ 1か月あっただろ。どこまで読んだ？",
+          "notes": [
+            {
+              "phrase": "How far did you get?",
+              "ja": "どこまで進んだ？",
+              "note": "本や作業の進み具合をたずねる言い方。get は「（ある所まで）たどり着く」。"
+            }
+          ],
+          "act": {
+            "cat": {
+              "emote": "…"
+            }
+          }
+        },
+        {
+          "who": "pink",
+          "text": "The cover. But it's a really good cover!",
+          "ja": "表紙。でもね、すっごくいい表紙なの！",
+          "notes": [
+            {
+              "phrase": "cover",
+              "ja": "表紙",
+              "note": "「本のカバー」は英語では (dust) jacket。cover は表紙そのもの。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "motion": "jump",
+              "at": "mid"
+            },
+            "cat": {
+              "emote": "💢",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.5,
+            "focus": "pink"
+          }
+        },
+        {
+          "who": "pink",
+          "text": "I'll just nod and say, \"It really makes you think.\" Trust me!",
+          "ja": "うなずいて「すごく考えさせられますね」って言えばいいの。任せて！",
+          "notes": [
+            {
+              "phrase": "It really makes you think",
+              "ja": "とても考えさせられる",
+              "note": "make ＋人＋動詞の原形で「人に〜させる」。you は「あなた」ではなく人一般。"
+            }
+          ],
+          "act": {
+            "cat": {
+              "emote": "?",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Good evening, you two. Pink, what did you make of the ending?",
+          "ja": "こんばんは、おふたりさん。ピンク、結末はどう思った？",
+          "notes": [
+            {
+              "phrase": "what did you make of",
+              "ja": "〜をどう思った？",
+              "note": "make of は「〜を（どう）受け止める・解釈する」。感想を聞く言い方。"
+            }
+          ],
+          "act": {
+            "cogito": {
+              "move": {
+                "to": 840,
+                "time": 2
+              }
+            },
+            "pink": {
+              "emote": "!",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Oh, um... It really makes you think.",
+          "ja": "えっ、えーっと……すごく考えさせられますね。",
+          "notes": [
+            {
+              "phrase": "um",
+              "ja": "えーっと",
+              "note": "言葉に詰まったときのつなぎ言葉。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "💦"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.5,
+            "focus": "pink"
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Does it? I was hoping you'd tell me. I gave up on page three.",
+          "ja": "そうなの？ あなたに教えてもらうつもりだったのよ。私、3ページ目で挫折したから。",
+          "notes": [
+            {
+              "phrase": "I was hoping you'd",
+              "ja": "〜してもらえたらと思っていた",
+              "note": "you'd は you would の短縮。控えめに期待を伝える言い方。"
+            },
+            {
+              "phrase": "gave up",
+              "ja": "あきらめた、挫折した",
+              "note": "give up の過去形。途中でやめること。"
+            }
+          ],
+          "act": {
+            "cogito": {
+              "motion": "idle-45",
+              "at": "mid"
+            },
+            "pink": {
+              "motion": "damage",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        },
+        {
+          "who": "cat",
+          "text": "I read it. Twice.",
+          "ja": "俺は読んだぞ。2回。",
+          "notes": [
+            {
+              "phrase": "read",
+              "ja": "読んだ",
+              "note": "過去形もつづりは read のまま。発音だけ「レッド」に変わる。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "!",
+              "at": "end"
+            },
+            "cogito": {
+              "emote": "!",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "at": "end",
+            "shake": 0.5
+          },
+          "read": "I red it. Twice."
+        },
+        {
+          "who": "pink",
+          "text": "Oh my gosh, you're a lifesaver! So, how does it end?",
+          "ja": "うそ、助かったー！ で、最後はどうなるの？",
+          "notes": [
+            {
+              "phrase": "you're a lifesaver",
+              "ja": "本当に助かる、命の恩人だ",
+              "note": "困っているときに助けてくれた人への、少し大げさなお礼。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "motion": "jump"
+            }
+          }
+        },
+        {
+          "who": "cat",
+          "text": "It really makes you think.",
+          "ja": "すごく考えさせられるぞ。",
+          "notes": [
+            {
+              "phrase": "It really makes you think",
+              "ja": "とても考えさせられる",
+              "note": "ピンクの作戦の台詞をそのまま返して、結末を教えない皮肉。"
+            }
+          ],
+          "act": {
+            "cat": {
+              "move": {
+                "to": -300,
+                "time": 2.4
+              },
+              "at": "end"
+            },
+            "pink": {
+              "motion": "damage",
+              "at": "end"
+            },
+            "cogito": {
+              "emote": "…",
+              "at": "end"
+            }
+          },
+          "camera": [
+            {
+              "at": "start",
+              "zoom": 1.5,
+              "focus": "cat"
+            },
+            {
+              "at": "end",
+              "zoom": 1,
+              "focus": "center"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
