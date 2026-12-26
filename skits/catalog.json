@@ -182,6 +182,13 @@
       "title": "Book Club",
       "level": "beginner",
       "path": "skits/2026-12-26-book-club.json"
+    },
+    {
+      "id": "2026-12-27-stargazing",
+      "date": "2026-12-27",
+      "title": "Stargazing",
+      "level": "intermediate",
+      "path": "skits/2026-12-27-stargazing.json"
     }
   ]
 }

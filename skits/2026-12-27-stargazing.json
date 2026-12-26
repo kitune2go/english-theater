@@ -1,0 +1,326 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-27-stargazing",
+  "date": "2026-12-27",
+  "title": "Stargazing",
+  "level": "intermediate",
+  "theme": "星空観察と見間違い",
+  "source": {
+    "title": "Nasa shares image of 'Christmas Tree' star cluster on holiday eve",
+    "link": "https://www.bbc.co.uk/news/articles/cr200g58l81yo?at_medium=RSS&at_campaign=rss",
+    "site": "BBC Science & Environment"
+  },
+  "cast": {
+    "cogito": {
+      "type": "character",
+      "character": "char.cogito-oneesan",
+      "name": "Cogito",
+      "voice": {
+        "lang": "en-GB",
+        "pitch": 1.0,
+        "kokoro": "bf_emma"
+      }
+    },
+    "cat": {
+      "type": "character",
+      "character": "char.black-cat",
+      "name": "Cat",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 0.85,
+        "kokoro": "am_puck"
+      }
+    },
+    "shigure": {
+      "type": "character",
+      "character": "char.dekotora-shigure",
+      "name": "Shigure",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 0.8,
+        "kokoro": "bm_george"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "main",
+      "background": "night",
+      "actors": {
+        "cogito": {
+          "x": 190,
+          "motion": "idle"
+        },
+        "cat": {
+          "x": 500,
+          "motion": "idle",
+          "flip": true
+        },
+        "shigure": {
+          "x": 1800,
+          "motion": "idle"
+        }
+      },
+      "lines": [
+        {
+          "who": "cogito",
+          "text": "Somewhere up there is a star cluster that looks just like a Christmas tree.",
+          "ja": "あの空のどこかに、クリスマスツリーそっくりの星団があるのよ。",
+          "notes": [
+            {
+              "phrase": "looks just like",
+              "ja": "〜にそっくりだ",
+              "note": "look like（〜のように見える）を just（まさに）で強めた形。"
+            },
+            {
+              "phrase": "star cluster",
+              "ja": "星団",
+              "note": "cluster は「かたまり、群れ」。星が集まっているもの。"
+            }
+          ],
+          "act": {
+            "cogito": {
+              "motion": "idle-45"
+            }
+          }
+        },
+        {
+          "who": "cat",
+          "text": "I can't see a thing. And I'm freezing.",
+          "ja": "何も見えない。それに、凍えそうだ。",
+          "notes": [
+            {
+              "phrase": "can't see a thing",
+              "ja": "何も見えない",
+              "note": "not ... a thing で「何ひとつ〜ない」。can't see anything より強い言い方。"
+            },
+            {
+              "phrase": "I'm freezing",
+              "ja": "すごく寒い",
+              "note": "freeze は「凍る」。会話では「凍えるほど寒い」の意味でよく使う。"
+            }
+          ],
+          "act": {
+            "cat": {
+              "emote": "…",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Be patient. Give your eyes time to get used to the dark.",
+          "ja": "あせらないで。目が暗さに慣れるまで待つの。",
+          "notes": [
+            {
+              "phrase": "get used to",
+              "ja": "〜に慣れる",
+              "note": "to の後ろは名詞か動名詞。used to ＋動詞の原形（昔は〜した）とは別の表現。"
+            }
+          ],
+          "act": {}
+        },
+        {
+          "who": "cogito",
+          "text": "Oh! Red, green, gold... There it is! It's absolutely stunning!",
+          "ja": "まあ！ 赤、緑、金色……あれだわ！ なんてきれいなの！",
+          "notes": [
+            {
+              "phrase": "There it is!",
+              "ja": "あった！",
+              "note": "探していたものを見つけたときの決まり文句。"
+            },
+            {
+              "phrase": "absolutely stunning",
+              "ja": "息をのむほど美しい",
+              "note": "stunning のような強い形容詞は、very でなく absolutely で強めるのが自然。"
+            }
+          ],
+          "act": {
+            "cogito": {
+              "emote": "!"
+            },
+            "cat": {
+              "face": "right",
+              "at": "mid"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.5,
+            "focus": "cogito"
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Seriously? It's getting bigger. And it's honking.",
+          "ja": "本気か？ どんどん大きくなってるぞ。しかも、クラクション鳴らしてる。",
+          "notes": [
+            {
+              "phrase": "It's getting bigger",
+              "ja": "だんだん大きくなっている",
+              "note": "be getting ＋比較級で「だんだん〜になる」。"
+            },
+            {
+              "phrase": "honk",
+              "ja": "クラクションを鳴らす",
+              "note": "車の警笛を鳴らすこと。もとはガチョウの鳴き声を表す語。"
+            }
+          ],
+          "act": {
+            "cat": {
+              "emote": "?"
+            },
+            "cogito": {
+              "emote": "…",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Do stars honk? Well, that depends.",
+          "ja": "星はクラクションを鳴らすかしら？ そうね、場合によるわ。",
+          "notes": [
+            {
+              "phrase": "that depends",
+              "ja": "場合による、一概に言えない",
+              "note": "はっきり答えられないときの定番。後ろに on ...（〜次第）を付けることもある。"
+            }
+          ],
+          "act": {
+            "cogito": {
+              "motion": "idle-45"
+            },
+            "cat": {
+              "emote": "💢",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "shigure",
+          "text": "Evening, folks! What are we looking at?",
+          "ja": "よう、おふたりさん！ 何を見てるんだい？",
+          "notes": [
+            {
+              "phrase": "Evening, folks!",
+              "ja": "こんばんは、みなさん",
+              "note": "Good evening の Good を省いた気さくなあいさつ。folks は「みなさん」。"
+            },
+            {
+              "phrase": "What are we looking at?",
+              "ja": "何を見てるんだい？",
+              "note": "we を使って、相手の輪に自分も加わる親しげな聞き方。"
+            }
+          ],
+          "act": {
+            "shigure": {
+              "move": {
+                "to": 900,
+                "time": 1.2
+              },
+              "motion": "drive",
+              "at": "start"
+            },
+            "cogito": {
+              "emote": "!",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "at": "mid",
+            "shake": 0.5
+          }
+        },
+        {
+          "who": "cat",
+          "text": "You.",
+          "ja": "おまえだよ。",
+          "notes": [
+            {
+              "phrase": "You.",
+              "ja": "おまえだ",
+              "note": "We're looking at you. を1語で済ませた返事。聞かれた部分だけ答えるのが会話では自然。"
+            }
+          ],
+          "act": {
+            "shigure": {
+              "emote": "?",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.2,
+            "focus": "cat"
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Ah. Well, let's make a wish all the same.",
+          "ja": "あら。まあ、それでもお願いごとはしましょうか。",
+          "notes": [
+            {
+              "phrase": "make a wish",
+              "ja": "願いごとをする",
+              "note": "流れ星や誕生日ケーキのろうそくなどに願うときの決まった言い方。"
+            },
+            {
+              "phrase": "all the same",
+              "ja": "それでもやはり",
+              "note": "「そうであっても」の意味。文末に付けることが多い。"
+            }
+          ],
+          "act": {
+            "cogito": {
+              "emote": "💦"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        },
+        {
+          "who": "cat",
+          "text": "I wish he'd turn off his lights.",
+          "ja": "あいつがライトを消してくれますように。",
+          "notes": [
+            {
+              "phrase": "I wish he'd",
+              "ja": "彼が〜してくれたらなあ",
+              "note": "he'd は he would。wish ＋人＋ would で、なかなかそうしてくれない相手への不満まじりの願い。"
+            },
+            {
+              "phrase": "turn off",
+              "ja": "（明かりなどを）消す",
+              "note": "反対は turn on（つける）。"
+            }
+          ],
+          "act": {
+            "shigure": {
+              "emote": "💦",
+              "at": "end"
+            },
+            "cogito": {
+              "emote": "♪",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.2,
+            "focus": "cat"
+          }
+        }
+      ]
+    }
+  ]
+}
