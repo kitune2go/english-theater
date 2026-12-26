@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-27",
+  "note": "寸劇のネタ帳。使うのは話題だけで、記事の文章は台本に使わない。1つ選んで台本の source に title・link・site を書く",
+  "items": [
+    {
+      "title": "German voice actors who fear being dubbed out of existence by AI",
+      "summary": "Hundreds of dubbing actors have for months objected to a contract that they fear could eventually see them replaced by AI.",
+      "link": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss",
+      "published": "Sat, 26 Dec 2026 00:15:05 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "Christmas Eve spacewalk disrupted by 'finicky' connector on International Space Station",
+      "summary": "Two astronauts floated outside for the urgent mission but could not disconnect one of four ammonia lines on the failing coolant pump.",
+      "link": "https://www.bbc.co.uk/news/articles/c6999rjzyrnlo?at_medium=RSS&at_campaign=rss",
+      "published": "Thu, 24 Dec 2026 20:54:43 GMT",
+      "source": "BBC Science & Environment"
+    },
+    {
+      "title": "Faith leaders warn AI personhood would harm society",
+      "summary": "Leaders across faiths and the political spectrum warn that giving artificial intelligence legal rights would harm society. \"Human identity and human destiny are at stake,\" they write in an open letter.",
+      "link": "https://www.npr.org/2026/12/25/nx-s1-6092077/faith-leaders-legal-personhood-ai-artificial-intelligence",
+      "published": "Fri, 25 Dec 2026 17:23:20 -0500",
+      "source": "NPR Technology"
+    },
+    {
+      "title": "The Army has been working on a quiet revolution in chow hall dining",
+      "summary": "Around this time of year, a lot of folks are focused on what's on the dinner table — including the Army, which has been working on a quiet revolution in chow hall dining.",
+      "link": "https://www.npr.org/2026/12/25/nx-s1-6090053/the-army-has-been-working-on-a-quiet-revolution-in-chow-hall-dining",
+      "published": "Fri, 25 Dec 2026 19:35:26 -0500",
+      "source": "NPR Food"
+    },
+    {
+      "title": "Inside one of Australia’s busiest pools: ‘We have 1.3 million people come through the door’",
+      "summary": "It may not have Olympic-length facilities but the Hurstville aquatic centre draws a huge crowd – and boasts ‘the Rolls-Royce of creches’ Get our weekend culture and lifestyle email It’s the first day of summer at one…",
+      "link": "https://www.theguardian.com/lifeandstyle/2026/dec/27/hurstville-aquatic-centre-sydney-pool",
+      "published": "Sat, 26 Dec 2026 19:00:31 GMT",
+      "source": "The Guardian Lifestyle"
+    },
+    {
+      "title": "If AI is so good, why is no one using it? | Eduardo Porter",
+      "summary": "Lack of trust in a technology devised by tech bros that exhibit contempt for their fellow humans remains a major issue for ordinary people Artificial intelligence’s capabilities are mind-boggling and improving at…",
+      "link": "https://www.theguardian.com/technology/2026/dec/26/artificial-intelligence-economy",
+      "published": "Sat, 26 Dec 2026 13:00:23 GMT",
+      "source": "The Guardian Technology"
+    },
+    {
+      "title": "Tech Life",
+      "summary": "A music streaming platform is banning fully AI-generated content.",
+      "link": "https://www.bbc.co.uk/sounds/play/w3ct8jz0?at_medium=RSS&at_campaign=rss",
+      "published": "Tue, 15 Dec 2026 21:00:00 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "Nasa shares image of 'Christmas Tree' star cluster on holiday eve",
+      "summary": "The stars, resembling coloured, twinkling ornaments, were detected shining through a gas and dust cloud by the Chandra Observatory.",
+      "link": "https://www.bbc.co.uk/news/articles/cr200g58l81yo?at_medium=RSS&at_campaign=rss",
+      "published": "Thu, 24 Dec 2026 14:22:48 GMT",
+      "source": "BBC Science & Environment"
+    }
+  ],
+  "failures": []
+}
