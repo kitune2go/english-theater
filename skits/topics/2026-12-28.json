@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-28",
+  "note": "寸劇のネタ帳。使うのは話題だけで、記事の文章は台本に使わない。1つ選んで台本の source に title・link・site を書く",
+  "items": [
+    {
+      "title": "Tech Life",
+      "summary": "How the Nvidia story could impact women in tech. Plus Reddit’s COO on AI and anonymity.",
+      "link": "https://www.bbc.co.uk/sounds/play/w3ct8jyy?at_medium=RSS&at_campaign=rss",
+      "published": "Tue, 01 Dec 2026 20:30:00 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "El Niño-linked heatwave in Bolivia kills 13, president says",
+      "summary": "President Rodrigo Paz says he's \"deeply saddened\" by the deaths, as temperatures reached 40C.",
+      "link": "https://www.bbc.co.uk/news/articles/c3y0085rxvlko?at_medium=RSS&at_campaign=rss",
+      "published": "Sun, 27 Dec 2026 13:34:38 GMT",
+      "source": "BBC Science & Environment"
+    },
+    {
+      "title": "The president is now in charge of picking the head of the Copyright Office",
+      "summary": "Some copyright insiders worry that the change might politicize the usually even-handed office, during a time when there are a number of legal questions and cases involving copyright and AI.",
+      "link": "https://www.npr.org/2026/12/27/nx-s1-6082775/the-president-is-now-in-charge-of-picking-the-head-of-the-copyright-office",
+      "published": "Sun, 27 Dec 2026 05:00:00 -0500",
+      "source": "NPR Technology"
+    },
+    {
+      "title": "New Mexico's spicy take on holiday cookies",
+      "summary": "Only New Mexico could have a state cookie dusted with chile powder. It adds savory spice to a sweet that's especially popular during Christmas season.",
+      "link": "https://www.npr.org/2026/12/26/nx-s1-6090608/new-mexicos-spicy-take-on-holiday-cookies",
+      "published": "Sat, 26 Dec 2026 17:21:32 -0500",
+      "source": "NPR Food"
+    },
+    {
+      "title": "10 unexpected items you can use your FSA funds on before they disappear in January",
+      "summary": "Compression socks, red-light therapy masks and high-end skincare products can all be eligible for FSA funds Sign up for the Filter US newsletter, your weekly guide to buying fewer, better things It’s almost 2027,…",
+      "link": "https://www.theguardian.com/thefilter-us/2026/dec/27/fsa-flexible-spending-account",
+      "published": "Sun, 27 Dec 2026 15:15:53 GMT",
+      "source": "The Guardian Lifestyle"
+    },
+    {
+      "title": "Western public opinion towards AI defined by distrust, survey finds",
+      "summary": "Transatlantic poll reveals high demand for regulation amid pessimistic attitude towards the technology Western Europeans and Americans are overwhelmingly sceptical of artificial intelligence, deeply distrustful of…",
+      "link": "https://www.theguardian.com/technology/2026/dec/26/western-public-opinion-towards-ai-defined-by-distrust-survey-finds",
+      "published": "Sat, 26 Dec 2026 08:08:11 GMT",
+      "source": "The Guardian Technology"
+    },
+    {
+      "title": "Tech Now",
+      "summary": "Tech Now. Laura Cress explores how Grand Theft Auto became a global gaming phenomenon.",
+      "link": "https://www.bbc.co.uk/iplayer/episode/m00362r5?at_medium=RSS&at_campaign=rss",
+      "published": "Sat, 19 Dec 2026 01:00:00 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "Can putting away digital screens make for a happier life?",
+      "summary": "Many UK adults spend more than four hours online a day - should we do something else with that time?",
+      "link": "https://www.bbc.co.uk/news/articles/cvlyjy0g99jxo?at_medium=RSS&at_campaign=rss",
+      "published": "Sun, 27 Dec 2026 06:38:24 GMT",
+      "source": "BBC Science & Environment"
+    }
+  ],
+  "failures": []
+}
