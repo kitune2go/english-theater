@@ -1,0 +1,355 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-28-a-real-kick",
+  "date": "2026-12-28",
+  "title": "A Real Kick",
+  "level": "intermediate",
+  "theme": "辛いクッキーと強がり",
+  "source": {
+    "title": "New Mexico's spicy take on holiday cookies",
+    "link": "https://www.npr.org/2026/12/26/nx-s1-6090608/new-mexicos-spicy-take-on-holiday-cookies",
+    "site": "NPR Food"
+  },
+  "cast": {
+    "pink": {
+      "type": "character",
+      "character": "char.pink-girl",
+      "name": "Pink",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.15,
+        "kokoro": "af_heart"
+      }
+    },
+    "penguin": {
+      "type": "character",
+      "character": "char.penguin-3d",
+      "name": "Penguin",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.05,
+        "kokoro": "am_michael"
+      }
+    },
+    "shigure": {
+      "type": "character",
+      "character": "char.dekotora-shigure",
+      "name": "Shigure",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 0.8,
+        "kokoro": "bm_george"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "main",
+      "background": "day",
+      "actors": {
+        "pink": {
+          "x": 150,
+          "motion": "idle"
+        },
+        "penguin": {
+          "x": 460,
+          "motion": "idle"
+        },
+        "shigure": {
+          "x": 1800,
+          "motion": "idle"
+        }
+      },
+      "lines": [
+        {
+          "who": "shigure",
+          "text": "Special delivery! Cookies, all the way from New Mexico!",
+          "ja": "特別便だ！ はるばるニューメキシコからクッキーのお届けだぜ！",
+          "notes": [
+            {
+              "phrase": "Special delivery!",
+              "ja": "特別便だ！、お届け物だよ",
+              "note": "もとは「速達」。物を渡すときに、おどけて言う決まり文句にもなる。"
+            },
+            {
+              "phrase": "all the way from",
+              "ja": "はるばる〜から",
+              "note": "all the way で「遠い道のりをずっと」。距離の長さを強調する。"
+            }
+          ],
+          "act": {
+            "shigure": {
+              "move": {
+                "to": 1060,
+                "time": 1.4
+              },
+              "motion": "drive"
+            },
+            "pink": {
+              "emote": "!",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Oh my gosh, cookies! Wait, what's the red stuff on top?",
+          "ja": "うそ、クッキー！ あれ、上にかかってる赤いのは何？",
+          "notes": [
+            {
+              "phrase": "stuff",
+              "ja": "もの、やつ",
+              "note": "名前がわからない物や、まとめて指したい物に使う。数えられない名詞なので a は付けない。"
+            }
+          ],
+          "act": {
+            "pink": [
+              {
+                "motion": "jump"
+              },
+              {
+                "emote": "?",
+                "at": "end"
+              }
+            ]
+          }
+        },
+        {
+          "who": "shigure",
+          "text": "Chile powder. Easy does it, folks. They've got a real kick.",
+          "ja": "唐辛子の粉さ。あわてるなよ、おふたりさん。ガツンとくるからな。",
+          "notes": [
+            {
+              "phrase": "Easy does it",
+              "ja": "あわてずに、そっとね",
+              "note": "「ゆっくり慎重にやれ」という決まり文句。"
+            },
+            {
+              "phrase": "have got a kick",
+              "ja": "ピリッとくる、刺激が強い",
+              "note": "kick は「蹴り」から転じて、辛さやお酒の強い刺激のこと。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "emote": "!",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.3,
+            "focus": "shigure"
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "Spicy cookies? Piece of cake! I'm pretty sure I can handle it.",
+          "ja": "辛いクッキー？ 楽勝だよ！ ぼくならたぶん平気だと思うな。",
+          "notes": [
+            {
+              "phrase": "Piece of cake!",
+              "ja": "楽勝だよ",
+              "note": "「ケーキ一切れ（を食べるくらい簡単）」という意味。クッキーの話でケーキと言うのもおかしい。"
+            },
+            {
+              "phrase": "handle",
+              "ja": "うまく対処する、耐える",
+              "note": "I can handle it. で「自分なら大丈夫」。辛さや仕事など幅広く使う。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "jump"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Are you sure? You put ice cubes in your soup.",
+          "ja": "ほんとに？ スープに氷を入れる人だよね。",
+          "notes": [
+            {
+              "phrase": "You put ... in your soup",
+              "ja": "スープに〜を入れるよね",
+              "note": "この put は現在形で、いつもの習慣を表す。過去形も同じ put。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "face": "right"
+            },
+            "penguin": {
+              "emote": "…",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "See? It's kind of sweet. Kind of nice. Kind of... oh. Oh no.",
+          "ja": "ほらね？ ちょっと甘くて、ちょっとおいしくて、ちょっと……あ。まずい。",
+          "notes": [
+            {
+              "phrase": "See?",
+              "ja": "ほらね？",
+              "note": "自分の言ったとおりだと示すひとこと。"
+            },
+            {
+              "phrase": "kind of",
+              "ja": "ちょっと、なんとなく",
+              "note": "断定をやわらげる言い方。くだけた発音では kinda になる。"
+            }
+          ],
+          "act": {
+            "penguin": [
+              {
+                "motion": "idle-front"
+              },
+              {
+                "motion": "damage",
+                "at": "end"
+              }
+            ]
+          },
+          "camera": [
+            {
+              "at": "start",
+              "zoom": 1.6,
+              "focus": "penguin"
+            },
+            {
+              "at": "end",
+              "shake": 0.6
+            }
+          ]
+        },
+        {
+          "who": "pink",
+          "text": "Penguin, you're sweating! Are you okay?",
+          "ja": "ペンギン、汗だくだよ！ 大丈夫？",
+          "notes": [
+            {
+              "phrase": "you're sweating",
+              "ja": "汗をかいている",
+              "note": "sweat の発音は「スウェット」。sweet（スウィート）と間違えやすい。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "emote": "💦",
+              "at": "mid"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "I'm fine. It just... feels warm to me.",
+          "ja": "平気だよ。ただ……ちょっと、あったかいかな。",
+          "notes": [
+            {
+              "phrase": "feels warm to me",
+              "ja": "ぼくにはあたたかく感じる",
+              "note": "寒い所で強がるときの口ぐせ。今回は本当に熱いのに、控えめに言っている。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "flap-front",
+              "loop": true,
+              "keep": true
+            }
+          }
+        },
+        {
+          "who": "shigure",
+          "text": "Hang in there, buddy! Hop in! Where to?",
+          "ja": "しっかりしろ、相棒！ 乗りな！ どこまで行く？",
+          "notes": [
+            {
+              "phrase": "Hang in there",
+              "ja": "がんばれ、持ちこたえろ",
+              "note": "つらい状況の人をはげます定番の言い方。"
+            },
+            {
+              "phrase": "Where to?",
+              "ja": "どちらまで？",
+              "note": "Where do you want to go to? を縮めた形。タクシーの運転手などがよく使う。"
+            }
+          ],
+          "act": {
+            "shigure": {
+              "emote": "!"
+            }
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "The South Pole. And step on it!",
+          "ja": "南極まで。飛ばして！",
+          "notes": [
+            {
+              "phrase": "the South Pole",
+              "ja": "南極（点）",
+              "note": "pole は「極」。北極（点）は the North Pole。"
+            },
+            {
+              "phrase": "step on it",
+              "ja": "急いで、飛ばして",
+              "note": "it はアクセルのこと。運転手に急いでほしいときの決まり文句。"
+            }
+          ],
+          "act": {
+            "penguin": [
+              {
+                "motion": "flap"
+              },
+              {
+                "move": {
+                  "to": 1480,
+                  "time": 1.6
+                },
+                "at": "end"
+              }
+            ],
+            "shigure": {
+              "move": {
+                "to": 1480,
+                "time": 1.4
+              },
+              "motion": "drive",
+              "at": "end"
+            },
+            "pink": {
+              "emote": "…",
+              "at": "end"
+            }
+          },
+          "camera": [
+            {
+              "at": "start",
+              "zoom": 1.5,
+              "focus": "penguin"
+            },
+            {
+              "at": "end",
+              "zoom": 1,
+              "focus": "center"
+            }
+          ],
+          "after": 2.2
+        }
+      ]
+    }
+  ]
+}

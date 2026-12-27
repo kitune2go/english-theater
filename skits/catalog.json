@@ -189,6 +189,13 @@
       "title": "Stargazing",
       "level": "intermediate",
       "path": "skits/2026-12-27-stargazing.json"
+    },
+    {
+      "id": "2026-12-28-a-real-kick",
+      "date": "2026-12-28",
+      "title": "A Real Kick",
+      "level": "intermediate",
+      "path": "skits/2026-12-28-a-real-kick.json"
     }
   ]
 }
