@@ -1,0 +1,350 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-29-one-of-a-kind",
+  "date": "2026-12-29",
+  "title": "One of a Kind",
+  "level": "intermediate",
+  "theme": "もらい物の使い回し",
+  "source": {
+    "title": "Return, regift, resale: what to do with presents you don’t want",
+    "link": "https://www.theguardian.com/australia-news/2026/dec/29/return-regift-resale-what-to-do-with-presents-you-dont-want",
+    "site": "The Guardian Lifestyle"
+  },
+  "cast": {
+    "penguin": {
+      "type": "character",
+      "character": "char.penguin-3d",
+      "name": "Penguin",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.05,
+        "kokoro": "am_michael"
+      }
+    },
+    "cat": {
+      "type": "character",
+      "character": "char.black-cat",
+      "name": "Cat",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 0.85,
+        "kokoro": "am_puck"
+      }
+    },
+    "cogito": {
+      "type": "character",
+      "character": "char.cogito-oneesan",
+      "name": "Cogito",
+      "voice": {
+        "lang": "en-GB",
+        "pitch": 1.0,
+        "kokoro": "bf_emma"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "main",
+      "background": "street",
+      "actors": {
+        "penguin": {
+          "x": -250,
+          "motion": "idle"
+        },
+        "cat": {
+          "x": 590,
+          "motion": "idle",
+          "flip": true
+        },
+        "cogito": {
+          "x": 1400,
+          "motion": "idle"
+        }
+      },
+      "lines": [
+        {
+          "who": "penguin",
+          "text": "Hey, Cat! I got you a little something.",
+          "ja": "やあ、キャット！ ちょっとしたプレゼントがあるんだ。",
+          "notes": [
+            {
+              "phrase": "a little something",
+              "ja": "ちょっとした物、ささやかな贈り物",
+              "note": "プレゼントを渡すときの控えめな言い方。I got you ... は「きみに〜を買ってきた・用意した」。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "move": {
+                "to": 300,
+                "time": 1.8
+              }
+            },
+            "cat": {
+              "emote": "?",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "cat",
+          "text": "A scarf. Did you pick this out yourself?",
+          "ja": "マフラーか。これ、自分で選んだのか？",
+          "notes": [
+            {
+              "phrase": "pick out",
+              "ja": "選び出す",
+              "note": "たくさんの中から選ぶこと。this のような代名詞は pick this out と間にはさむ。"
+            },
+            {
+              "phrase": "yourself",
+              "ja": "自分で",
+              "note": "「ほかの人でなく、あなた自身が」と強調する使い方。"
+            }
+          ],
+          "act": {}
+        },
+        {
+          "who": "penguin",
+          "text": "Of course! I'm pretty sure it's one of a kind.",
+          "ja": "もちろん！ たぶん、世界にひとつだけのマフラーだよ。",
+          "notes": [
+            {
+              "phrase": "one of a kind",
+              "ja": "ほかにない、唯一の",
+              "note": "同じ物が2つとないこと。人をほめるときにも使う。"
+            },
+            {
+              "phrase": "pretty sure",
+              "ja": "たぶん間違いない",
+              "note": "pretty は「かなり」。100%の断言は避けた言い方。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "jump"
+            }
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Seriously? The tag says, \"To Penguin, from Cogito.\"",
+          "ja": "本気か？ 札に「ペンギンへ、コギトより」って書いてあるぞ。",
+          "notes": [
+            {
+              "phrase": "The tag says",
+              "ja": "札に〜と書いてある",
+              "note": "札や看板、手紙などに「〜と書いてある」と言うとき、英語では say を使う。"
+            }
+          ],
+          "act": {
+            "penguin": [
+              {
+                "emote": "!",
+                "at": "end"
+              },
+              {
+                "motion": "damage",
+                "at": "end"
+              }
+            ]
+          },
+          "camera": [
+            {
+              "at": "start",
+              "zoom": 1.5,
+              "focus": "cat"
+            },
+            {
+              "at": "end",
+              "shake": 0.4
+            }
+          ]
+        },
+        {
+          "who": "penguin",
+          "text": "Okay, you got me. It's a regift. Scarves feel kind of warm to me.",
+          "ja": "うっ、ばれたか。もらい物なんだ。マフラーって、ぼくにはちょっと暑くてさ。",
+          "notes": [
+            {
+              "phrase": "you got me",
+              "ja": "ばれたか、まいった",
+              "note": "うそや冗談を見抜かれたときの決まり文句。"
+            },
+            {
+              "phrase": "regift",
+              "ja": "もらい物を別の人に贈ること",
+              "note": "re-（再び）＋ gift。名詞にも動詞にもなる。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "flap-front",
+              "loop": true
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Good morning! Oh. That scarf looks rather familiar.",
+          "ja": "おはよう！ あら。そのマフラー、どこかで見たような気がするわ。",
+          "notes": [
+            {
+              "phrase": "look familiar",
+              "ja": "見覚えがある",
+              "note": "familiar は「なじみのある」。前に見た気がするときに使う。"
+            },
+            {
+              "phrase": "rather",
+              "ja": "なかなか、どうも",
+              "note": "イギリス英語でよく使う、控えめに程度を表す語。"
+            }
+          ],
+          "act": {
+            "cogito": {
+              "move": {
+                "to": 880,
+                "time": 2
+              }
+            },
+            "cat": {
+              "face": "right",
+              "at": "mid"
+            },
+            "penguin": [
+              {
+                "emote": "💦",
+                "at": "mid"
+              },
+              {
+                "face": "left",
+                "at": "end"
+              }
+            ]
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "It's all right, Penguin. To tell you the truth, it was a present to me, too.",
+          "ja": "いいのよ、ペンギン。実を言うと、私もいただいた物なの。",
+          "notes": [
+            {
+              "phrase": "to tell you the truth",
+              "ja": "実を言うと",
+              "note": "言いにくいことを打ち明ける前の前置き。to be honest も近い意味。"
+            }
+          ],
+          "act": {
+            "penguin": [
+              {
+                "face": "right",
+                "at": "mid"
+              },
+              {
+                "emote": "!",
+                "at": "end"
+              }
+            ]
+          }
+        },
+        {
+          "who": "cat",
+          "text": "I know. I gave it to you.",
+          "ja": "知ってる。あげたのはおれだ。",
+          "notes": [
+            {
+              "phrase": "I gave it to you",
+              "ja": "それをきみにあげた",
+              "note": "it のような代名詞を渡すときは give it to 人 の語順が基本。give you it はあまり言わない。"
+            }
+          ],
+          "act": {
+            "cogito": {
+              "emote": "💦",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.4,
+            "focus": "cat"
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Oh dear. And you'd chosen it specially for me, hadn't you?",
+          "ja": "まあ、どうしましょう。私のために、わざわざ選んでくれたのよね？",
+          "notes": [
+            {
+              "phrase": "Oh dear.",
+              "ja": "あらまあ、困ったわ",
+              "note": "困ったときや申し訳ないときに言う、やわらかい驚きの言葉。イギリス英語でよく聞く。"
+            },
+            {
+              "phrase": "hadn't you?",
+              "ja": "〜だったのよね？",
+              "note": "付加疑問。you'd chosen は you had chosen の短縮なので、had を受けて hadn't you? となる。"
+            }
+          ],
+          "act": {
+            "cat": {
+              "emote": "…",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Not exactly. Pink gave it to me.",
+          "ja": "いや、そういうわけでも。おれもピンクにもらった。",
+          "notes": [
+            {
+              "phrase": "Not exactly.",
+              "ja": "そういうわけでもない",
+              "note": "「厳密には違う」とやんわり否定する返事。気まずいことをぼかすときにも便利。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "flap",
+              "loop": true,
+              "keep": true,
+              "at": "end"
+            },
+            "cogito": {
+              "emote": "…",
+              "at": "end"
+            },
+            "cat": {
+              "emote": "💦",
+              "at": "end"
+            }
+          },
+          "camera": [
+            {
+              "at": "start",
+              "zoom": 1.5,
+              "focus": "cat"
+            },
+            {
+              "at": "end",
+              "zoom": 1,
+              "focus": "center"
+            }
+          ],
+          "after": 2.2
+        }
+      ]
+    }
+  ]
+}

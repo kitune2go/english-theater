@@ -196,6 +196,13 @@
       "title": "A Real Kick",
       "level": "intermediate",
       "path": "skits/2026-12-28-a-real-kick.json"
+    },
+    {
+      "id": "2026-12-29-one-of-a-kind",
+      "date": "2026-12-29",
+      "title": "One of a Kind",
+      "level": "intermediate",
+      "path": "skits/2026-12-29-one-of-a-kind.json"
     }
   ]
 }
