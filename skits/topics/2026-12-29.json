@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-29",
+  "note": "寸劇のネタ帳。使うのは話題だけで、記事の文章は台本に使わない。1つ選んで台本の source に title・link・site を書く",
+  "items": [
+    {
+      "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+      "summary": "The firm is under scrutiny over alleged chip smuggling and an ex-executive's affair with Jensen Huang.",
+      "link": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss",
+      "published": "Mon, 28 Dec 2026 03:37:58 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "'Fireball' meteor shower to end the year and start 2027",
+      "summary": "The Quadrantid meteor shower is active until 12 January 2027 with peak viewing expected between 3 and 4 January.",
+      "link": "https://www.bbc.co.uk/weather/articles/cmewvj7g5k0xo?at_medium=RSS&at_campaign=rss",
+      "published": "Mon, 28 Dec 2026 14:16:14 GMT",
+      "source": "BBC Science & Environment"
+    },
+    {
+      "title": "AI agents planned their 'wedding' — can we call them conscious?",
+      "summary": "NPR's Scott Detrow talks with Catholic University of America moral theology professor Charles C. Camosy about the questions resurfacing about whether AI agents are, or ever could be, conscious beings.",
+      "link": "https://www.npr.org/2026/12/23/nx-s1-6087844/ai-agents-planned-their-wedding-can-we-call-them-conscious",
+      "published": "Wed, 23 Dec 2026 18:12:34 -0500",
+      "source": "NPR Technology"
+    },
+    {
+      "title": "Regional food dining serves up local history",
+      "summary": "Restaurants offering regional dining are digging into local history to serve up meals with hyper-local roots. One restaurant in Philadelphia offers dishes highlighting Pennsylvania Dutch traditions.",
+      "link": "https://www.npr.org/2026/12/27/nx-s1-6087996-e1/regional-food-dining-serves-up-local-history",
+      "published": "Sun, 27 Dec 2026 17:01:24 -0500",
+      "source": "NPR Food"
+    },
+    {
+      "title": "Return, regift, resale: what to do with presents you don’t want",
+      "summary": "While getting a refund for unwanted gifts may not always be possible; there are plenty of other options for you, or someone else, to get some value back Have you been given a Christmas present you have no intention…",
+      "link": "https://www.theguardian.com/australia-news/2026/dec/29/return-regift-resale-what-to-do-with-presents-you-dont-want",
+      "published": "Mon, 28 Dec 2026 14:00:22 GMT",
+      "source": "The Guardian Lifestyle"
+    },
+    {
+      "title": "MacBook Neo and Oura Ring 5: standout gadgets of 2026, as tested by our consumer tech editor",
+      "summary": "We round up the big developments of the year, from better laptops and mobiles to batteries that users can replace themselves It has been an interesting year for consumer electronics. Almost everything got more…",
+      "link": "https://www.theguardian.com/technology/2026/dec/27/best-gadgets-2026-apple-macbook-neo-oura-ring-5",
+      "published": "Sun, 27 Dec 2026 07:00:45 GMT",
+      "source": "The Guardian Technology"
+    },
+    {
+      "title": "Indian courts have more than 50 million pending cases - can AI help?",
+      "summary": "Adalat AI, Nyaay AI: Can AI help unclog India's courts and deliver quicker justice?",
+      "link": "https://www.bbc.co.uk/news/articles/cj93rx4wy4dro?at_medium=RSS&at_campaign=rss",
+      "published": "Mon, 28 Dec 2026 00:20:31 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "New Manx scheme could pay landowners to help nature",
+      "summary": "Proposed rules would allow restoration projects to generate carbon credits that could be sold to businesses.",
+      "link": "https://www.bbc.co.uk/news/articles/cq62p2ryk2pko?at_medium=RSS&at_campaign=rss",
+      "published": "Sun, 27 Dec 2026 07:17:44 GMT",
+      "source": "BBC Science & Environment"
+    }
+  ],
+  "failures": []
+}
