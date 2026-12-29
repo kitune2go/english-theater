@@ -1,0 +1,322 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-30-no-time-for-dishes",
+  "date": "2026-12-30",
+  "title": "No Time for Dishes",
+  "level": "intermediate",
+  "theme": "テレビの故障と皿洗い",
+  "source": {
+    "title": "Millions of UK televisions may stop working in 2038 owing to Y2K-style bug",
+    "link": "https://www.theguardian.com/technology/2026/dec/29/millions-of-uk-televisions-may-stop-working-in-2038-owing-to-y2k-style-bug",
+    "site": "The Guardian Technology"
+  },
+  "cast": {
+    "pink": {
+      "type": "character",
+      "character": "char.pink-girl",
+      "name": "Pink",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.15,
+        "kokoro": "af_heart"
+      }
+    },
+    "cat": {
+      "type": "character",
+      "character": "char.black-cat",
+      "name": "Cat",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 0.85,
+        "kokoro": "am_puck"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "main",
+      "background": "room",
+      "actors": {
+        "pink": {
+          "x": -250,
+          "motion": "idle"
+        },
+        "cat": {
+          "x": 800,
+          "motion": "idle",
+          "flip": true
+        }
+      },
+      "lines": [
+        {
+          "who": "pink",
+          "text": "Oh my gosh, Cat! Our TV might stop working!",
+          "ja": "大変だよ、キャット！ うちのテレビ、映らなくなるかも！",
+          "notes": [
+            {
+              "phrase": "stop working",
+              "ja": "動かなくなる、壊れる",
+              "note": "機械の work は「きちんと動く」。stop -ing で「〜しなくなる」。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "move": {
+                "to": 360,
+                "time": 1.8
+              },
+              "motion": "run"
+            },
+            "cat": {
+              "emote": "?",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Calm down. When?",
+          "ja": "落ち着け。いつの話だ？",
+          "notes": [
+            {
+              "phrase": "Calm down.",
+              "ja": "落ち着け",
+              "note": "あわてている人にかける言葉。言い方によってはきつく聞こえるので、親しい相手向き。"
+            }
+          ],
+          "act": {}
+        },
+        {
+          "who": "pink",
+          "text": "In 2038! There's a bug in millions of TVs!",
+          "ja": "2038年！ 何百万台ものテレビにバグがあるんだって！",
+          "notes": [
+            {
+              "phrase": "bug",
+              "ja": "（プログラムの）不具合",
+              "note": "もとは「虫」。コンピューターの誤りのことも bug と言う。"
+            },
+            {
+              "phrase": "millions of",
+              "ja": "何百万もの、非常に多くの",
+              "note": "ばくぜんと多い数を言うときは、複数形の millions に of を付ける。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "motion": "jump"
+            },
+            "cat": {
+              "emote": "…",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Seriously? That's over a decade away. Go do the dishes.",
+          "ja": "本気か？ 10年以上も先だぞ。皿を洗ってこい。",
+          "notes": [
+            {
+              "phrase": "a decade away",
+              "ja": "10年先",
+              "note": "decade は「10年間」。「期間＋away」で、今からどれだけ先かを表す。"
+            },
+            {
+              "phrase": "go do the dishes",
+              "ja": "皿を洗ってこい",
+              "note": "「go＋動詞の原形」は go and do を縮めた口語。do the dishes は「皿洗いをする」。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "💦",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.4,
+            "focus": "cat"
+          }
+        },
+        {
+          "who": "pink",
+          "text": "There's no time! I've got so many shows to catch up on!",
+          "ja": "そんな時間ないよ！ 見てない番組がたまってるんだから！",
+          "notes": [
+            {
+              "phrase": "catch up on",
+              "ja": "（たまっていた分を）取り戻す",
+              "note": "見逃した番組、遅れた仕事、睡眠不足などを後からまとめてこなすこと。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "move": {
+                "to": 560,
+                "time": 0.9
+              },
+              "motion": "run"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        },
+        {
+          "who": "cat",
+          "text": "You always doze off during the opening credits.",
+          "ja": "いつもオープニングの間に寝落ちするくせに。",
+          "notes": [
+            {
+              "phrase": "doze off",
+              "ja": "うとうとする、寝落ちする",
+              "note": "眠るつもりがないのに、つい眠ってしまうこと。"
+            },
+            {
+              "phrase": "opening credits",
+              "ja": "冒頭の出演者・スタッフ紹介",
+              "note": "番組や映画の始めに出る名前の表示。最後に出るのは closing credits。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "💢",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Wait, the screen just went black! It's happening already!",
+          "ja": "待って、画面が真っ暗になった！ もう始まっちゃった！",
+          "notes": [
+            {
+              "phrase": "went black",
+              "ja": "真っ暗になった",
+              "note": "「go＋形容詞」で「〜の状態になる」。go bad（腐る）、go wrong（うまくいかなくなる）も同じ形。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "motion": "damage",
+              "at": "mid"
+            },
+            "cat": {
+              "emote": "!",
+              "at": "mid"
+            }
+          },
+          "camera": {
+            "at": "mid",
+            "shake": 0.6
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Pink, you're standing on the remote.",
+          "ja": "ピンク、リモコンを踏んでるぞ。",
+          "notes": [
+            {
+              "phrase": "remote",
+              "ja": "リモコン",
+              "note": "remote control の略。「リモコン」は和製の略語なので、英語では通じない。"
+            }
+          ],
+          "act": {
+            "pink": [
+              {
+                "emote": "!",
+                "at": "end"
+              },
+              {
+                "move": {
+                  "to": 360,
+                  "time": 0.9
+                },
+                "at": "end"
+              }
+            ]
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.4,
+            "focus": "cat"
+          },
+          "after": 1.4
+        },
+        {
+          "who": "pink",
+          "text": "Phew! Okay, I'll do the dishes when the TV stops working.",
+          "ja": "ふう、よかった！ じゃあ、お皿はテレビが映らなくなったら洗うね。",
+          "notes": [
+            {
+              "phrase": "Phew!",
+              "ja": "ふう、よかった",
+              "note": "ほっとしたときに出る声。「フュー」のように息を吐いて言う。"
+            },
+            {
+              "phrase": "when the TV stops working",
+              "ja": "テレビが映らなくなったら",
+              "note": "未来のことでも、時を表す when の後ろは will を使わず現在形にする。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "♪",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Great. Then let me stand on the remote.",
+          "ja": "よし。じゃあ、おれにもリモコンを踏ませろ。",
+          "notes": [
+            {
+              "phrase": "let me",
+              "ja": "私に〜させて",
+              "note": "「let＋人＋動詞の原形」で「（人）に〜させてやる」。自分から何かを申し出るときの定番。"
+            }
+          ],
+          "act": {
+            "cat": {
+              "move": {
+                "to": 560,
+                "time": 1.2
+              },
+              "at": "end"
+            },
+            "pink": [
+              {
+                "emote": "!",
+                "at": "end"
+              }
+            ]
+          },
+          "camera": [
+            {
+              "at": "start",
+              "zoom": 1.5,
+              "focus": "cat"
+            },
+            {
+              "at": "end",
+              "zoom": 1,
+              "focus": "center"
+            }
+          ],
+          "after": 2.4
+        }
+      ]
+    }
+  ]
+}

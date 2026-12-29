@@ -203,6 +203,13 @@
       "title": "One of a Kind",
       "level": "intermediate",
       "path": "skits/2026-12-29-one-of-a-kind.json"
+    },
+    {
+      "id": "2026-12-30-no-time-for-dishes",
+      "date": "2026-12-30",
+      "title": "No Time for Dishes",
+      "level": "intermediate",
+      "path": "skits/2026-12-30-no-time-for-dishes.json"
     }
   ]
 }
