@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-30",
+  "note": "寸劇のネタ帳。使うのは話題だけで、記事の文章は台本に使わない。1つ選んで台本の source に title・link・site を書く",
+  "items": [
+    {
+      "title": "VR glasses, new Xbox and 116-inch TVs - five gadgets to look out for in 2027",
+      "summary": "Your guide to five gadgets set to launch next year, alongside some major expected announcements, and why they might be the next big thing.",
+      "link": "https://www.bbc.co.uk/news/articles/cm8e00xw37lno?at_medium=RSS&at_campaign=rss",
+      "published": "Tue, 29 Dec 2026 01:44:59 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "Flooding and power outages as storms hit US coasts",
+      "summary": "Powerful storms pelt the US coasts, toppling trees and power lines, bringing torrential rain and disrupting travel.",
+      "link": "https://www.bbc.co.uk/news/videos/c3kgg1ygyq09o?at_medium=RSS&at_campaign=rss",
+      "published": "Tue, 29 Dec 2026 18:15:14 GMT",
+      "source": "BBC Science & Environment"
+    },
+    {
+      "title": "As AI songs get better, it's harder to tell what's real and what's not",
+      "summary": "Can you tell the difference between a song made by humans and one made by AI? It's getting harder and harder.",
+      "link": "https://www.npr.org/2026/12/22/nx-s1-6085701/as-ai-songs-get-better-its-harder-to-tell-whats-real-and-whats-not",
+      "published": "Tue, 22 Dec 2026 18:18:24 -0500",
+      "source": "NPR Technology"
+    },
+    {
+      "title": "Who can take credit for baklava? It's a sticky question",
+      "summary": "UNESCO recently declared baklava to be part of humanity's intangible cultural heritage. But its nomination from Turkey and Azerbaijan has ruffled some culinary feathers.",
+      "link": "https://www.npr.org/2026/12/21/nx-s1-6062484/baklava",
+      "published": "Wed, 23 Dec 2026 18:04:07 -0500",
+      "source": "NPR Food"
+    },
+    {
+      "title": "Make laundry day less annoying with a few of our favorite upgrades, now on sale",
+      "summary": "A finely scented detergent, organic stain remover and high-end steamer are on sale to help your laundry game for less Sign up for the Filter US newsletter, your weekly guide to buying fewer, better things Welcome to…",
+      "link": "https://www.theguardian.com/thefilter-us/2026/dec/29/laundry-upgrades-sale-deal-dedcool",
+      "published": "Tue, 29 Dec 2026 18:13:58 GMT",
+      "source": "The Guardian Lifestyle"
+    },
+    {
+      "title": "Millions of UK televisions may stop working in 2038 owing to Y2K-style bug",
+      "summary": "Issue will affect devices that rely on DTT services such as Freeview, still popular in areas with slow broadband Millions of televisions could stop working in 2038 because of two Y2K-style bugs in them. The devices…",
+      "link": "https://www.theguardian.com/technology/2026/dec/29/millions-of-uk-televisions-may-stop-working-in-2038-owing-to-y2k-style-bug",
+      "published": "Tue, 29 Dec 2026 05:00:40 GMT",
+      "source": "The Guardian Technology"
+    },
+    {
+      "title": "Tech Now",
+      "summary": "Tech Now. Adrienne Murray is in Finland to see how tech is helping reindeer herders.",
+      "link": "https://www.bbc.co.uk/iplayer/episode/m0035nh5?at_medium=RSS&at_campaign=rss",
+      "published": "Sat, 12 Dec 2026 01:00:00 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "Cushendun teenager joins project to save hometown coastline",
+      "summary": "Nineteen-year-old Xavier Logan says he worries about the change to the coast at Cushendun.",
+      "link": "https://www.bbc.co.uk/news/videos/c6lyyl8rvnzgo?at_medium=RSS&at_campaign=rss",
+      "published": "Tue, 29 Dec 2026 06:58:34 GMT",
+      "source": "BBC Science & Environment"
+    }
+  ],
+  "failures": []
+}
