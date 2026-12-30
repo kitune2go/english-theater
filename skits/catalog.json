@@ -210,6 +210,13 @@
       "title": "No Time for Dishes",
       "level": "intermediate",
       "path": "skits/2026-12-30-no-time-for-dishes.json"
+    },
+    {
+      "id": "2026-12-31-totally-real",
+      "date": "2026-12-31",
+      "title": "Totally Real",
+      "level": "intermediate",
+      "path": "skits/2026-12-31-totally-real.json"
     }
   ]
 }

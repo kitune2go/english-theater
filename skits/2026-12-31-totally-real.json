@@ -1,0 +1,363 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2026-12-31-totally-real",
+  "date": "2026-12-31",
+  "title": "Totally Real",
+  "level": "intermediate",
+  "theme": "リアリティ番組の撮影",
+  "source": {
+    "title": "In 2026, filmmaking turned to the artifice of storytelling",
+    "link": "https://www.npr.org/2026/12/30/nx-s1-6095111/2026-in-review-you-can-see-everything-reality-tv-movies-digger",
+    "site": "NPR Technology"
+  },
+  "cast": {
+    "pink": {
+      "type": "character",
+      "character": "char.pink-girl",
+      "name": "Pink",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.15,
+        "kokoro": "af_heart"
+      }
+    },
+    "cogito": {
+      "type": "character",
+      "character": "char.cogito-oneesan",
+      "name": "Cogito",
+      "voice": {
+        "lang": "en-GB",
+        "pitch": 1.0,
+        "kokoro": "bf_emma"
+      }
+    },
+    "shigure": {
+      "type": "character",
+      "character": "char.dekotora-shigure",
+      "name": "Shigure",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 0.8,
+        "kokoro": "bm_george"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "main",
+      "background": "sunset",
+      "actors": {
+        "pink": {
+          "x": 190,
+          "motion": "idle"
+        },
+        "cogito": {
+          "x": 540,
+          "motion": "idle",
+          "flip": true
+        },
+        "shigure": {
+          "x": 1800,
+          "motion": "idle"
+        }
+      },
+      "lines": [
+        {
+          "who": "pink",
+          "text": "Welcome to my new reality show! It's a hundred percent real!",
+          "ja": "私の新しいリアリティ番組へようこそ！ 100パーセント、本物だよ！",
+          "notes": [
+            {
+              "phrase": "reality show",
+              "ja": "リアリティ番組",
+              "note": "台本なしで、ふつうの人の生活や反応を見せるという形の番組。"
+            },
+            {
+              "phrase": "a hundred percent",
+              "ja": "100パーセント、完全に",
+              "note": "「まちがいなく」と強調する口語。I'm a hundred percent sure. のようにも使う。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "motion": "jump"
+            }
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Well, that depends on what you mean by \"real.\"",
+          "ja": "そうねえ、「本物」をどういう意味で言っているかによるわね。",
+          "notes": [
+            {
+              "phrase": "that depends on",
+              "ja": "それは〜しだいだ",
+              "note": "はっきり答えず、条件によると言うときの表現。on の後ろに条件が来る。"
+            },
+            {
+              "phrase": "what you mean by",
+              "ja": "〜をどういう意味で言っているか",
+              "note": "mean A by B で「Bという言葉でAを意味する」。言葉の意味を確かめるときに使う。"
+            }
+          ],
+          "act": {
+            "cogito": {
+              "motion": "idle-45"
+            },
+            "pink": {
+              "emote": "…",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Cut! Cogito, please stick to the script.",
+          "ja": "カット！ コギト、ちゃんと台本どおりにやって。",
+          "notes": [
+            {
+              "phrase": "Cut!",
+              "ja": "カット！",
+              "note": "撮影を止めるときの掛け声。始めるときは Action!"
+            },
+            {
+              "phrase": "stick to",
+              "ja": "〜からそれない、〜を守る",
+              "note": "stick は「くっつく」。計画や決まりから離れずに、そのとおりにすること。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "💢"
+            }
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Hang on. A reality show with a script?",
+          "ja": "ちょっと待って。リアリティ番組なのに台本があるの？",
+          "notes": [
+            {
+              "phrase": "Hang on.",
+              "ja": "ちょっと待って",
+              "note": "話や動きを止めてもらうときのくだけた言い方。Wait a moment. と同じ意味。"
+            }
+          ],
+          "act": {
+            "cogito": {
+              "emote": "?",
+              "at": "mid"
+            },
+            "pink": {
+              "emote": "💦",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.4,
+            "focus": "cogito"
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Trust me! Just act natural, and don't look at the camera. Action!",
+          "ja": "まかせて！ 自然にふるまって、カメラは見ないでね。アクション！",
+          "notes": [
+            {
+              "phrase": "act natural",
+              "ja": "自然にふるまう",
+              "note": "この act は「〜のようにふるまう」。後ろに形容詞を置く決まった言い方。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "motion": "jump",
+              "at": 0.75
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        },
+        {
+          "who": "shigure",
+          "text": "Evening, folks! Anyone need a ride? Hop in!",
+          "ja": "よう、おふたりさん！ 送っていこうか？ 乗りな！",
+          "notes": [
+            {
+              "phrase": "Anyone need a ride?",
+              "ja": "誰か乗っていくか？",
+              "note": "文頭の Does を省いた口語。need a ride は「車で送ってほしい」。"
+            },
+            {
+              "phrase": "Hop in!",
+              "ja": "乗りな！",
+              "note": "hop は「ぴょんと跳ぶ」。車に気軽に誘うときの言葉。"
+            }
+          ],
+          "act": {
+            "shigure": {
+              "move": {
+                "to": 1040,
+                "time": 1.4
+              },
+              "motion": "drive"
+            },
+            "cogito": [
+              {
+                "face": "right",
+                "at": "mid"
+              },
+              {
+                "emote": "!",
+                "at": "mid"
+              }
+            ]
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Cut! You're early! You don't show up until page five!",
+          "ja": "カット！ 早すぎ！ 出番は5ページ目からだよ！",
+          "notes": [
+            {
+              "phrase": "show up",
+              "ja": "現れる、姿を見せる",
+              "note": "人が来ることを言う口語。約束の場所に来る・来ないという話でもよく使う。"
+            },
+            {
+              "phrase": "not ... until",
+              "ja": "〜になって初めて…する",
+              "note": "直訳は「5ページ目まで現れない」。つまり「5ページ目で初めて登場する」。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "💢"
+            },
+            "shigure": {
+              "emote": "?",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "shigure",
+          "text": "Page five? I'm just on my way home.",
+          "ja": "5ページ目？ おれは家に帰る途中なだけだぜ。",
+          "notes": [
+            {
+              "phrase": "on my way home",
+              "ja": "家に帰る途中で",
+              "note": "on my way to ... で「〜へ向かう途中」。home は副詞なので to は付けない。"
+            }
+          ],
+          "act": {
+            "shigure": {
+              "emote": "…",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.3,
+            "focus": "shigure"
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Oh my gosh, that sounded so real! That's a wrap!",
+          "ja": "すごい、今のめちゃくちゃ本物っぽかった！ これにて撮影終了！",
+          "notes": [
+            {
+              "phrase": "sound real",
+              "ja": "本物らしく聞こえる",
+              "note": "「sound＋形容詞」で「〜に聞こえる」。ここでは演技だと思ってほめている。"
+            },
+            {
+              "phrase": "That's a wrap!",
+              "ja": "撮影終了！",
+              "note": "撮影が全部終わったときの決まり文句。仕事や会議の終わりにも使う。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "motion": "jump"
+            },
+            "shigure": {
+              "emote": "?",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Lovely. Just one question. Who was holding the camera?",
+          "ja": "すてきね。ひとつだけ聞いていい？ カメラは誰が持っていたの？",
+          "notes": [
+            {
+              "phrase": "Lovely.",
+              "ja": "すてきね、いいわね",
+              "note": "イギリス英語でよく使う、軽いほめ言葉・あいづち。"
+            },
+            {
+              "phrase": "Who was holding ...?",
+              "ja": "誰が〜を持っていたの？",
+              "note": "who が主語の疑問文なので、did などは入れず、そのまま動詞を続ける。"
+            }
+          ],
+          "act": {
+            "cogito": [
+              {
+                "face": "left"
+              },
+              {
+                "motion": "idle-45",
+                "at": "mid"
+              }
+            ],
+            "pink": [
+              {
+                "emote": "!",
+                "at": "end"
+              },
+              {
+                "motion": "damage",
+                "at": "end"
+              }
+            ],
+            "shigure": {
+              "emote": "…",
+              "at": "end"
+            }
+          },
+          "camera": [
+            {
+              "at": "start",
+              "zoom": 1.5,
+              "focus": "cogito"
+            },
+            {
+              "at": "end",
+              "zoom": 1,
+              "focus": "center"
+            },
+            {
+              "at": "end",
+              "shake": 0.5
+            }
+          ],
+          "after": 2.4
+        }
+      ]
+    }
+  ]
+}
