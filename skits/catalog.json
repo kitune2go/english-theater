@@ -217,6 +217,13 @@
       "title": "Totally Real",
       "level": "intermediate",
       "path": "skits/2026-12-31-totally-real.json"
+    },
+    {
+      "id": "2027-01-01-best-dressed",
+      "date": "2027-01-01",
+      "title": "Best Dressed",
+      "level": "intermediate",
+      "path": "skits/2027-01-01-best-dressed.json"
     }
   ]
 }

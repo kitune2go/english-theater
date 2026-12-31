@@ -1,0 +1,329 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2027-01-01-best-dressed",
+  "date": "2027-01-01",
+  "title": "Best Dressed",
+  "level": "intermediate",
+  "theme": "ファッション大賞と着たきりの服",
+  "source": {
+    "title": "Soft-power dressing and the jacket that tanked the stock market: 2026 in best looks",
+    "link": "https://www.theguardian.com/fashion/2026/dec/30/soft-power-dressing-and-the-jacket-that-tanked-the-stock-market-2026-in-best-looks",
+    "site": "The Guardian Lifestyle"
+  },
+  "cast": {
+    "pink": {
+      "type": "character",
+      "character": "char.pink-girl",
+      "name": "Pink",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.15,
+        "kokoro": "af_heart"
+      }
+    },
+    "cat": {
+      "type": "character",
+      "character": "char.black-cat",
+      "name": "Cat",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 0.85,
+        "kokoro": "am_puck"
+      }
+    },
+    "penguin": {
+      "type": "character",
+      "character": "char.penguin-3d",
+      "name": "Penguin",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 1.05,
+        "kokoro": "am_michael"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "main",
+      "background": "day",
+      "actors": {
+        "pink": {
+          "x": 540,
+          "motion": "idle",
+          "flip": false
+        },
+        "cat": {
+          "x": 860,
+          "motion": "idle",
+          "flip": true
+        },
+        "penguin": {
+          "x": -250,
+          "motion": "idle"
+        }
+      },
+      "lines": [
+        {
+          "who": "pink",
+          "text": "Happy New Year! It's time for my Best Looks of the Year awards!",
+          "ja": "あけましておめでとう！ 私が選ぶ「今年のベストファッション賞」の時間だよ！",
+          "notes": [
+            {
+              "phrase": "It's time for ...",
+              "ja": "〜の時間だ",
+              "note": "番組や行事を始めるときの定番。動作を続けるなら It's time to eat. のように「to＋動詞の原形」。"
+            },
+            {
+              "phrase": "look",
+              "ja": "（服装などの）見た目、着こなし",
+              "note": "名詞の look は、服や髪型を合わせた全体のスタイルのこと。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "motion": "jump"
+            }
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Seriously? There are only three of us.",
+          "ja": "本気か？ おれたち、3人しかいないぞ。",
+          "notes": [
+            {
+              "phrase": "three of us",
+              "ja": "私たち3人",
+              "note": "「数＋of us」で、自分を含めた人数を言う。There are three of us. は店で人数を伝えるときにも使える。"
+            }
+          ],
+          "act": {
+            "cat": {
+              "emote": "…",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "Piece of cake! I'm pretty sure I've got this in the bag.",
+          "ja": "楽勝だね！ この賞はもう、もらったも同然だと思うよ。",
+          "notes": [
+            {
+              "phrase": "Piece of cake!",
+              "ja": "楽勝だ",
+              "note": "「ケーキ一切れ」を食べるくらい簡単、という決まり文句。"
+            },
+            {
+              "phrase": "have got ... in the bag",
+              "ja": "〜は手に入れたも同然だ",
+              "note": "もう袋の中に入っている、つまり「成功まちがいなし」という口語。"
+            }
+          ],
+          "act": {
+            "penguin": [
+              {
+                "move": {
+                  "to": 210,
+                  "time": 1.8
+                }
+              },
+              {
+                "motion": "flap",
+                "at": "end"
+              }
+            ],
+            "pink": {
+              "face": "left",
+              "at": "mid"
+            }
+          }
+        },
+        {
+          "who": "pink",
+          "text": "Ooh, nice tuxedo! You're always so dressed up!",
+          "ja": "わあ、すてきなタキシード！ いつもビシッと決めてるよね！",
+          "notes": [
+            {
+              "phrase": "dressed up",
+              "ja": "おしゃれをした、正装した",
+              "note": "dress up は「きちんとした服を着る」。ふだん着より上等な服のときに使う。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "♪"
+            }
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "What, this? I just kind of threw it on.",
+          "ja": "え、これ？ 適当にさっと着てきただけだよ。",
+          "notes": [
+            {
+              "phrase": "What, this?",
+              "ja": "え、これのこと？",
+              "note": "ほめられたときに、たいしたことないとけんそんしてみせる言い方。"
+            },
+            {
+              "phrase": "throw ... on",
+              "ja": "〜をさっと着る",
+              "note": "服を急いで、または深く考えずに着ること。threw は throw の過去形。"
+            }
+          ],
+          "act": {
+            "penguin": {
+              "motion": "idle-front"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.4,
+            "focus": "penguin"
+          }
+        },
+        {
+          "who": "cat",
+          "text": "You were born in it.",
+          "ja": "生まれたときから着てるだろ。",
+          "notes": [
+            {
+              "phrase": "be born in ...",
+              "ja": "〜を着て生まれる",
+              "note": "in は「〜を身に着けて」の意味。a man in black（黒い服の男）と同じ使い方。"
+            }
+          ],
+          "act": {
+            "penguin": [
+              {
+                "emote": "💦",
+                "at": "end"
+              },
+              {
+                "motion": "flap",
+                "at": "end"
+              }
+            ]
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1,
+            "focus": "center"
+          },
+          "after": 1.2
+        },
+        {
+          "who": "pink",
+          "text": "And Cat, you wore black again. All year long!",
+          "ja": "それからキャット、また黒だったね。1年中ずっと！",
+          "notes": [
+            {
+              "phrase": "all year long",
+              "ja": "1年中ずっと",
+              "note": "long を付けると「その間ずっと」と強調できる。all day long（一日中）も同じ形。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "face": "right"
+            },
+            "cat": {
+              "emote": "💢",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Black goes with everything.",
+          "ja": "黒は何にでも合うんだ。",
+          "notes": [
+            {
+              "phrase": "go with",
+              "ja": "〜に合う",
+              "note": "服や色、食べ物の組み合わせがよいこと。That tie goes with your shirt. のように使う。"
+            }
+          ],
+          "act": {}
+        },
+        {
+          "who": "pink",
+          "text": "And the winner is... me! Oh my gosh, I didn't see that coming!",
+          "ja": "そして、優勝は……私！ うそ、まさか選ばれるなんて！",
+          "notes": [
+            {
+              "phrase": "the winner is ...",
+              "ja": "優勝者は〜です",
+              "note": "受賞者を発表するときの決まり文句。is の後で間を置いて盛り上げる。"
+            },
+            {
+              "phrase": "I didn't see that coming.",
+              "ja": "それは予想していなかった",
+              "note": "意外な展開に驚いたときの口語。直訳は「それが来るのが見えなかった」。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "motion": "jump",
+              "at": "mid"
+            },
+            "penguin": {
+              "motion": "damage",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "at": "mid",
+            "shake": 0.5
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Well, you are the only one wearing clothes.",
+          "ja": "まあ、服を着てるのはおまえだけだからな。",
+          "notes": [
+            {
+              "phrase": "the only one -ing",
+              "ja": "〜しているただ一人",
+              "note": "one は「人」。the only one の後ろに -ing を置いて、何をしている人かを説明する。"
+            },
+            {
+              "phrase": "you are",
+              "ja": "（たしかに）おまえは〜だ",
+              "note": "ふつうは you're と縮めるが、「たしかにそうだ」と認めるときは are を強く、縮めずに言う。"
+            }
+          ],
+          "act": {
+            "pink": {
+              "emote": "!",
+              "at": "end"
+            },
+            "penguin": [
+              {
+                "emote": "!",
+                "at": "end"
+              },
+              {
+                "motion": "idle-front",
+                "at": "end"
+              }
+            ]
+          },
+          "camera": [
+            {
+              "at": "start",
+              "zoom": 1.5,
+              "focus": "cat"
+            },
+            {
+              "at": "end",
+              "zoom": 1,
+              "focus": "center"
+            }
+          ],
+          "after": 2.4
+        }
+      ]
+    }
+  ]
+}
