@@ -1,0 +1,63 @@
+{
+  "date": "2027-01-01",
+  "note": "寸劇のネタ帳。使うのは話題だけで、記事の文章は台本に使わない。1つ選んで台本の source に title・link・site を書く",
+  "items": [
+    {
+      "title": "Google says cutting-edge AI code stolen in Christmas hack",
+      "summary": "The breach adds to a wave of cyber-attacks that have been linked to the rise of advanced new AI systems.",
+      "link": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+      "published": "Wed, 30 Dec 2026 10:47:35 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "Watch: Rose Parade volunteers react to historic postponement due to weather",
+      "summary": "Officials have postponed the Rose Parade, a nationally televised event in California watched by millions of Americans on New Year's Day, for the first time in its 137-year history.",
+      "link": "https://www.bbc.co.uk/news/videos/cqj99eprpv42o?at_medium=RSS&at_campaign=rss",
+      "published": "Thu, 31 Dec 2026 19:11:20 GMT",
+      "source": "BBC Science & Environment"
+    },
+    {
+      "title": "2026 was the year that AI became impossible to ignore",
+      "summary": "From AI agents going \"rogue\" to record-breaking mega-listings of AI companies on the stock market, AI demanded our attention and triggered concern.",
+      "link": "https://www.npr.org/2026/12/31/nx-s1-6085750/2026-year-in-ai",
+      "published": "Thu, 31 Dec 2026 12:31:03 -0500",
+      "source": "NPR Technology"
+    },
+    {
+      "title": "Soft-power dressing and the jacket that tanked the stock market: 2026 in best looks",
+      "summary": "From Zendaya and Margot Robbie taking method dressing to new heights and Dior in Dublin, we run down the most significant fashion moments of the year • Don’t get Fashion Statement delivered to your inbox? Sign up…",
+      "link": "https://www.theguardian.com/fashion/2026/dec/30/soft-power-dressing-and-the-jacket-that-tanked-the-stock-market-2026-in-best-looks",
+      "published": "Thu, 31 Dec 2026 17:30:02 GMT",
+      "source": "The Guardian Lifestyle"
+    },
+    {
+      "title": "AI agents could be tasked with running disinformation drives, experts warn",
+      "summary": "Bots already used in influence operations and researcher says automated disinformation is becoming feasible How ‘insidious’ nostalgia networks hook UK social media users into disinformation and conspiracy theories…",
+      "link": "https://www.theguardian.com/technology/2026/dec/30/ai-agents-artificial-intelligence-automated-disinformation",
+      "published": "Wed, 30 Dec 2026 08:00:16 GMT",
+      "source": "The Guardian Technology"
+    },
+    {
+      "title": "Tech Life",
+      "summary": "As a relentless year in tech ends, we choose some of our favourite Tech Life moments.",
+      "link": "https://www.bbc.co.uk/sounds/play/w3ct8jz2?at_medium=RSS&at_campaign=rss",
+      "published": "Tue, 29 Dec 2026 20:30:00 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "California's Rose Parade postponed for first time ever over relentless storm",
+      "summary": "More than 35,000 customers statewide were without electricity and dozens of flights were delayed Thursday morning.",
+      "link": "https://www.bbc.co.uk/news/articles/cm2kkvd35dldo?at_medium=RSS&at_campaign=rss",
+      "published": "Thu, 31 Dec 2026 18:59:27 GMT",
+      "source": "BBC Science & Environment"
+    },
+    {
+      "title": "‘Big corporations suck the joy out of reading’: why book lovers are leaving Goodreads",
+      "summary": "Keen readers are quitting the Amazon-owned app and signing up to competitors such as StoryGraph and Fable to track their reading goal progress Every hobby community seems to have that one app that everyone is on: for…",
+      "link": "https://www.theguardian.com/books/2026/dec/31/why-book-lovers-leaving-goodreads-storygraph-fable",
+      "published": "Thu, 31 Dec 2026 16:15:00 GMT",
+      "source": "The Guardian Lifestyle"
+    }
+  ],
+  "failures": []
+}
