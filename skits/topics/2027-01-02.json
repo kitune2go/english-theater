@@ -1,0 +1,63 @@
+{
+  "date": "2027-01-02",
+  "note": "寸劇のネタ帳。使うのは話題だけで、記事の文章は台本に使わない。1つ選んで台本の source に title・link・site を書く",
+  "items": [
+    {
+      "title": "Tech Now",
+      "summary": "The high-altitude balloons being deployed to power more accurate weather forecasts.",
+      "link": "https://www.bbc.co.uk/iplayer/episode/m0035ckw?at_medium=RSS&at_campaign=rss",
+      "published": "Sat, 05 Dec 2026 01:00:17 GMT",
+      "source": "BBC Technology"
+    },
+    {
+      "title": "Kashmir villagers tell BBC they dug for avalanche survivors for days",
+      "summary": "Local people were left to search for survivors on their own as mobile networks were down and roads blocked.",
+      "link": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&at_campaign=rss",
+      "published": "Fri, 01 Jan 2027 17:37:50 GMT",
+      "source": "BBC Science & Environment"
+    },
+    {
+      "title": "'The Joy of Cooking' enters the public domain — with banter and Prohibition-era cocktails",
+      "summary": "95 years after a St. Louis widow self-published The Joy of Cooking , the original 1931 edition enters the public domain — opening the kitchen door to new editions, retro recipes and maybe even a slasher film.",
+      "link": "https://www.npr.org/2027/01/01/nx-s1-6095403/joy-of-cooking-irma-rombauer-jose-andres",
+      "published": "Fri, 01 Jan 2027 07:00:00 -0500",
+      "source": "NPR Food"
+    },
+    {
+      "title": "When gyms bored me, I tried ClassPass. I’m still subscribed 10 years later",
+      "summary": "ClassPass offers a low-hassle way to try different gyms, yoga studios and fitness classes without the sticky contracts Sign up for the Filter US newsletter, your weekly guide to buying fewer, better things When I…",
+      "link": "https://www.theguardian.com/thefilter-us/2027/jan/01/classpass-fitness-app-review",
+      "published": "Fri, 01 Jan 2027 15:15:22 GMT",
+      "source": "The Guardian Lifestyle"
+    },
+    {
+      "title": "Black Box: The Chatbots | The Line | Episode 5",
+      "summary": "Five stories that feel like five answers to one important question: in a world where AI chatbots can help us through a breakup, listen like a friend, be a life coach, draft a difficult text message and do our work,…",
+      "link": "https://www.theguardian.com/technology/video/2027/jan/01/black-box-the-chatbots-the-line-episode-5",
+      "published": "Fri, 01 Jan 2027 14:00:22 GMT",
+      "source": "The Guardian Technology"
+    },
+    {
+      "title": "Powerful storm threatens second tornado near Los Angeles",
+      "summary": "Southern California grappling with excessive rainfall, high winds, and potential flooding.",
+      "link": "https://www.bbc.co.uk/news/articles/cw622g1xkmn2o?at_medium=RSS&at_campaign=rss",
+      "published": "Fri, 01 Jan 2027 16:37:30 GMT",
+      "source": "BBC Science & Environment"
+    },
+    {
+      "title": "What’s behind the rise of the ROM (ripped older man)?",
+      "summary": "From Gordon Ramsay to Jeff Bezos, hench middle-aged men are taking over. What’s driving them – and how can you join their ranks? The first thing to know is that you aren’t insane. The creeping sensation that Ben…",
+      "link": "https://www.theguardian.com/lifeandstyle/2027/jan/01/rise-of-ripped-older-man-get-fit-later-life",
+      "published": "Fri, 01 Jan 2027 15:00:23 GMT",
+      "source": "The Guardian Lifestyle"
+    },
+    {
+      "title": "China proposes law to curb runaway AI models, raising hope of US safety pact",
+      "summary": "Draft legislation would give Beijing powers to shut down AI systems, but stops short of mandatory independent safety testing China has proposed new rules to govern runaway AI systems, giving Beijing powers to destroy…",
+      "link": "https://www.theguardian.com/technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact",
+      "published": "Fri, 01 Jan 2027 14:11:33 GMT",
+      "source": "The Guardian Technology"
+    }
+  ],
+  "failures": []
+}
