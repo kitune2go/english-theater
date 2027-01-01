@@ -1,0 +1,359 @@
+{
+  "format": "PixelPlaySkit-v1",
+  "id": "2027-01-02-cook-until-done",
+  "date": "2027-01-02",
+  "title": "Cook Until Done",
+  "level": "intermediate",
+  "theme": "昔の料理本",
+  "source": {
+    "title": "'The Joy of Cooking' enters the public domain — with banter and Prohibition-era cocktails",
+    "link": "https://www.npr.org/2027/01/01/nx-s1-6095403/joy-of-cooking-irma-rombauer-jose-andres",
+    "site": "NPR Food"
+  },
+  "cast": {
+    "cogito": {
+      "type": "character",
+      "character": "char.cogito-oneesan",
+      "name": "Cogito",
+      "voice": {
+        "lang": "en-GB",
+        "pitch": 1,
+        "kokoro": "bf_emma"
+      }
+    },
+    "cat": {
+      "type": "character",
+      "character": "char.black-cat",
+      "name": "Cat",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 0.85,
+        "kokoro": "am_puck"
+      }
+    },
+    "shigure": {
+      "type": "character",
+      "character": "char.dekotora-shigure",
+      "name": "Shigure",
+      "voice": {
+        "lang": "en-US",
+        "pitch": 0.8,
+        "kokoro": "bm_george"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "kitchen",
+      "background": "room",
+      "actors": {
+        "cogito": {
+          "x": 330,
+          "motion": "idle"
+        },
+        "cat": {
+          "x": 760,
+          "motion": "idle",
+          "flip": true
+        }
+      },
+      "lines": [
+        {
+          "who": "cogito",
+          "text": "This cookbook is nearly a hundred years old. I'm making us the roast chicken.",
+          "ja": "この料理本、100年近く前のものなの。ふたりで食べるローストチキンを作るわね。",
+          "notes": [
+            {
+              "phrase": "nearly",
+              "ja": "ほとんど、もう少しで",
+              "note": "「あと少しでその数に届く」という意味。almost と同じように使える。"
+            },
+            {
+              "phrase": "make us ...",
+              "ja": "私たちに〜を作る",
+              "note": "「make＋人＋もの」の形。us には自分も入るので「ふたりの分を作る」という意味になる。"
+            }
+          ],
+          "act": {
+            "cogito": {
+              "emote": "♪"
+            }
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Great. I'm starving.",
+          "ja": "いいね。腹ぺこだ。",
+          "notes": [
+            {
+              "phrase": "I'm starving.",
+              "ja": "腹ぺこだ",
+              "note": "starve は本来「飢える」。会話では「とてもおなかがすいた」を大げさに言う定番。"
+            }
+          ],
+          "act": {}
+        },
+        {
+          "who": "cogito",
+          "text": "Let me see. \"Add a pinch of salt.\" Whose pinch, I wonder? Yours or mine?",
+          "ja": "ええと、「塩をひとつまみ加える」。誰のひとつまみかしら？ あなたの？ 私の？",
+          "notes": [
+            {
+              "phrase": "a pinch of",
+              "ja": "ひとつまみの〜",
+              "note": "pinch は「指でつまむ」。塩や砂糖など、指先でつまめるくらいの少しの量に使う。"
+            },
+            {
+              "phrase": "I wonder",
+              "ja": "〜かしら",
+              "note": "自分に問いかけるような、やわらかい聞き方。疑問文の後ろに軽く添えることもできる。"
+            }
+          ],
+          "act": {
+            "cogito": {
+              "motion": "idle-45"
+            },
+            "cat": {
+              "emote": "?",
+              "at": "end"
+            }
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Yours. I have paws.",
+          "ja": "おまえのだ。おれの手は肉球だぞ。",
+          "notes": [
+            {
+              "phrase": "paw",
+              "ja": "（動物の）足、手",
+              "note": "犬や猫などの、爪のある足のこと。人の手は hand、馬や牛のひづめは hoof。"
+            }
+          ],
+          "act": {
+            "cat": {
+              "emote": "💢",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.4,
+            "focus": "cat"
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Next, \"Cook until done.\" Interesting question. Is anything ever truly done?",
+          "ja": "次は、「できあがるまで焼く」。興味深い問いね。本当に「できあがる」ものなんて、あるのかしら？",
+          "notes": [
+            {
+              "phrase": "until done",
+              "ja": "できあがるまで、火が通るまで",
+              "note": "until it is done を短くした、レシピの決まり文句。この done は「料理ができた」。"
+            },
+            {
+              "phrase": "Is anything ever ...?",
+              "ja": "〜なものなど、あるのだろうか",
+              "note": "ever は「いつか一度でも」。疑問文に入れると「本当にあるの？」と疑う気持ちが強まる。"
+            }
+          ],
+          "act": {
+            "cogito": {
+              "motion": "idle-45"
+            },
+            "cat": {
+              "emote": "…",
+              "at": "end"
+            }
+          },
+          "camera": {
+            "at": "start",
+            "zoom": 1.5,
+            "focus": "cogito",
+            "time": 1
+          }
+        },
+        {
+          "who": "cat",
+          "text": "Yes. That chicken. It's burning.",
+          "ja": "ある。そのチキンだ。焦げてるぞ。",
+          "notes": [
+            {
+              "phrase": "It's burning.",
+              "ja": "焦げている、燃えている",
+              "note": "burn は「燃える」のほか、料理が「焦げる」ときにも使う。焦げてしまった後なら It's burnt."
+            }
+          ],
+          "act": {
+            "cogito": {
+              "emote": "!",
+              "at": "end"
+            }
+          },
+          "camera": [
+            {
+              "at": "start",
+              "zoom": 1,
+              "focus": "center"
+            },
+            {
+              "at": "end",
+              "shake": 0.6
+            }
+          ]
+        },
+        {
+          "who": "cogito",
+          "text": "Oh dear! I got a bit carried away!",
+          "ja": "あら大変！ ちょっと考えるのに夢中になりすぎたわ！",
+          "notes": [
+            {
+              "phrase": "Oh dear!",
+              "ja": "あらまあ、大変",
+              "note": "困ったときや驚いたときの、上品でやわらかい言い方。イギリス英語でよく聞く。"
+            },
+            {
+              "phrase": "get carried away",
+              "ja": "夢中になりすぎる、調子に乗る",
+              "note": "直訳は「運び去られる」。気持ちに流されて、ほどほどで止められなくなること。"
+            }
+          ],
+          "act": {
+            "cogito": [
+              {
+                "emote": "💦"
+              },
+              {
+                "move": {
+                  "to": -300,
+                  "time": 2
+                },
+                "at": "mid"
+              }
+            ]
+          },
+          "after": 1.6
+        }
+      ]
+    },
+    {
+      "id": "doorstep",
+      "background": "street",
+      "actors": {
+        "cogito": {
+          "x": 190,
+          "motion": "idle"
+        },
+        "cat": {
+          "x": 540,
+          "motion": "idle"
+        },
+        "shigure": {
+          "x": 1800,
+          "motion": "idle"
+        }
+      },
+      "lines": [
+        {
+          "who": "shigure",
+          "text": "Breaker, breaker! One large pizza for Cogito, piping hot!",
+          "ja": "こちらしぐれ、応答願うぜ！ コギトさんにLサイズのピザ1枚、アツアツだ！",
+          "notes": [
+            {
+              "phrase": "Breaker, breaker!",
+              "ja": "こちら〜、応答願います",
+              "note": "トラック無線で、会話に割り込んで話し始めるときの掛け声。ここでは登場のあいさつ代わり。"
+            },
+            {
+              "phrase": "piping hot",
+              "ja": "アツアツの",
+              "note": "食べ物や飲み物が、できたてでとても熱いこと。おいしそうな響きのほめ言葉。"
+            }
+          ],
+          "act": {
+            "shigure": {
+              "motion": "drive",
+              "move": {
+                "to": 1040,
+                "time": 1.4
+              }
+            },
+            "cat": {
+              "emote": "!",
+              "at": "mid"
+            }
+          }
+        },
+        {
+          "who": "cat",
+          "text": "That was fast. When did you order it?",
+          "ja": "早いな。いつ注文したんだ？",
+          "notes": [
+            {
+              "phrase": "That was fast.",
+              "ja": "早かったね",
+              "note": "相手の行動や到着が思ったより早いときのひと言。終わったことなので was を使う。"
+            }
+          ],
+          "act": {
+            "cat": [
+              {
+                "face": "left",
+                "at": "mid"
+              },
+              {
+                "emote": "?",
+                "at": "end"
+              }
+            ]
+          }
+        },
+        {
+          "who": "cogito",
+          "text": "Before I started cooking. I doubt everything. Especially my cooking.",
+          "ja": "料理を始める前よ。私は何でも疑うの。とくに、自分の料理はね。",
+          "notes": [
+            {
+              "phrase": "doubt",
+              "ja": "〜を疑う",
+              "note": "「本当かな、うまくいくかな」と信じきれないこと。b は発音せず「ダウト」と読む。"
+            },
+            {
+              "phrase": "especially",
+              "ja": "とくに、なかでも",
+              "note": "たくさんある中から、いちばん当てはまるものを取り上げるときに使う。"
+            }
+          ],
+          "act": {
+            "cogito": {
+              "motion": "idle-45",
+              "at": "mid"
+            },
+            "cat": {
+              "emote": "…",
+              "at": "end"
+            },
+            "shigure": {
+              "emote": "♪",
+              "at": "end"
+            }
+          },
+          "camera": [
+            {
+              "at": "start",
+              "zoom": 1.5,
+              "focus": "cogito"
+            },
+            {
+              "at": "end",
+              "zoom": 1,
+              "focus": "center"
+            }
+          ],
+          "after": 2.4
+        }
+      ]
+    }
+  ]
+}

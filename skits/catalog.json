@@ -224,6 +224,13 @@
       "title": "Best Dressed",
       "level": "intermediate",
       "path": "skits/2027-01-01-best-dressed.json"
+    },
+    {
+      "id": "2027-01-02-cook-until-done",
+      "date": "2027-01-02",
+      "title": "Cook Until Done",
+      "level": "intermediate",
+      "path": "skits/2027-01-02-cook-until-done.json"
     }
   ]
 }
